@@ -1,0 +1,5 @@
+streamlit>=1.50
+httpx
+google-cloud-storage
+google-auth
+pyyaml

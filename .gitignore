@@ -1,0 +1,13 @@
+.venv/
+.local_sink/
+__pycache__/
+prep/input/
+prep/output/calibration.json
+*.pyc
+.agents.log
+.orch.log
+*.log
+*.parquet
+services/*/shared/
+services/*/config/
+.pytest_cache/

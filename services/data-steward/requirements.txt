@@ -1,0 +1,7 @@
+google-adk[a2a]==2.15.0
+google-cloud-bigquery==3.47.0
+google-cloud-storage
+openpyxl
+pydantic>=2
+pyyaml
+uvicorn

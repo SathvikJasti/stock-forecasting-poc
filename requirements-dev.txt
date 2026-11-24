@@ -1,0 +1,12 @@
+# Everything needed to run the tests of all services (CI and local): pip install -r requirements-dev.txt
+google-adk[a2a]==2.15.0
+google-cloud-bigquery==3.47.0
+google-cloud-storage
+fastapi
+httpx
+openpyxl
+pydantic>=2
+pyyaml
+uvicorn
+streamlit>=1.50
+pytest

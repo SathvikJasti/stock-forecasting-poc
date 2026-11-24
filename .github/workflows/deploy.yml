@@ -1,0 +1,39 @@
+# DRAFT: needs two repository variables from IT (Workload Identity Federation), see DEPLOY_GITHUB.md.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      services:
+        description: "Space-separated services to deploy (empty = all, in order)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+  id-token: write          # OIDC token for Workload Identity Federation (no JSON keys)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}   # projects/<n>/locations/global/workloadIdentityPools/<pool>/providers/<provider>
+          service_account: ${{ vars.GCP_DEPLOY_SA }}                 # SA with Cloud Run admin + Artifact Registry writer + actAs on stockpoc-* SAs
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+      - name: Deploy (tests run per service first)
+        env:
+          DEPLOY_MODE: docker
+        run: bash infra/deploy.sh ${{ inputs.services }}
