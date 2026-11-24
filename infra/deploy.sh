@@ -24,7 +24,9 @@ for s in "${SERVICES[@]}"; do
   rm -rf "$dir/shared" "$dir/config"; cp -r shared "$dir/shared"; mkdir -p "$dir/config"; cp config/settings.yaml "$dir/config/"
   host="stockpoc-$s-$PROJECT_NUMBER.$REGION.run.app"        # deterministic Cloud Run URL host
   extra=()
-  [ "$s" = "ui" ] && extra+=(--allow-unauthenticated) || extra+=(--no-allow-unauthenticated)
+  # Private by default (a public UI needs run.services.setIamPolicy). Open it with: gcloud run services proxy stockpoc-ui --port 8080
+  # or set UI_PUBLIC=1 if you are allowed to make it public.
+  if [ "$s" = "ui" ] && [ "${UI_PUBLIC:-0}" = "1" ]; then extra+=(--allow-unauthenticated); else extra+=(--no-allow-unauthenticated); fi
   # orchestrator runs the pipeline in a background thread after answering POST /runs: CPU must stay allocated
   envs="A2A_HOST=$host,A2A_PORT=443,A2A_PROTOCOL=https,GOOGLE_GENAI_USE_VERTEXAI=true,GOOGLE_CLOUD_PROJECT=$PROJECT,GOOGLE_CLOUD_LOCATION=$MODEL_LOCATION"
   [ "$s" = "ui" ] && envs="$envs,ORCHESTRATOR_URL=https://stockpoc-orchestrator-$PROJECT_NUMBER.$REGION.run.app"
