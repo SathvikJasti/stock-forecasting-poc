@@ -10,8 +10,8 @@ GET  /healthz
 import uuid
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import Response
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
 from shared import gcs
@@ -36,7 +36,15 @@ class ChatRequest(BaseModel):
     session_id: Optional[str] = None
 
 
+@app.exception_handler(Exception)
+async def unhandled(request: Request, exc: Exception):
+    """Return the error text (IAM-protected service) so the UI and operators can see why, and log it."""
+    log.error("unhandled error", fields={"path": request.url.path, "error": f"{type(exc).__name__}: {exc}"})
+    return JSONResponse({"detail": f"{type(exc).__name__}: {str(exc)[:500]}"}, status_code=500)
+
+
 @app.get("/healthz")
+@app.get("/health")        # Cloud Run's frontend reserves /healthz externally; /health works through the public URL
 def healthz():
     return {"status": "ok"}
 
