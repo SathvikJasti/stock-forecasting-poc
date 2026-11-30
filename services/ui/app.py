@@ -204,9 +204,7 @@ def view_chat():
         names = [n for n, _ in pend["files"]]
         user_text = pend["text"] or ("Attached: " + ", ".join(names))
         if pend["text"] and names:
-            user_text += "
-
-📎 " + ", ".join(names)
+            user_text += "\n\n📎 " + ", ".join(names)
         if not pend.get("shown"):
             pend["shown"] = True
             chat["messages"].append({"role": "user", "kind": "text", "text": user_text})
