@@ -34,6 +34,7 @@ def init_state():
     ss.setdefault("view", "home")
     ss.setdefault("agent_select", "Select an agent")
     ss.setdefault("pending", None)
+    ss.setdefault("queue", [])
     ss.setdefault("notice", None)
     if "client" not in ss:
         ss.client = api_client.OrchestratorClient()
@@ -198,15 +199,21 @@ def view_chat():
                 st.markdown(m["text"])
     pend = st.session_state.pending
     if pend:
-        st.session_state.pending = None
+        # The pending item stays set until its answer is stored, so a rerun that interrupts the call retries it
+        # instead of leaving a question without an answer.
         names = [n for n, _ in pend["files"]]
         user_text = pend["text"] or ("Attached: " + ", ".join(names))
         if pend["text"] and names:
-            user_text += "\n\n📎 " + ", ".join(names)
-        chat["messages"].append({"role": "user", "kind": "text", "text": user_text})
-        with st.chat_message("user", avatar=style.USER_AVATAR):
-            st.markdown(user_text)
+            user_text += "
+
+📎 " + ", ".join(names)
+        if not pend.get("shown"):
+            pend["shown"] = True
+            chat["messages"].append({"role": "user", "kind": "text", "text": user_text})
+            with st.chat_message("user", avatar=style.USER_AVATAR):
+                st.markdown(user_text)
         if names:
+            st.session_state.pending = None        # a pipeline run must not be retried automatically
             chat["messages"].append(run_pipeline(chat, pend["files"]))
         elif not chat["run_id"]:
             chat["messages"].append({"role": "assistant", "kind": "text",
@@ -221,10 +228,16 @@ def view_chat():
                         chat["messages"].append({"role": "assistant", "kind": "text", "text": r["reply"] or "(no answer)"})
                     except Exception as e:  # noqa: BLE001
                         chat["messages"].append({"role": "assistant", "kind": "text", "text": f"Sorry, that failed: {e}"})
+        queue = st.session_state.queue
+        st.session_state.pending = queue.pop(0) if queue else None
         st.rerun()
     prompt = st.chat_input("Ask about the plan, or attach new .xlsx files...", accept_file="multiple", file_type=["xlsx"])
     if prompt:
-        st.session_state.pending = {"text": (prompt.text or "").strip(), "files": [(f.name, f.getvalue()) for f in prompt.files]}
+        item = {"text": (prompt.text or "").strip(), "files": [(f.name, f.getvalue()) for f in prompt.files]}
+        if st.session_state.pending:              # one still being answered: ask it afterwards
+            st.session_state.queue.append(item)
+        else:
+            st.session_state.pending = item
         st.rerun()
 
 
