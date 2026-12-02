@@ -91,7 +91,9 @@ class BigQuerySink:
 
     def _params(self, **kw):
         ps = [self.bq.ScalarQueryParameter(k, t, v) for k, (t, v) in kw.items()]
-        return self.bq.QueryJobConfig(query_parameters=ps)
+        # No result cache: these tables change during a run (runs.status, plan, ...). A status poll that raced the final
+        # UPDATE was served from cache as "running" for minutes, so the UI never saw the run complete.
+        return self.bq.QueryJobConfig(query_parameters=ps, use_query_cache=False)
 
     def ensure_tables(self) -> None:
         for name, cols in BQ_SCHEMAS.items():

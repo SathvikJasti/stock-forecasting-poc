@@ -45,6 +45,19 @@ def step_line(step: dict) -> str:
     return f"{icon} {step['label']}{secs}"
 
 
+def run_outcome(run: dict) -> str | None:
+    """'completed' / 'failed' once the run is over, else None. Trusts the per-step statuses too, so a lagging overall
+    status (it once stayed 'running' after every step was done) cannot keep the UI waiting forever."""
+    if run.get("status") in ("completed", "failed"):
+        return run["status"]
+    steps = run.get("steps") or []
+    if any(s.get("status") == "failed" for s in steps):
+        return "failed"
+    if steps and all(s.get("status") == "done" for s in steps):
+        return "completed"
+    return None
+
+
 def result_blurb(step: dict) -> str:
     """One line of what a finished step reported (values come straight from the orchestrator)."""
     r, s = step.get("result") or {}, step["step"]

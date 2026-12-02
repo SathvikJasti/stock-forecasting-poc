@@ -156,6 +156,20 @@ def render_run_message(m: dict, chat: dict):
                     'Ask me which drugs need express shipping and why.</span>', unsafe_allow_html=True)
 
 
+MAX_RUN_WAIT_S = 600   # a normal run takes 1.5-3.5 minutes
+
+
+def summary_with_retry(client, run_id: str, tries: int = 5) -> bytes:
+    """The summary endpoint answers 409 until the run record says completed; that can trail the last step briefly."""
+    for i in range(tries):
+        try:
+            return client.summary_bytes(run_id)
+        except RuntimeError as e:
+            if not str(e).startswith("409") or i == tries - 1:
+                raise
+            time.sleep(2)
+
+
 def run_pipeline(chat: dict, files: list[tuple[str, bytes]]):
     """Upload files, start the run, show live per-step progress from GET /runs/{id}. Returns the message to store."""
     client = st.session_state.client
@@ -168,17 +182,21 @@ def run_pipeline(chat: dict, files: list[tuple[str, bytes]]):
             client.create_run(run_id)
             chat["run_id"] = run_id
             box.update(label="Building your stock plan...")
+            deadline = time.monotonic() + MAX_RUN_WAIT_S
             while True:
                 run = client.get_run(run_id)
                 holder.markdown("\n\n".join(util.step_line(s) for s in run["steps"]) or "Starting...")
-                if run["status"] in ("completed", "failed"):
+                outcome = util.run_outcome(run)
+                if outcome:
                     break
+                if time.monotonic() > deadline:
+                    raise TimeoutError(f"no result after {MAX_RUN_WAIT_S // 60} minutes (run {run_id})")
                 time.sleep(2)
-            if run["status"] == "completed":
-                chat["summary"] = client.summary_bytes(run_id)
-            box.update(label="Plan ready" if run["status"] == "completed" else "Run failed",
-                       state="complete" if run["status"] == "completed" else "error")
-            return {"role": "assistant", "kind": "run", "run_id": run_id, "status": run["status"], "steps": run["steps"]}
+            if outcome == "completed":
+                chat["summary"] = summary_with_retry(client, run_id)
+            box.update(label="Plan ready" if outcome == "completed" else "Run failed",
+                       state="complete" if outcome == "completed" else "error")
+            return {"role": "assistant", "kind": "run", "run_id": run_id, "status": outcome, "steps": run["steps"]}
         except Exception as e:  # noqa: BLE001 - show it in the chat instead of a stack trace
             box.update(label="Something went wrong", state="error")
             return {"role": "assistant", "kind": "text", "text": f"Sorry, that failed: {e}"}

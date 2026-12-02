@@ -88,3 +88,17 @@ def test_https_orchestrator_gets_id_token(monkeypatch):
     monkeypatch.setattr(auth, "id_token_for", lambda aud: "TOKEN-" + aud)
     assert api_client._headers("https://orch.run.app") == {"Authorization": "Bearer TOKEN-https://orch.run.app"}
     assert api_client._headers("http://localhost:8100") == {}
+
+
+def _steps(*statuses):
+    return [{"step": f"s{i}", "status": s} for i, s in enumerate(statuses)]
+
+
+def test_run_outcome():
+    assert util.run_outcome({"status": "completed", "steps": []}) == "completed"
+    assert util.run_outcome({"status": "failed", "steps": []}) == "failed"
+    assert util.run_outcome({"status": "running", "steps": _steps("done", "running", "pending")}) is None
+    assert util.run_outcome({"status": "running", "steps": []}) is None
+    # overall status lagging behind the steps (seen live: stale cached 'running' after every step was done)
+    assert util.run_outcome({"status": "running", "steps": _steps("done", "done", "done")}) == "completed"
+    assert util.run_outcome({"status": "running", "steps": _steps("done", "failed", "pending")}) == "failed"
