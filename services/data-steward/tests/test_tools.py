@@ -233,6 +233,48 @@ def test_same_file_other_files_untouched(tmp_path):
     assert sink.count("demand", "r") == 2
 
 
+class _CountingSink(LocalSink):
+    """Counts table-modifying calls (BigQuery allows ~5 updates per table per 10 s)."""
+    def __init__(self):
+        super().__init__()
+        self.writes = []
+
+    def delete(self, table, run_id, source_files):
+        self.writes.append(("delete", table))
+        return super().delete(table, run_id, source_files)
+
+    def insert(self, table, rows):
+        self.writes.append(("insert", table))
+        return super().insert(table, rows)
+
+    def save_layouts(self, layouts):
+        if layouts:
+            self.writes.append(("save_layouts", "layouts"))
+        return super().save_layouts(layouts)
+
+
+def test_many_files_one_write_per_table(tmp_path, monkeypatch):
+    hdr = ["State", "Drug", "Quarter Start", "Units"]
+    files = [_wb(tmp_path / f"d{i}.xlsx", hdr, [(st, "x", "2024 Q1", i)]) for i, st in enumerate(["NY", "NJ", "CA"])]
+    bad = _wb(tmp_path / "bad.xlsx", hdr, [("NY", "x", "2024 Q1", 1)])
+    sink, llm = _CountingSink(), fake_llm()
+    out = tools._process("r", files, sink, llm)
+    assert [r["status"] for r in out] == ["loaded"] * 3 and sink.count("demand", "r") == 3
+    assert sink.writes == [("delete", "demand"), ("insert", "demand"), ("save_layouts", "layouts")]
+    assert len(llm.calls) == 1                                   # same layout across files: one mapping call
+    sink.writes.clear()
+    out = tools._process("r", files, sink, llm)                  # re-run: replaces, does not duplicate
+    assert sink.count("demand", "r") == 3 and sink.writes == [("delete", "demand"), ("insert", "demand")]
+    # one failing file does not block the others
+    monkeypatch.setattr(tools, "_load_sheets", lambda s: (_ for _ in ()).throw(OSError("boom")) if s == bad
+                        else tools_load(s))
+    out = tools._process("r2", [files[0], bad], sink, llm)
+    assert [r["status"] for r in out] == ["loaded", "failed"] and sink.count("demand", "r2") == 1
+
+
+tools_load = tools._load_sheets
+
+
 # ------------------------------------------------------------------ the four real demo files
 
 @pytest.mark.skipif(not (DEMO / "demand_CA.xlsx").exists(), reason="demo files not generated")

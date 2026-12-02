@@ -6,11 +6,21 @@ LocalSink has the same interface; it is used for tests and local runs and can pe
 import json
 import os
 import pathlib
+import time
 from datetime import datetime, timezone
 
 from . import auth
 from .config import settings
+from .logging import get_logger
 from .schemas import BQ_SCHEMAS
+
+log = get_logger("bq")
+
+
+def _is_rate_limit(e: Exception) -> bool:
+    """BigQuery 'Exceeded rate limits' (429 / rateLimitExceeded), not a quota that will not recover."""
+    text = str(e)
+    return getattr(e, "code", None) == 429 or "rateLimitExceeded" in text or "Exceeded rate limits" in text
 
 
 class LocalSink:
@@ -34,10 +44,11 @@ class LocalSink:
                 (self.dir / f"{t}.jsonl").write_text("\n".join(json.dumps(r, default=str) for r in rows))
             (self.dir / "layouts.json").write_text(json.dumps(self.layouts))
 
-    def delete(self, table: str, run_id: str, source_file: str) -> int:
+    def delete(self, table: str, run_id: str, source_files: list[str]) -> int:
         before = len(self.tables[table])
+        files = set(source_files)
         self.tables[table] = [
-            r for r in self.tables[table] if not (r["run_id"] == run_id and r["source_file"] == source_file)
+            r for r in self.tables[table] if not (r["run_id"] == run_id and r["source_file"] in files)
         ]
         self._flush()
         return before - len(self.tables[table])
@@ -55,9 +66,12 @@ class LocalSink:
     def get_layout(self, fingerprint: str) -> dict | None:
         return self.layouts.get(fingerprint)
 
-    def save_layout(self, fingerprint: str, mapping: dict) -> None:
-        self.layouts[fingerprint] = mapping
+    def save_layouts(self, layouts: dict[str, dict]) -> None:
+        self.layouts.update(layouts)
         self._flush()
+
+    def save_layout(self, fingerprint: str, mapping: dict) -> None:
+        self.save_layouts({fingerprint: mapping})
 
     def count(self, table: str, run_id: str | None = None) -> int:
         return sum(1 for r in self.tables[table] if run_id is None or r["run_id"] == run_id)
@@ -84,17 +98,36 @@ class BigQuerySink:
             schema = [self.bq.SchemaField(n, t, mode=m) for n, t, m in cols]
             self.client.create_table(self.bq.Table(self._t(name), schema=schema), exists_ok=True)
 
-    def delete(self, table: str, run_id: str, source_file: str) -> int:
-        job = self.client.query(
-            f"DELETE FROM `{self._t(table)}` WHERE run_id=@r AND source_file=@f",
-            job_config=self._params(r=("STRING", run_id), f=("STRING", source_file)),
-        )
-        job.result()
+    def _write(self, start_job):
+        """Run a table-modifying job, retrying BigQuery's per-table rate limit (~5 updates / 10 s / table).
+        `start_job` must create a NEW job each call (a failed job cannot be re-awaited)."""
+        delays = [2, 4, 8, 15]
+        for attempt in range(len(delays) + 1):
+            try:
+                job = start_job()
+                job.result()
+                return job
+            except Exception as e:  # noqa: BLE001 - only rate limits are retried
+                if attempt == len(delays) or not _is_rate_limit(e):
+                    raise
+                log.warning("bigquery rate limit, retrying", fields={"wait_s": delays[attempt], "error": str(e)[:200]})
+                time.sleep(delays[attempt])
+
+    def delete(self, table: str, run_id: str, source_files: list[str]) -> int:
+        """One DELETE for all `source_files` of this run (one table update, not one per file)."""
+        job = self._write(lambda: self.client.query(
+            f"DELETE FROM `{self._t(table)}` WHERE run_id=@r AND source_file IN UNNEST(@f)",
+            job_config=self.bq.QueryJobConfig(query_parameters=[
+                self.bq.ScalarQueryParameter("r", "STRING", run_id),
+                self.bq.ArrayQueryParameter("f", "STRING", list(source_files)),
+            ]),
+        ))
         return job.num_dml_affected_rows or 0
 
     def replace_run(self, table: str, run_id: str, rows: list[dict]) -> int:
         """Delete all rows of this run_id, then insert `rows` (idempotent re-run of a step)."""
-        self.client.query(f"DELETE FROM `{self._t(table)}` WHERE run_id=@r", job_config=self._params(r=("STRING", run_id))).result()
+        self._write(lambda: self.client.query(
+            f"DELETE FROM `{self._t(table)}` WHERE run_id=@r", job_config=self._params(r=("STRING", run_id))))
         return self.insert(table, rows)
 
     def query(self, sql: str, **params) -> list[dict]:
@@ -105,12 +138,11 @@ class BigQuerySink:
         if not rows:
             return 0
         schema = [self.bq.SchemaField(n, t, mode=m) for n, t, m in BQ_SCHEMAS[table]]
-        job = self.client.load_table_from_json(
+        self._write(lambda: self.client.load_table_from_json(
             rows,
             self._t(table),
             job_config=self.bq.LoadJobConfig(schema=schema, write_disposition="WRITE_APPEND"),
-        )
-        job.result()
+        ))
         return len(rows)
 
     def get_layout(self, fingerprint: str) -> dict | None:
@@ -123,16 +155,28 @@ class BigQuerySink:
         )
         return json.loads(rows[0].m) if rows else None
 
+    def save_layouts(self, layouts: dict[str, dict]) -> None:
+        """Replace several layouts with one DELETE + one INSERT (two table updates in total)."""
+        if not layouts:
+            return
+        fps = list(layouts)
+        maps = [json.dumps(layouts[f]) for f in fps]
+        arr = self.bq.ArrayQueryParameter
+        self._write(lambda: self.client.query(
+            f"DELETE FROM `{self._t('layouts')}` WHERE fingerprint IN UNNEST(@f)",
+            job_config=self.bq.QueryJobConfig(query_parameters=[arr("f", "STRING", fps)]),
+        ))
+        self._write(lambda: self.client.query(
+            f"INSERT INTO `{self._t('layouts')}` (fingerprint, mapping, created_at) "
+            "SELECT f, PARSE_JSON(m), @t FROM UNNEST(@f) AS f WITH OFFSET i JOIN UNNEST(@m) AS m WITH OFFSET j ON i = j",
+            job_config=self.bq.QueryJobConfig(query_parameters=[
+                arr("f", "STRING", fps), arr("m", "STRING", maps),
+                self.bq.ScalarQueryParameter("t", "TIMESTAMP", datetime.now(timezone.utc)),
+            ]),
+        ))
+
     def save_layout(self, fingerprint: str, mapping: dict) -> None:
-        self.client.query(
-            f"DELETE FROM `{self._t('layouts')}` WHERE fingerprint=@f", job_config=self._params(f=("STRING", fingerprint))
-        ).result()
-        self.client.query(
-            f"INSERT INTO `{self._t('layouts')}` (fingerprint, mapping, created_at) VALUES (@f, PARSE_JSON(@m), @t)",
-            job_config=self._params(
-                f=("STRING", fingerprint), m=("STRING", json.dumps(mapping)), t=("TIMESTAMP", datetime.now(timezone.utc))
-            ),
-        ).result()
+        self.save_layouts({fingerprint: mapping})
 
     def count(self, table: str, run_id: str | None = None) -> int:
         q = f"SELECT COUNT(*) AS c FROM `{self._t(table)}`" + (" WHERE run_id=@r" if run_id else "")
