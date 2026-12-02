@@ -31,6 +31,18 @@ header[data-testid="stHeader"], footer, #MainMenu, [data-testid="stToolbar"], [d
 [data-testid="stMainBlockContainer"] {{
   background: #FFFFFF; border-radius: 20px; margin: 10px 10px 10px 0; padding: 2rem 3rem 5rem 3rem;
   max-width: none; min-height: calc(100vh - 20px);
+  flex-shrink: 0;   /* Streamlit >=1.5x lays the scroll area out as a flex column: without this the card stays one screen tall,
+                       long chats overflow it and the sticky chat input is stranded mid-page */
+}}
+/* chat input bar: pinned to the bottom of the white card, opaque so messages scroll underneath it */
+[data-testid="stBottom"] {{ background: transparent; }}
+[data-testid="stBottomBlockContainer"] {{
+  background: #FFFFFF; margin: 0 10px 10px 0; padding: .75rem 3rem 1rem 3rem; max-width: none;
+  width: calc(100% - 10px); border-radius: 0 0 20px 20px;
+}}
+/* on chat pages the card and the input bar read as one white card */
+[data-testid="stMainBlockContainer"]:has([data-testid="stChatMessage"]) {{
+  margin-bottom: 0; border-radius: 20px 20px 0 0; padding-bottom: 1rem; min-height: calc(100vh - 108px);
 }}
 [data-testid="stMain"] {{ background: transparent; }}
 
@@ -125,7 +137,9 @@ def _avatar(bg: str, inner: str) -> str:
     return "data:image/svg+xml;base64," + _b64.b64encode(svg.encode()).decode()
 
 
-USER_AVATAR = _avatar("#1B2A52", '<text x="32" y="40" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#fff">JS</text>')
+def user_avatar(initials: str) -> str:
+    return _avatar("#1B2A52", '<text x="32" y="40" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" '
+                              f'fill="#fff">{initials}</text>')
 ASSISTANT_AVATAR = _avatar("#EAF1FF", '<circle cx="29" cy="29" r="14" fill="none" stroke="#1F5FD6" stroke-width="4"/>'
                            '<path d="M39 39 L50 50" stroke="#1F5FD6" stroke-width="5" stroke-linecap="round"/>'
                            '<rect x="21" y="23" width="16" height="12" rx="4" fill="#1B2A52"/><circle cx="26" cy="29" r="2" fill="#7FE0FF"/>'

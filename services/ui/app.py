@@ -19,7 +19,9 @@ STAGES = [("Data Steward", "reads any Excel layout, maps headers, validates and 
           ("Forecaster", "next 4 quarters with BigQuery AI.FORECAST (TimesFM), plus a backtest"),
           ("Stock Planner", "safety stock, reorder point, order quantity, stockout date"),
           ("Transport", "standard (truck) vs express (air): days and benchmark cost")]
-USER_NAME = os.environ.get("UI_USER_NAME", "John Smith")   # single fixed user, no login (same name as the mock-up)
+USER_NAME = os.environ.get("UI_USER_NAME", "Jasti Sathvik")   # single fixed user, no login
+USER_INITIALS = "".join(w[0] for w in USER_NAME.split()[:2]).upper()
+USER_AVATAR = style.user_avatar(USER_INITIALS)
 
 st.set_page_config(page_title="AskAI - Stock Planning", page_icon="🔎", layout="wide", initial_sidebar_state="expanded")
 st.markdown(style.CSS, unsafe_allow_html=True)
@@ -88,8 +90,7 @@ def sidebar():
                 st.button(c["title"], key=f"chat_{c['id']}", on_click=open_chat, args=(c["id"],), icon=":material/chat_bubble_outline:")
         with st.container(key="sidebar_bottom"):
             st.button("Analytics", icon=":material/bar_chart:", on_click=go, args=("analytics",), key="nav_an")
-            initials = "".join(w[0] for w in USER_NAME.split()[:2]).upper()
-            st.markdown(f'<div class="usercard"><div class="avatar">{initials}</div><div><div class="uname">{USER_NAME}</div>'
+            st.markdown(f'<div class="usercard"><div class="avatar">{USER_INITIALS}</div><div><div class="uname">{USER_NAME}</div>'
                         f'<div class="usub">Demo account</div></div></div>'
                         '<div class="copyright">© 2026 All Rights Reserved by Quantum Integrators</div>', unsafe_allow_html=True)
 
@@ -192,7 +193,7 @@ def view_chat():
     h1.markdown(f'<div class="chat-head">{chat["title"]} <span class="agent-badge">● {chat["agent"]}</span></div>', unsafe_allow_html=True)
     h2.button(star, key="fav_btn", on_click=toggle_fav, args=(chat["id"],), help="Favourite")
     for m in chat["messages"]:
-        with st.chat_message(m["role"], avatar=style.USER_AVATAR if m["role"] == "user" else style.ASSISTANT_AVATAR):
+        with st.chat_message(m["role"], avatar=USER_AVATAR if m["role"] == "user" else style.ASSISTANT_AVATAR):
             if m.get("kind") == "run":
                 render_run_message(m, chat)
             else:
@@ -208,7 +209,7 @@ def view_chat():
         if not pend.get("shown"):
             pend["shown"] = True
             chat["messages"].append({"role": "user", "kind": "text", "text": user_text})
-            with st.chat_message("user", avatar=style.USER_AVATAR):
+            with st.chat_message("user", avatar=USER_AVATAR):
                 st.markdown(user_text)
         if names:
             st.session_state.pending = None        # a pipeline run must not be retried automatically
