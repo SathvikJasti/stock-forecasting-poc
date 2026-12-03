@@ -207,3 +207,10 @@ Walls include the debounce and ~3 s before the first event.
 
 ## v2 Phase 5 (2026-12-03): polish and release readiness
 - Guards: `tests/test_static.py` (pyflakes undefined names / redefinitions over shared/ and services/), `_compute_plan` / `_compute_transport` / `run_forecast_pipeline` tests against in-memory sinks. `README.md` (architecture, run, deploy), `docs/demo_script.md` (8-10 min stakeholder demo with fallback workspace `ws-20261203-163824-dcb3`).
+
+## v2 deployed and verified on Cloud Run (2026-12-03)
+All six services redeployed from branch `v2-workspaces-dashboard` (`DEPLOY_MODE=docker bash infra/deploy.sh`, venv first on PATH). REST scenario on Cloud Run, workspace `ws-20261203-205142-2432` ("Cloud e2e v2"):
+- 4 demo xlsx → v1 completed in 52 s wall, 0 LLM calls (ingest 12.6, assemble 4.8, forecast 5.9 from cache, plan 4.8, transport 5.3, summary 2.0); forecast 360 / plan 90 / transport 6 rows = `run-20261125-01` (0 differing rows).
+- + stock_levels_update.xlsx → v2 in 42 s: "3 new drugs to reorder, 3 earlier stock-outs"; "All 90 series cached — no AI.FORECAST needed".
+- Dashboard 0.9 s (order now 9, express 7, extra express $167,767); what-if defaults 0 changes (2.5 s), demand +20% → order_now +2, express +3 (4 decision, 7 quantity, 79 date-only rows).
+- DELETE /workspaces/{id} → 204, then 404. Remaining workspaces: Cloud e2e v2, the mixed-format one (ws-20261203-202907-02fc), the 8-version demo (ws-20261203-163824-dcb3).
