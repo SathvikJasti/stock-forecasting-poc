@@ -10,7 +10,7 @@ import time
 from datetime import datetime, timezone
 
 from . import auth
-from .config import settings
+from .config import retry_cfg, settings, table as _table
 from .logging import get_logger
 from .schemas import BQ_SCHEMAS
 
@@ -25,7 +25,7 @@ def _is_rate_limit(e: Exception) -> bool:
 
 class LocalSink:
     def __init__(self, directory: str | None = None):
-        self.tables: dict[str, list[dict]] = {t: [] for t in ("demand", "stock", "plan", "transport_options")}
+        self.tables: dict[str, list[dict]] = {t: [] for t in BQ_SCHEMAS if t not in ("layouts", "runs")}  # logical names
         self.layouts: dict[str, dict] = {}
         self.dir = pathlib.Path(directory) if directory else None
         if self.dir:
@@ -73,6 +73,15 @@ class LocalSink:
     def save_layout(self, fingerprint: str, mapping: dict) -> None:
         self.save_layouts({fingerprint: mapping})
 
+    def replace_staged(self, workspace_id: str, file_id: str, rows_by_table: dict[str, list[dict]]) -> dict[str, int]:
+        """Replace one file's staged rows: per table, drop rows of (workspace_id, file_id), then add `rows`."""
+        out = {}
+        for t, rows in rows_by_table.items():
+            self.tables[t] = [r for r in self.tables[t]
+                              if not (r["workspace_id"] == workspace_id and r["file_id"] == file_id)]
+            out[t] = self.insert(t, rows)
+        return out
+
     def count(self, table: str, run_id: str | None = None) -> int:
         return sum(1 for r in self.tables[table] if run_id is None or r["run_id"] == run_id)
 
@@ -87,23 +96,35 @@ class BigQuerySink:
         self.client = bigquery.Client(project=self.project, credentials=auth.credentials(), location=s["bq_location"])
 
     def _t(self, table: str) -> str:
-        return f"{self.project}.{self.dataset}.{table}"
+        return _table(table)           # logical name -> project.dataset.<configured table>
 
     def _params(self, **kw):
-        ps = [self.bq.ScalarQueryParameter(k, t, v) for k, (t, v) in kw.items()]
+        # a TYPE of 'ARRAY<T>' makes an array parameter (e.g. run_id IN UNNEST(@rs))
+        ps = [self.bq.ArrayQueryParameter(k, t[6:-1], list(v)) if t.startswith("ARRAY<") else self.bq.ScalarQueryParameter(k, t, v)
+              for k, (t, v) in kw.items()]
         # No result cache: these tables change during a run (runs.status, plan, ...). A status poll that raced the final
         # UPDATE was served from cache as "running" for minutes, so the UI never saw the run complete.
         return self.bq.QueryJobConfig(query_parameters=ps, use_query_cache=False)
 
+    def ensure_table(self, name: str) -> None:
+        """Create one logical table from BQ_SCHEMAS if it does not exist (no-op otherwise)."""
+        schema = [self.bq.SchemaField(n, t, mode=m) for n, t, m in BQ_SCHEMAS[name]]
+        tbl = self.client.create_table(self.bq.Table(self._t(name), schema=schema), exists_ok=True)
+        have = {f.name for f in tbl.schema}
+        missing = [f for f in schema if f.name not in have and f.mode != "REQUIRED"]
+        if missing:                      # columns added after the table was created (e.g. workspaces.deleted_at)
+            tbl.schema = list(tbl.schema) + missing
+            self.client.update_table(tbl, ["schema"])
+
     def ensure_tables(self) -> None:
-        for name, cols in BQ_SCHEMAS.items():
-            schema = [self.bq.SchemaField(n, t, mode=m) for n, t, m in cols]
-            self.client.create_table(self.bq.Table(self._t(name), schema=schema), exists_ok=True)
+        """All tables in BQ_SCHEMAS (demand, stock, ..., runs, run_events)."""
+        for name in BQ_SCHEMAS:
+            self.ensure_table(name)
 
     def _write(self, start_job):
         """Run a table-modifying job, retrying BigQuery's per-table rate limit (~5 updates / 10 s / table).
         `start_job` must create a NEW job each call (a failed job cannot be re-awaited)."""
-        delays = [2, 4, 8, 15]
+        delays = retry_cfg("bigquery")["delays_s"]
         for attempt in range(len(delays) + 1):
             try:
                 job = start_job()
@@ -127,14 +148,52 @@ class BigQuerySink:
         return job.num_dml_affected_rows or 0
 
     def replace_run(self, table: str, run_id: str, rows: list[dict]) -> int:
-        """Delete all rows of this run_id, then insert `rows` (idempotent re-run of a step)."""
-        self._write(lambda: self.client.query(
-            f"DELETE FROM `{self._t(table)}` WHERE run_id=@r", job_config=self._params(r=("STRING", run_id))))
-        return self.insert(table, rows)
+        """Delete all rows of this run_id, then insert `rows` (idempotent re-run of a step).
+        Measured on `plan` (90 rows): DELETE job ~2.1 s even when nothing matches, a COUNT check ~0.65 s, load job ~2.7 s.
+        So the DELETE only runs when the run already has rows (a first run skips ~1.4 s)."""
+        t0 = time.monotonic()
+        has_rows = self.count(table, run_id) > 0
+        t1 = time.monotonic()
+        if has_rows:
+            self._write(lambda: self.client.query(
+                f"DELETE FROM `{self._t(table)}` WHERE run_id=@r", job_config=self._params(r=("STRING", run_id))))
+        t2 = time.monotonic()
+        n = self.insert(table, rows)
+        log.info("replace_run", run_id=run_id, fields={"table": table, "rows": n, "had_rows": has_rows,
+                 "check_s": round(t1 - t0, 2), "delete_s": round(t2 - t1, 2), "load_s": round(time.monotonic() - t2, 2)})
+        return n
 
     def query(self, sql: str, **params) -> list[dict]:
         """Run a parameterised query; params are name=(TYPE, value)."""
         return [dict(r) for r in self.client.query(sql, job_config=self._params(**params)).result()]
+
+    def script(self, sql: str, **params) -> list[dict]:
+        """Run a (multi-statement) script that modifies tables, with rate-limit retries; returns the rows of its last
+        SELECT. params are name=(TYPE, value); a list value with TYPE 'ARRAY<T>' becomes an array parameter."""
+        def p(k, t, v):
+            if t.startswith("ARRAY<"):
+                return self.bq.ArrayQueryParameter(k, t[6:-1], list(v))
+            return self.bq.ScalarQueryParameter(k, t, v)
+        cfg = self.bq.QueryJobConfig(query_parameters=[p(k, t, v) for k, (t, v) in params.items()],
+                                     use_query_cache=False)
+        job = self._write(lambda: self.client.query(sql, job_config=cfg))
+        return [dict(r) for r in job.result()]
+
+    def replace_staged(self, workspace_id: str, file_id: str, rows_by_table: dict[str, list[dict]]) -> dict[str, int]:
+        """Replace one file's staged rows in each given table: one COUNT over all tables, a DELETE only where the file
+        already has rows (a first ingest skips it), one load per table with rows."""
+        names = list(rows_by_table)
+        counts = self.query("SELECT " + ", ".join(
+            f"(SELECT COUNT(*) FROM `{self._t(t)}` WHERE workspace_id=@w AND file_id=@f) AS c{i}"
+            for i, t in enumerate(names)), w=("STRING", workspace_id), f=("STRING", file_id))[0]
+        out = {}
+        for i, t in enumerate(names):
+            if counts[f"c{i}"]:
+                self._write(lambda t=t: self.client.query(
+                    f"DELETE FROM `{self._t(t)}` WHERE workspace_id=@w AND file_id=@f",
+                    job_config=self._params(w=("STRING", workspace_id), f=("STRING", file_id))))
+            out[t] = self.insert(t, rows_by_table[t])
+        return out
 
     def insert(self, table: str, rows: list[dict]) -> int:
         if not rows:

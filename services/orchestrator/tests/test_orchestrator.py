@@ -208,8 +208,10 @@ def test_check_uris_only_allows_project_bucket_raw_prefix():
     import service
     from shared.config import settings
     b = settings()["bucket"]
-    service.check_uris([f"gs://{b}/raw/r1/a.xlsx"])
-    for bad in [f"gs://other/raw/r1/a.xlsx", f"gs://{b}/output/r1/a.xlsx", f"gs://{b}/raw/r1/a.csv"]:
+    for ext in settings()["accepted_formats"]:
+        service.check_uris([f"gs://{b}/raw/r1/a{ext}", f"gs://{b}/raw/r1/A{ext.upper()}"])
+    assert {".xlsx", ".csv", ".tsv", ".pdf", ".json", ".parquet"} <= set(settings()["accepted_formats"])
+    for bad in [f"gs://other/raw/r1/a.xlsx", f"gs://{b}/output/r1/a.xlsx", f"gs://{b}/raw/r1/a.exe", f"gs://{b}/raw/r1/a.png"]:
         with pytest.raises(ValueError):
             service.check_uris([bad])
 

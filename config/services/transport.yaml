@@ -1,0 +1,33 @@
+include: [stock-planner]         # reads planner.as_of
+service:
+  model: MODEL_FLASH
+  prompt_file: prompts/transport.md
+  description: >-
+    For every drug that needs reordering, compares standard (truck) and express (air) shipping on days and
+    benchmark cost and recommends one. Returns a short JSON summary.
+  retries:
+    gemini: {attempts: 6, initial_delay: 2.0, max_delay: 40.0, exp_base: 2.0, http_status_codes: [429, 500, 503, 504]}
+    bigquery: {delays_s: [2, 4, 8, 15]}
+  server:
+    a2a_host: localhost
+    a2a_port: 8080
+    a2a_protocol: http
+    mcp_path: /mcp
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, cpu_boost: true, cpu_throttling: true}
+
+transport:
+  express_days: 2                # door-to-door air days after the supplier lead time
+  kg_per_short_ton: 907.185      # US short tons, matching BTS ton-miles
+  # Which distance prices/times BOTH modes. CFS pharma medians differ by mode (truck 73 mi local-heavy, air 679 mi), so
+  # comparing them on their own medians would compare different lanes (and truck would look 1 day / express 2 days).
+  #   shared_air_median: one reference lane = the air median for both modes (default; like-for-like comparison)
+  #   per_mode:          each mode uses its own median_distance_mi from transport_benchmarks (spec as originally written)
+  lane_distance_policy: shared_air_median
+  ground_days_by_distance:       # ASSUMPTION (typical LTL truck transit), upper bound of band (miles) -> days
+    - {max_mi: 150,  days: 1}
+    - {max_mi: 500,  days: 2}
+    - {max_mi: 1000, days: 3}
+    - {max_mi: 1500, days: 4}
+    - {max_mi: 2000, days: 5}
+    - {max_mi: 99999, days: 6}
+  benchmark_label: "benchmark: US national freight averages (BTS, CFS 2022)"

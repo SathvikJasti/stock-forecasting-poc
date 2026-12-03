@@ -1,7 +1,9 @@
 # Stock forecasting POC
 
-Upload Excel demand and stock files, get a forecast, a stock plan and a summary workbook that ends with a
-standard (truck) vs express (air) transport recommendation per drug that needs reordering.
+Upload demand and stock files (.xlsx, .csv, .tsv, .pdf text tables, .json, .parquet) into a workspace. Each change
+(add or remove a file) builds a new version: forecast, stock plan, a summary workbook that ends with a standard
+(truck) vs express (air) transport recommendation per drug that needs reordering, plus a dashboard with what-if
+scenarios and chat.
 
 Demand is real: CMS Medicaid State Drug Utilization Data (SDUD), NY / NJ / CA, 30 drugs, quarterly 2015-2025.
 Stock levels, lead times, min and max are **SIMULATED** and labelled so everywhere.
@@ -9,73 +11,101 @@ Transport costs are benchmarks (US national freight averages, BTS, CFS 2022), no
 
 ## Architecture
 
-```
-ui (Streamlit) -> orchestrator (REST + ADK LlmAgent, MODEL_PRO)
-                      |  A2A (Google ID tokens), one Cloud Run service per agent
-                      +-> data-steward  (MODEL_FLASH)  Excel -> mapped, validated rows -> demand, stock
-                      +-> forecaster    (MODEL_FLASH)  BigQuery AI.FORECAST (TimesFM 3.0), P10/P50/P90, backtest WAPE
-                      +-> stock-planner (MODEL_FLASH)  safety stock, reorder point, order qty, stockout date
-                      +-> transport    (MODEL_FLASH)  standard vs express days and cost, recommendation
-                   -> summary.xlsx in Cloud Storage
+```mermaid
+flowchart LR
+  UI[ui: Streamlit] -->|REST| ORCH[orchestrator: FastAPI + ADK, MODEL_PRO]
+  ORCH -->|MCP tool calls, ID tokens| DS[data-steward]
+  ORCH -->|MCP| FC[forecaster]
+  ORCH -->|MCP| SP[stock-planner]
+  ORCH -->|MCP| TR[transport]
+  ORCH -. "A2A (reasoning)" .-> DS & FC & SP & TR
+  UI -->|upload| GCS[(Cloud Storage raw/ output/)]
+  DS --> BQ[(BigQuery stockpoc)]
+  FC -->|AI.FORECAST TimesFM| BQ
+  SP --> BQ
+  TR --> BQ
+  ORCH --> BQ
+  ORCH --> GCS
+  DS -. "header mapping, unknown layouts only" .-> GEM[Gemini on Vertex AI]
+  ORCH -. chat .-> GEM
 ```
 
-- Agents pass data through BigQuery (dataset `stockpoc`), keyed by `run_id`; they return short JSON summaries.
-- The LLM never does arithmetic. Forecasts come from `AI.FORECAST`; stock and transport numbers come from pure,
-  unit-tested Python (`services/stock-planner/policy.py`, `services/transport/shipping.py`). The LLM proposes
-  header mappings (validated in code) and explains results.
-- All model names, service levels and thresholds are in `config/settings.yaml`.
+Every agent is its own Cloud Run service (`stockpoc-<name>`), private, called with Google ID tokens. The pipeline
+(ingest, assemble, forecast, plan, transport, summary) is sequenced in code by the orchestrator as MCP tool calls;
+agents pass data through BigQuery keyed by `run_id` and return short JSON summaries.
 
-Layout: `config/`, `shared/` (config, bq, gcs, auth, logging), `services/<name>/`, `prep/` (one-off data prep),
-`infra/` (setup, deploy, local runners), `data/demo/` (the four upload files).
+### Where the LLM is and is not used
+- **Not used (0 tokens):** the whole pipeline, all arithmetic, the dashboard, what-if scenarios, diffs. Forecasts
+  are BigQuery `AI.FORECAST` (TimesFM 3.0); stock and transport numbers are plain, unit-tested Python
+  (`services/stock-planner/policy.py`, `services/transport/shipping.py`).
+- **Used:** (1) the data steward asks Gemini to map headers of a layout it has never seen (checked in code, then
+  cached in `layouts`, so the next file with that layout costs 0 LLM calls); (2) chat and "ask about this chart"
+  (explains tool results, never computes); (3) agent reasoning over A2A.
+- Every run reports its LLM call and token counts.
+
+## Layout
+```
+config/base.yaml, config/services/<svc>.yaml, config/prompts/<svc>.md   # models, thresholds, tables, prompts, deploy sizes
+shared/          # config, bq, gcs, auth, logging, progress, mcp_tools, service_app
+services/<name>/ # agent.py, tools.py, main.py, Dockerfile, requirements.txt, tests/
+prep/            # one-off data prep (SDUD, drug selection, freight benchmarks, demo files)
+infra/           # setup, deploy.sh, local runners, checks
+data/demo/       # upload files; data/demo/formats/ has the same data as csv/pdf/json/parquet
+docs/            # demo_script.md
+```
+Nothing tunable is hard-coded: model names, service levels, thresholds, table names and prompts come from `config/`
+(guarded by `tests/test_config.py`).
 
 ## Run locally
-
 ```
 python -m venv .venv && .venv\Scripts\activate && pip install -r requirements-dev.txt
 gcloud auth login <work account>
-python infra/local_agents.py                      # four agents on ports 8101-8104
-cd services/orchestrator && uvicorn main:app --port 8100     # PYTHONPATH = repo root
-cd services/ui && streamlit run app.py --server.port 8501    # PYTHONPATH = repo root
-bash infra/stop_local.sh                          # stop everything
+export PYTHONPATH=$PWD
+python infra/local_agents.py --orchestrator                   # 4 agents on 8101-8104 + orchestrator on 8100
+cd services/ui && streamlit run app.py --server.port 8501      # then open http://localhost:8501
+bash infra/stop_local.sh                                       # stop everything (and the Streamlit port)
 ```
-Tests: `python -m pytest services/<name>` (per service).
+
+## Tests
+```
+python -m pytest tests -q                                      # config guard + pyflakes static guard
+for s in data-steward forecaster stock-planner transport orchestrator ui; do python -m pytest services/$s -q; done
+```
+Run per service (each has its own `tools.py`). `deploy.sh` runs a service's tests before deploying it.
 
 ## Deploy (Cloud Run, project qi-ai-sbx, us-central1)
-
 ```
 gcloud auth login <work account>
-gcloud auth configure-docker us-central1-docker.pkg.dev     # once; Docker Desktop must run
-DEPLOY_MODE=docker bash infra/deploy.sh [service ...]       # default: all six, agents first
+gcloud auth configure-docker us-central1-docker.pkg.dev       # once; Docker Desktop must run
+DEPLOY_MODE=docker bash infra/deploy.sh [service ...]         # venv first on PATH; default: all six, agents first
 ```
-`deploy.sh` copies `shared/` and `config/` into each service, runs pytest, builds and pushes the image, deploys with
-the `stockpoc-<service>` service account. Services are private. Needed from IT (already granted): Cloud Run
-developer, `run.invoker` (orchestrator -> agents, ui -> orchestrator), service-account roles for BigQuery,
-bucket and Vertex AI.
+`deploy.sh` copies `shared/` and `config/` into each service, runs pytest, builds and pushes the image and deploys
+with the `stockpoc-<service>` service account (settings from `service.deploy` in `config/services/<svc>.yaml`).
+Services are private. The `setIamPolicy` warnings are expected: IT already granted `run.invoker`
+(orchestrator -> agents, ui -> orchestrator) and the service-account roles.
 
-Open the private UI: `gcloud run services proxy stockpoc-ui --region us-central1 --project qi-ai-sbx --port 8080`
-then http://localhost:8080.
-
-Demo-day warm-up (avoids cold starts):
+Open the private UI: `gcloud run services proxy stockpoc-ui --region us-central1 --project qi-ai-sbx --port 8080`,
+then http://localhost:8080. Demo-day warm-up (avoids cold starts), set back to 0 afterwards:
 ```
 for s in orchestrator data-steward forecaster stock-planner transport ui; do
   gcloud run services update stockpoc-$s --min-instances 1 --region us-central1 --project qi-ai-sbx; done
 ```
-Set back to 0 afterwards to stop paying for idle instances.
 
 ## REST API (orchestrator)
-
-`POST /runs {files|run_id}` (202), `GET /runs/{id}`, `GET /runs/{id}/summary`, `GET /runs/{id}/summary/download`,
-`POST /chat {run_id, message, session_id?}`, `GET /health`.
-Files must be `.xlsx` under `gs://qi-ai-sbx-stockpoc/raw/<run_id>/`.
+`POST /workspaces`, `GET /workspaces/{id}`, `POST /workspaces/{id}/files`, `DELETE /workspaces/{id}/files/{file_id}`,
+`GET /workspaces/{id}/versions/{n}/summary/download`, `GET /workspaces/{id}/dashboard`, `POST /workspaces/{id}/whatif`,
+`POST /chat {workspace_id, message, version?, context?}`, `GET /runs/{id}/events`, `GET /health`.
+Uploads go to `gs://qi-ai-sbx-stockpoc/raw/<workspace>/` and must have an accepted extension (`accepted_formats`).
 
 ## Caveats
-
-- Stock data is simulated from defaults in `config/settings.yaml`; no client stock data was used.
-- SDUD product names are truncated to 10 characters by the source; they are shown as given. Suppressed rows (<11 Rx) are excluded.
+- Stock data is simulated from defaults in `config/`; no client stock data was used.
+- SDUD product names are truncated to 10 characters by the source. Suppressed rows (<11 Rx) are excluded.
 - Transport: both modes use the same median air lane (679 mi); ground transit days by distance band are an
   assumption; express is 2 days. Costs are benchmarks, not quotes.
-- Stockout dates are relative to the first forecast quarter (2026-01-01), not today (`planner.as_of`).
-- Forecast quantiles are clamped so P10 <= P50 <= P90 when `AI.FORECAST` crosses them (flagged in `quantile_adjusted`).
-- Chat sessions and UI chats are in memory per instance and are lost on restart. Signed download links need
-  `serviceAccountTokenCreator` for the orchestrator SA; without it the authenticated download is used.
-- Not in scope: approvals, versioning, memory, auth beyond Cloud Run IAM, GxP.
+- Stock-out dates use the high-demand case (P90) and are relative to the first forecast quarter (2026-01-01), not
+  today (`planner.as_of`).
+- Forecast quantiles are clamped so P10 <= P50 <= P90 when `AI.FORECAST` crosses them (`quantile_adjusted`).
+- PDF ingestion reads text tables only (no scanned PDFs or images).
+- Signed download links need `serviceAccountTokenCreator` for the orchestrator SA; otherwise the authenticated
+  download is used.
+- Not in scope: approvals, memory, auth beyond Cloud Run IAM, GxP.

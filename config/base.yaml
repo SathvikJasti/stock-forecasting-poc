@@ -1,0 +1,53 @@
+# Shared settings (project, models, table names). Per-service settings live in config/services/<service>.yaml,
+# prompts in config/prompts/<service>.md. shared/config.py merges them (see its docstring).
+# Model IDs below are confirmed by infra/checks/check_models.py (see CLAUDE.md).
+project: qi-ai-sbx
+project_number: 246427074276   # used to build deterministic Cloud Run URLs
+region: us-central1          # Cloud Run, Artifact Registry, Vertex AI
+bq_location: us-central1     # must match the IT-created dataset location
+dataset: stockpoc
+bucket: qi-ai-sbx-stockpoc
+artifact_repo: stockpoc
+
+model_location: global       # Gemini 3.x models resolve ONLY in "global" for this project (404 in us-central1)
+models:
+  MODEL_PRO: gemini-3.1-pro-preview   # orchestrator
+  MODEL_FLASH: gemini-3.5-flash       # agents
+
+# logical table name -> BigQuery table name in `dataset`. Code always uses the logical name via shared.config.table().
+tables:
+  demand: demand
+  stock: stock
+  forecast: forecast
+  plan: plan
+  runs: runs
+  layouts: layouts
+  transport_benchmarks: transport_benchmarks
+  transport_options: transport_options
+  run_events: run_events
+  demand_staged: demand_staged          # v2: rows per (workspace_id, file_id), parsed once
+  stock_staged: stock_staged
+  workspaces: workspaces
+  workspace_files: workspace_files
+  versions: versions
+  chat_messages: chat_messages
+  forecast_cache: forecast_cache        # per-series forecast keyed by a hash of that series' demand
+
+accepted_formats: [".xlsx", ".csv", ".tsv", ".pdf", ".json", ".parquet"]   # upload types (UI + orchestrator); scanned PDFs / images are NOT supported (text PDFs only)
+
+service_prefix: stockpoc-      # Cloud Run service / service account / image name prefix
+cloud_run_url_pattern: "https://{prefix}{name}-{project_number}.{region}.run.app"
+
+stock_defaults:                  # used only if calibration parsing is skipped
+  months_of_cover: {min: 0.5, max: 4.0}
+  lead_time_days: {min: 3, max: 21}
+  min_multiple: 1.0
+  max_multiple: 3.0
+
+services:                        # one service account per service
+  - ui
+  - orchestrator
+  - data-steward
+  - forecaster
+  - stock-planner
+  - transport

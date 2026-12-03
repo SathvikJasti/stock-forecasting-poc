@@ -10,3 +10,8 @@ pyyaml
 uvicorn
 streamlit>=1.50
 pytest
+fpdf2
+pyarrow
+pandas
+pdfplumber==0.11.11
+pyflakes

@@ -1,0 +1,45 @@
+service:
+  model: MODEL_FLASH
+  prompt_file: prompts/data-steward.md
+  description: >-
+    Reads uploaded Excel files, maps their headers to the demand/stock schema, validates the rows and loads
+    them into BigQuery for a run_id. Returns a short JSON summary per file.
+  retries:
+    gemini: {attempts: 6, initial_delay: 2.0, max_delay: 40.0, exp_base: 2.0, http_status_codes: [429, 500, 503, 504]}
+    bigquery: {delays_s: [2, 4, 8, 15]}
+    mapping_attempts: 3          # Gemini header-mapping calls before giving up
+  server:
+    a2a_host: localhost
+    a2a_port: 8080
+    a2a_protocol: http
+    mcp_path: /mcp
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, cpu_boost: true, cpu_throttling: true}
+
+formats:                         # data-steward readers (readers.py). The accepted list is base.yaml accepted_formats;
+  allowed: [xlsx, csv, tsv, pdf, json, parquet]   # this list is only the fallback when accepted_formats is not set
+  max_bytes: 52428800            # 50 MB per uploaded file
+  csv:
+    encodings: [utf-8-sig, cp1252]                 # tried in order
+    fallback_delimiters: [",", ";", "\t", "|"]    # Sniffer candidates; used in this order when it cannot decide
+    sniff_lines: 50
+  pdf:
+    min_rows: 2                  # a PDF table needs at least this many rows (header included) to be read
+
+steward:                         # data-steward service
+  allowed_states: [NY, NJ, CA]
+  state_names: {NEW YORK: NY, NEW JERSEY: NJ, CALIFORNIA: CA}
+  min_confidence: 0.6            # below this on a required field: needs review, nothing is loaded
+  header_scan_rows: 30
+  sample_rows: 20
+  mapping_sample_rows: 5         # data rows shown to the LLM in the mapping prompt
+  mapping_temperature: 0
+  quarantine_top_reasons: 10     # ingest_file quality report: most frequent reason classes
+  quarantine_sample: 5           # ingest_file quality report: first quarantined rows shown
+  parse_workers: 4               # files prepared concurrently
+  header_min_filled: 3           # header row: at least this many filled cells (and in the next row)
+  header_text_ratio: 0.8         # header row: at least this share of filled cells is text
+  quarter_year_min: 1990
+  quarter_year_max: 2100
+  date_formats: ["%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d"]
+  demand_keywords: ['\bquarter\b', '\bqtr\b', '\bperiod\b', '\bunits?\b(?! price)', 'prescription', '\brx\b', 'dollar', 'reimburs', 'amount']
+  stock_keywords: ['on hand', 'on-hand', 'stock', 'inventory', 'lead', '\bmin', '\bmax', 'price']

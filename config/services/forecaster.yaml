@@ -1,0 +1,26 @@
+service:
+  model: MODEL_FLASH
+  prompt_file: prompts/forecaster.md
+  description: >-
+    Forecasts the next 4 quarters of demand per drug and state (P10/P50/P90) with BigQuery AI.FORECAST
+    (TimesFM), runs a 4-quarter hold-out backtest (WAPE) and returns a short JSON summary.
+  retries:
+    gemini: {attempts: 6, initial_delay: 2.0, max_delay: 40.0, exp_base: 2.0, http_status_codes: [429, 500, 503, 504]}
+    bigquery: {delays_s: [2, 4, 8, 15]}
+  server:
+    a2a_host: localhost
+    a2a_port: 8080
+    a2a_protocol: http
+    mcp_path: /mcp
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, cpu_boost: true, cpu_throttling: true}
+
+forecast:
+  model: TimesFM 3.0             # AI.FORECAST model arg; 2.0, 2.5 (default) and 3.0 all confirmed by check_forecast.py
+  horizon_quarters: 4
+  confidence_level: 0.8          # lower/upper bound = P10/P90
+  data_col: units                # AI.FORECAST input columns of the demand table
+  timestamp_col: quarter_start
+  id_cols: [state, drug]
+  cache_enabled: true            # reuse forecast_cache per series (key: state, drug, hash of its demand rows, model,
+                                 # horizon, confidence). Verified 2026-12-03: a series' AI.FORECAST result does not depend
+                                 # on the other series in the job. false = forecast every series, cache untouched.

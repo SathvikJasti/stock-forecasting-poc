@@ -6,17 +6,20 @@ from google.adk.models import Gemini
 from google.genai import types
 
 from . import auth
-from .config import settings
+from .config import retry_cfg, service_cfg, settings
 
 
-def make_model(model_key: str = "MODEL_FLASH") -> Gemini:
+def make_model(model_key: str | None = None, service: str | None = None) -> Gemini:
+    """Gemini for `service` (default $SERVICE_NAME): model key from its config (`service.model`) unless `model_key` is given."""
     s = settings()
+    model_key = model_key or service_cfg(service)["model"]
     kw = {"vertexai": True, "project": s["project"], "location": s["model_location"]}
     try:
         google.auth.default()
     except google.auth.exceptions.DefaultCredentialsError:
         kw["credentials"] = auth.credentials()
     # Vertex returns 429 RESOURCE_EXHAUSTED under bursts; retry with exponential backoff instead of failing the step.
-    retry = types.HttpRetryOptions(attempts=6, initial_delay=2.0, max_delay=40.0, exp_base=2.0,
-                                   http_status_codes=[429, 500, 503, 504])
+    r = retry_cfg("gemini", service)
+    retry = types.HttpRetryOptions(attempts=r["attempts"], initial_delay=r["initial_delay"], max_delay=r["max_delay"],
+                                   exp_base=r["exp_base"], http_status_codes=r["http_status_codes"])
     return Gemini(model=s["models"][model_key], client_kwargs=kw, retry_options=retry)

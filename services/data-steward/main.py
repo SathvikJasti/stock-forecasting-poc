@@ -1,17 +1,8 @@
-"""Serve the Data Steward over A2A. Cloud Run: set A2A_HOST=<service>-<project-number>.<region>.run.app,
-A2A_PORT=443, A2A_PROTOCOL=https so the agent card advertises the public URL."""
-import os
-
-from google.adk.a2a.utils.agent_to_a2a import to_a2a
-from starlette.responses import PlainTextResponse
-from starlette.routing import Route
-
+"""Serve the Data Steward over A2A (reasoning/chat) and MCP at service.server.mcp_path (direct tool calls from the orchestrator
+pipeline, no LLM). Cloud Run: A2A_HOST=<service>-<project-number>.<region>.run.app, A2A_PORT=443, A2A_PROTOCOL=https
+so the agent card advertises, and MCP accepts, the public URL. See shared/service_app.py."""
 from agent import root_agent
+from shared.service_app import build_service_app
+from tools import assemble_run, ingest_file, process_files
 
-app = to_a2a(
-    root_agent,
-    host=os.environ.get("A2A_HOST", "localhost"),
-    port=int(os.environ.get("A2A_PORT", "8080")),
-    protocol=os.environ.get("A2A_PROTOCOL", "http"),
-)
-app.routes.append(Route("/healthz", lambda request: PlainTextResponse("ok")))
+app = build_service_app(root_agent, [process_files, ingest_file, assemble_run], "data-steward")

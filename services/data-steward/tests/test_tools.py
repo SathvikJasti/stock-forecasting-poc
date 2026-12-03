@@ -288,3 +288,46 @@ def test_demo_files_row_counts():
     assert sink.count("demand") == 3960 and sink.count("stock") == 90
     ca = [r for r in sink.tables["demand"] if r["source_file"] == "demand_CA.xlsx"]
     assert min(r["quarter_start"] for r in ca) == "2015-01-01" and max(r["quarter_start"] for r in ca) == "2025-10-01"
+
+
+def test_parallel_order_and_progress(tmp_path, monkeypatch):
+    import time
+    from shared import progress
+    hdr = ["State", "Drug", "Quarter Start", "Units"]
+    names = ["NY", "NJ", "CA", "NY"]
+    files = [_wb(tmp_path / f"d{i}.xlsx", hdr, [(st, "x", "2024 Q1", i)]) for i, st in enumerate(names)]
+    orig = tools._load_sheets
+    # earlier files are slower, so completion order differs from input order
+    monkeypatch.setattr(tools, "_load_sheets", lambda s: (time.sleep(0.3 - 0.08 * files.index(s)), orig(s))[1])
+    lines = []
+    with progress.track(sink=lambda m, d, t: lines.append((m, d, t))):
+        out = tools._process("rp", files, LocalSink(), fake_llm())
+    assert [r["file"] for r in out] == [f"d{i}.xlsx" for i in range(4)]
+    msgs = [m for m, _, _ in lines]
+    assert "Reading d0.xlsx" in msgs and any("validated 1 rows, 0 quarantined" in m for m in msgs)
+    assert any(m.startswith("Loading demand (4 rows)") for m in msgs)
+    assert all(d is not None and t == 4 for _, d, t in lines)           # every report carries done/total
+    assert sorted(d for m, d, t in lines if "validated" in m) == [1, 2, 3, 4]
+    assert sum("mapped by Gemini" in m for m in msgs) == 1 and sum("learned layout" in m for m in msgs) == 3
+
+
+def test_gemini_call_reports_tokens(monkeypatch):
+    import types as _t
+    from shared import progress
+    resp = _t.SimpleNamespace(text='{"fields": []}', usage_metadata=_t.SimpleNamespace(total_token_count=321))
+
+    class _Client:
+        def __init__(self, **kw):
+            self.models = _t.SimpleNamespace(generate_content=lambda **kw: resp)
+
+    import google.genai as genai
+    monkeypatch.setattr(genai, "Client", _Client)
+    monkeypatch.setattr(tools.auth, "credentials", lambda: None)
+    monkeypatch.setenv("SERVICE_NAME", "data-steward")
+    with progress.track() as t:
+        assert tools._gemini_call("p") == {"fields": []}
+    assert t.usage() == {"llm_calls": 1, "llm_tokens": 321}
+    resp.usage_metadata = None
+    with progress.track() as t:
+        tools._gemini_call("p")
+    assert t.usage() == {"llm_calls": 1, "llm_tokens": 0}

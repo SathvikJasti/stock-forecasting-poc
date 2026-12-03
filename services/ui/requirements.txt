@@ -3,3 +3,4 @@ httpx
 google-cloud-storage
 google-auth
 pyyaml
+tzdata

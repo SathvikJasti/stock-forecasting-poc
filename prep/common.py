@@ -1,6 +1,8 @@
-import pathlib, yaml
+import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CFG = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())
+sys.path.insert(0, str(ROOT))
+from shared.config import settings
+CFG = settings()   # merged config/base.yaml + config/services/*.yaml
 STATES = ["NY", "NJ", "CA"]
 PREP = ROOT / "prep"
 OUT = PREP / "output"

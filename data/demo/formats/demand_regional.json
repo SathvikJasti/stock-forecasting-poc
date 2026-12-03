@@ -1,0 +1,10562 @@
+[
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2015 Q1",
+  "qty": 12406197.614,
+  "rx_count": 85733,
+  "paid_usd": 1157263.8
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2015 Q2",
+  "qty": 7313243.756,
+  "rx_count": 51718,
+  "paid_usd": 668695.24
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2015 Q3",
+  "qty": 7649550.75,
+  "rx_count": 50488,
+  "paid_usd": 670508.18
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2015 Q4",
+  "qty": 8404048.818,
+  "rx_count": 58992,
+  "paid_usd": 729676.86
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2016 Q1",
+  "qty": 10705780.903,
+  "rx_count": 76666,
+  "paid_usd": 956395.06
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2016 Q2",
+  "qty": 10646305.752,
+  "rx_count": 73189,
+  "paid_usd": 965127.01
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2016 Q3",
+  "qty": 4726891.941,
+  "rx_count": 32222,
+  "paid_usd": 398293.72
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2016 Q4",
+  "qty": 14438691.192,
+  "rx_count": 101015,
+  "paid_usd": 1310803.36
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2017 Q1",
+  "qty": 9165345.74,
+  "rx_count": 64557,
+  "paid_usd": 753428.39
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2017 Q2",
+  "qty": 7622276.63,
+  "rx_count": 53928,
+  "paid_usd": 598440.73
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2017 Q3",
+  "qty": 6500311.93,
+  "rx_count": 44261,
+  "paid_usd": 500986.65
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2017 Q4",
+  "qty": 9694011.413,
+  "rx_count": 70529,
+  "paid_usd": 811040.46
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2018 Q1",
+  "qty": 9255183.096,
+  "rx_count": 67384,
+  "paid_usd": 750555.59
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2018 Q2",
+  "qty": 7770946.769,
+  "rx_count": 55915,
+  "paid_usd": 586318.21
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2018 Q3",
+  "qty": 6479717.226,
+  "rx_count": 44979,
+  "paid_usd": 465496.76
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2018 Q4",
+  "qty": 10014428.137,
+  "rx_count": 74828,
+  "paid_usd": 736956.61
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2019 Q1",
+  "qty": 9361569.002,
+  "rx_count": 107153,
+  "paid_usd": 2415020.73
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2019 Q2",
+  "qty": 9182514.797,
+  "rx_count": 155168,
+  "paid_usd": 4679079.48
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2019 Q3",
+  "qty": 8382790.073,
+  "rx_count": 157055,
+  "paid_usd": 5161868.64
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2019 Q4",
+  "qty": 11222222.991,
+  "rx_count": 191580,
+  "paid_usd": 5440525.09
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2020 Q1",
+  "qty": 11707031.352,
+  "rx_count": 199361,
+  "paid_usd": 5525655.78
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2020 Q2",
+  "qty": 7463290.36,
+  "rx_count": 145146,
+  "paid_usd": 4631047.65
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2020 Q3",
+  "qty": 7527064.774,
+  "rx_count": 134032,
+  "paid_usd": 4042974.57
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2020 Q4",
+  "qty": 7560991.925,
+  "rx_count": 144931,
+  "paid_usd": 4310684.28
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2021 Q1",
+  "qty": 7141407.43,
+  "rx_count": 139086,
+  "paid_usd": 4168581.29
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2021 Q2",
+  "qty": 8153403.356,
+  "rx_count": 145040,
+  "paid_usd": 3914065.91
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2021 Q3",
+  "qty": 7705771.122,
+  "rx_count": 145860,
+  "paid_usd": 3676179.9
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2021 Q4",
+  "qty": 9724694.564,
+  "rx_count": 172344,
+  "paid_usd": 4126889.6
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2022 Q1",
+  "qty": 8048942.1,
+  "rx_count": 154807,
+  "paid_usd": 3810994.15
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2022 Q2",
+  "qty": 10069382.193,
+  "rx_count": 164933,
+  "paid_usd": 3944457.83
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2022 Q3",
+  "qty": 8136474.353,
+  "rx_count": 152782,
+  "paid_usd": 3848306.32
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2022 Q4",
+  "qty": 11298483.626,
+  "rx_count": 197549,
+  "paid_usd": 4449558.55
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2023 Q1",
+  "qty": 8507215.5,
+  "rx_count": 173313,
+  "paid_usd": 3987730.71
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2023 Q2",
+  "qty": 7792438.822,
+  "rx_count": 169498,
+  "paid_usd": 3979703.8
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2023 Q3",
+  "qty": 6697916.54,
+  "rx_count": 154534,
+  "paid_usd": 3705876.62
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2023 Q4",
+  "qty": 9841729.652,
+  "rx_count": 190614,
+  "paid_usd": 4086677.55
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2024 Q1",
+  "qty": 8349167.242,
+  "rx_count": 165521,
+  "paid_usd": 3578525.13
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2024 Q2",
+  "qty": 6992004.06,
+  "rx_count": 144215,
+  "paid_usd": 3074990.27
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2024 Q3",
+  "qty": 5944869.3,
+  "rx_count": 126426,
+  "paid_usd": 2876374.01
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2024 Q4",
+  "qty": 8475531.31,
+  "rx_count": 151529,
+  "paid_usd": 3145080.9
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2025 Q1",
+  "qty": 7481778.24,
+  "rx_count": 141942,
+  "paid_usd": 2976542.35
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2025 Q2",
+  "qty": 6687989.32,
+  "rx_count": 126874,
+  "paid_usd": 2674183.5
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2025 Q3",
+  "qty": 5494829.79,
+  "rx_count": 110699,
+  "paid_usd": 2245009.63
+ },
+ {
+  "region": "NJ",
+  "product": "ALBUTEROL",
+  "period": "2025 Q4",
+  "qty": 7034482.91,
+  "rx_count": 128929,
+  "paid_usd": 2364997.88
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2015 Q1",
+  "qty": 4151225,
+  "rx_count": 67948,
+  "paid_usd": 272400.38
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2015 Q2",
+  "qty": 2839491,
+  "rx_count": 46876,
+  "paid_usd": 179341.23
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2015 Q3",
+  "qty": 4055647,
+  "rx_count": 66374,
+  "paid_usd": 258411.67
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2015 Q4",
+  "qty": 3455037.5,
+  "rx_count": 56881,
+  "paid_usd": 209848.62
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2016 Q1",
+  "qty": 3896448.2,
+  "rx_count": 63350,
+  "paid_usd": 263401.66
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2016 Q2",
+  "qty": 4585069.3,
+  "rx_count": 74521,
+  "paid_usd": 317414.97
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2016 Q3",
+  "qty": 2724669,
+  "rx_count": 44358,
+  "paid_usd": 188593.85
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2016 Q4",
+  "qty": 5976847.4,
+  "rx_count": 97576,
+  "paid_usd": 470824.51
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2017 Q1",
+  "qty": 3571411.4,
+  "rx_count": 58738,
+  "paid_usd": 262376.32
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2017 Q2",
+  "qty": 3510873.9,
+  "rx_count": 57651,
+  "paid_usd": 258363.31
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2017 Q3",
+  "qty": 3332507,
+  "rx_count": 55035,
+  "paid_usd": 255344.07
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2017 Q4",
+  "qty": 3208202.1,
+  "rx_count": 52996,
+  "paid_usd": 238977.38
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2018 Q1",
+  "qty": 3071924.8,
+  "rx_count": 51110,
+  "paid_usd": 205741.45
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2018 Q2",
+  "qty": 3010878.02,
+  "rx_count": 50824,
+  "paid_usd": 204878.09
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2018 Q3",
+  "qty": 2893669,
+  "rx_count": 49051,
+  "paid_usd": 194381.35
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2018 Q4",
+  "qty": 2819073.7,
+  "rx_count": 47616,
+  "paid_usd": 196098.85
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2019 Q1",
+  "qty": 2699390,
+  "rx_count": 45810,
+  "paid_usd": 190466.96
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2019 Q2",
+  "qty": 2784882.5,
+  "rx_count": 47173,
+  "paid_usd": 208088.04
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2019 Q3",
+  "qty": 2785067,
+  "rx_count": 47363,
+  "paid_usd": 206893.98
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2019 Q4",
+  "qty": 2708621,
+  "rx_count": 46053,
+  "paid_usd": 197019.13
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2020 Q1",
+  "qty": 2752340.23,
+  "rx_count": 46759,
+  "paid_usd": 206780.74
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2020 Q2",
+  "qty": 2855296.112,
+  "rx_count": 48070,
+  "paid_usd": 219678.47
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2020 Q3",
+  "qty": 2928707.5,
+  "rx_count": 49442,
+  "paid_usd": 225809.14
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2020 Q4",
+  "qty": 2996659,
+  "rx_count": 50543,
+  "paid_usd": 217595.25
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2021 Q1",
+  "qty": 2947849,
+  "rx_count": 50044,
+  "paid_usd": 225962.14
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2021 Q2",
+  "qty": 2888014,
+  "rx_count": 49529,
+  "paid_usd": 212720.97
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2021 Q3",
+  "qty": 2926478,
+  "rx_count": 50409,
+  "paid_usd": 228687.33
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2021 Q4",
+  "qty": 2886302,
+  "rx_count": 49566,
+  "paid_usd": 239059.21
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2022 Q1",
+  "qty": 2847069.5,
+  "rx_count": 49303,
+  "paid_usd": 246315.93
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2022 Q2",
+  "qty": 2846377.5,
+  "rx_count": 49387,
+  "paid_usd": 236176.65
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2022 Q3",
+  "qty": 2830841.25,
+  "rx_count": 49004,
+  "paid_usd": 233365.14
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2022 Q4",
+  "qty": 2764043.5,
+  "rx_count": 48013,
+  "paid_usd": 231904.38
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2023 Q1",
+  "qty": 2752430.5,
+  "rx_count": 48158,
+  "paid_usd": 205107.38
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2023 Q2",
+  "qty": 2713192.5,
+  "rx_count": 47748,
+  "paid_usd": 204548.02
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2023 Q3",
+  "qty": 2622748,
+  "rx_count": 46232,
+  "paid_usd": 196622.64
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2023 Q4",
+  "qty": 2461732,
+  "rx_count": 43236,
+  "paid_usd": 183982.87
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2024 Q1",
+  "qty": 2358993,
+  "rx_count": 41531,
+  "paid_usd": 175539.7
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2024 Q2",
+  "qty": 2256445,
+  "rx_count": 39630,
+  "paid_usd": 159414.63
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2024 Q3",
+  "qty": 2155712,
+  "rx_count": 38049,
+  "paid_usd": 156014.93
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2024 Q4",
+  "qty": 2112233,
+  "rx_count": 37025,
+  "paid_usd": 157686.16
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2025 Q1",
+  "qty": 2019104,
+  "rx_count": 35737,
+  "paid_usd": 157705.11
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2025 Q2",
+  "qty": 2030259,
+  "rx_count": 36058,
+  "paid_usd": 159054.01
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2025 Q3",
+  "qty": 2010398.5,
+  "rx_count": 35528,
+  "paid_usd": 155487.18
+ },
+ {
+  "region": "NJ",
+  "product": "ALPRAZOLAM",
+  "period": "2025 Q4",
+  "qty": 1989776.3,
+  "rx_count": 35370,
+  "paid_usd": 151805.63
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2015 Q1",
+  "qty": 12651274.9,
+  "rx_count": 148860,
+  "paid_usd": 1115080.57
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2015 Q2",
+  "qty": 7939368.411,
+  "rx_count": 97677,
+  "paid_usd": 680977.52
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2015 Q3",
+  "qty": 7905318.3,
+  "rx_count": 104928,
+  "paid_usd": 700095.96
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2015 Q4",
+  "qty": 7826367.3,
+  "rx_count": 101007,
+  "paid_usd": 695270.18
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2016 Q1",
+  "qty": 11169575.783,
+  "rx_count": 132335,
+  "paid_usd": 888213.06
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2016 Q2",
+  "qty": 13155758.65,
+  "rx_count": 154207,
+  "paid_usd": 1138155.02
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2016 Q3",
+  "qty": 4947284.3,
+  "rx_count": 65541,
+  "paid_usd": 462892.88
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2016 Q4",
+  "qty": 13882267.45,
+  "rx_count": 171672,
+  "paid_usd": 1208328.52
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2017 Q1",
+  "qty": 12011290.463,
+  "rx_count": 136710,
+  "paid_usd": 923422.31
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2017 Q2",
+  "qty": 8819569.315,
+  "rx_count": 108879,
+  "paid_usd": 706948.66
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2017 Q3",
+  "qty": 5754312.435,
+  "rx_count": 80668,
+  "paid_usd": 516151.92
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2017 Q4",
+  "qty": 9488486.45,
+  "rx_count": 113226,
+  "paid_usd": 731115.42
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2018 Q1",
+  "qty": 11287686.292,
+  "rx_count": 127728,
+  "paid_usd": 846580.11
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2018 Q2",
+  "qty": 8559491.489,
+  "rx_count": 105926,
+  "paid_usd": 671655.59
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2018 Q3",
+  "qty": 6406092.678,
+  "rx_count": 85624,
+  "paid_usd": 536676.53
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2018 Q4",
+  "qty": 9417380.08,
+  "rx_count": 112942,
+  "paid_usd": 723899.04
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2019 Q1",
+  "qty": 9930895.697,
+  "rx_count": 119995,
+  "paid_usd": 773012.89
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2019 Q2",
+  "qty": 7958435.35,
+  "rx_count": 100743,
+  "paid_usd": 679600.88
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2019 Q3",
+  "qty": 5800265.861,
+  "rx_count": 81870,
+  "paid_usd": 592339.3
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2019 Q4",
+  "qty": 9608093.564,
+  "rx_count": 119536,
+  "paid_usd": 799653.23
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2020 Q1",
+  "qty": 11022470.372,
+  "rx_count": 135265,
+  "paid_usd": 813652.69
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2020 Q2",
+  "qty": 2477684.338,
+  "rx_count": 48220,
+  "paid_usd": 280704.09
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2020 Q3",
+  "qty": 3558815.376,
+  "rx_count": 65949,
+  "paid_usd": 363752.25
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2020 Q4",
+  "qty": 3822515.453,
+  "rx_count": 71328,
+  "paid_usd": 396071.62
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2021 Q1",
+  "qty": 3861310.95,
+  "rx_count": 71422,
+  "paid_usd": 424499.57
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2021 Q2",
+  "qty": 4483413.5,
+  "rx_count": 79025,
+  "paid_usd": 463208.57
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2021 Q3",
+  "qty": 5381673.167,
+  "rx_count": 87538,
+  "paid_usd": 522979.99
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2021 Q4",
+  "qty": 7144153.367,
+  "rx_count": 105410,
+  "paid_usd": 688783.44
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2022 Q1",
+  "qty": 6091619,
+  "rx_count": 98027,
+  "paid_usd": 628372.98
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2022 Q2",
+  "qty": 8196085.4,
+  "rx_count": 117563,
+  "paid_usd": 750929.41
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2022 Q3",
+  "qty": 6299746.1,
+  "rx_count": 99296,
+  "paid_usd": 627388.99
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2022 Q4",
+  "qty": 9248175.987,
+  "rx_count": 131222,
+  "paid_usd": 853426.69
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2023 Q1",
+  "qty": 10300046.506,
+  "rx_count": 146483,
+  "paid_usd": 1035596.45
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2023 Q2",
+  "qty": 9871700.3,
+  "rx_count": 135577,
+  "paid_usd": 980084.33
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2023 Q3",
+  "qty": 5650246.25,
+  "rx_count": 97225,
+  "paid_usd": 693378.01
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2023 Q4",
+  "qty": 8840551,
+  "rx_count": 125377,
+  "paid_usd": 923389.65
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2024 Q1",
+  "qty": 9867073.925,
+  "rx_count": 133309,
+  "paid_usd": 1025625.15
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2024 Q2",
+  "qty": 7487844.65,
+  "rx_count": 108966,
+  "paid_usd": 785825.13
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2024 Q3",
+  "qty": 5094214.3,
+  "rx_count": 86101,
+  "paid_usd": 598456.22
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2024 Q4",
+  "qty": 7875463.65,
+  "rx_count": 111965,
+  "paid_usd": 797057.08
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2025 Q1",
+  "qty": 8361734.7,
+  "rx_count": 120663,
+  "paid_usd": 887502.9
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2025 Q2",
+  "qty": 6566702,
+  "rx_count": 101613,
+  "paid_usd": 718765.54
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2025 Q3",
+  "qty": 4685016.7,
+  "rx_count": 83836,
+  "paid_usd": 597135.16
+ },
+ {
+  "region": "NJ",
+  "product": "AMOXICILLI",
+  "period": "2025 Q4",
+  "qty": 6824882.584,
+  "rx_count": 102759,
+  "paid_usd": 729886.43
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2015 Q1",
+  "qty": 1993921.39,
+  "rx_count": 67047,
+  "paid_usd": 597343.37
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2015 Q2",
+  "qty": 1505521.99,
+  "rx_count": 50742,
+  "paid_usd": 496579.9
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2015 Q3",
+  "qty": 2300360,
+  "rx_count": 77641,
+  "paid_usd": 561916.36
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2015 Q4",
+  "qty": 2035803,
+  "rx_count": 69070,
+  "paid_usd": 507711.92
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2016 Q1",
+  "qty": 2398357,
+  "rx_count": 81339,
+  "paid_usd": 510415.42
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2016 Q2",
+  "qty": 3060720.5,
+  "rx_count": 103684,
+  "paid_usd": 690145.45
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2016 Q3",
+  "qty": 2030322,
+  "rx_count": 69135,
+  "paid_usd": 470867.44
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2016 Q4",
+  "qty": 4443630,
+  "rx_count": 150655,
+  "paid_usd": 1065634.39
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2017 Q1",
+  "qty": 2926476.5,
+  "rx_count": 99469,
+  "paid_usd": 648335.11
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2017 Q2",
+  "qty": 3151702,
+  "rx_count": 107320,
+  "paid_usd": 686102.06
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2017 Q3",
+  "qty": 3224656,
+  "rx_count": 109657,
+  "paid_usd": 724734.72
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2017 Q4",
+  "qty": 3275309.5,
+  "rx_count": 111191,
+  "paid_usd": 683234.07
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2018 Q1",
+  "qty": 3419069,
+  "rx_count": 110084,
+  "paid_usd": 635280.19
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2018 Q2",
+  "qty": 3628207.67,
+  "rx_count": 114057,
+  "paid_usd": 669470.07
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2018 Q3",
+  "qty": 3603520.638,
+  "rx_count": 111807,
+  "paid_usd": 675768
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2018 Q4",
+  "qty": 3619703.5,
+  "rx_count": 110903,
+  "paid_usd": 671594
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2019 Q1",
+  "qty": 3553342,
+  "rx_count": 108454,
+  "paid_usd": 643031.33
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2019 Q2",
+  "qty": 3783979.5,
+  "rx_count": 113790,
+  "paid_usd": 708475.2
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2019 Q3",
+  "qty": 3928794.5,
+  "rx_count": 117264,
+  "paid_usd": 670334.08
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2019 Q4",
+  "qty": 3937329,
+  "rx_count": 117955,
+  "paid_usd": 761009.29
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2020 Q1",
+  "qty": 4054864,
+  "rx_count": 119085,
+  "paid_usd": 767221.41
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2020 Q2",
+  "qty": 4029584,
+  "rx_count": 113226,
+  "paid_usd": 799089.12
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2020 Q3",
+  "qty": 4228917,
+  "rx_count": 116761,
+  "paid_usd": 816762.21
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2020 Q4",
+  "qty": 4544054,
+  "rx_count": 123619,
+  "paid_usd": 815707.24
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2021 Q1",
+  "qty": 4646938,
+  "rx_count": 125321,
+  "paid_usd": 838565.8
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2021 Q2",
+  "qty": 4844156,
+  "rx_count": 130525,
+  "paid_usd": 801791.9
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2021 Q3",
+  "qty": 4950066,
+  "rx_count": 136712,
+  "paid_usd": 797150.27
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2021 Q4",
+  "qty": 5053707,
+  "rx_count": 139855,
+  "paid_usd": 841792.62
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2022 Q1",
+  "qty": 5223268.5,
+  "rx_count": 145743,
+  "paid_usd": 859303.32
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2022 Q2",
+  "qty": 5419692.5,
+  "rx_count": 151358,
+  "paid_usd": 861762.38
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2022 Q3",
+  "qty": 5536593,
+  "rx_count": 154561,
+  "paid_usd": 890677.75
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2022 Q4",
+  "qty": 5500235,
+  "rx_count": 152771,
+  "paid_usd": 949016.31
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2023 Q1",
+  "qty": 5595242.496,
+  "rx_count": 154362,
+  "paid_usd": 751569.64
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2023 Q2",
+  "qty": 5476549,
+  "rx_count": 159086,
+  "paid_usd": 739371.85
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2023 Q3",
+  "qty": 5474428,
+  "rx_count": 166551,
+  "paid_usd": 703842.23
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2023 Q4",
+  "qty": 5226756,
+  "rx_count": 156744,
+  "paid_usd": 668171.86
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2024 Q1",
+  "qty": 4935507,
+  "rx_count": 149950,
+  "paid_usd": 638373.52
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2024 Q2",
+  "qty": 4721127,
+  "rx_count": 144171,
+  "paid_usd": 575337.63
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2024 Q3",
+  "qty": 4568625,
+  "rx_count": 138991,
+  "paid_usd": 565908.78
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2024 Q4",
+  "qty": 4371453,
+  "rx_count": 134898,
+  "paid_usd": 546385.11
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2025 Q1",
+  "qty": 4198787,
+  "rx_count": 129013,
+  "paid_usd": 511030.72
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2025 Q2",
+  "qty": 4320718,
+  "rx_count": 132472,
+  "paid_usd": 513262.31
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2025 Q3",
+  "qty": 4340692,
+  "rx_count": 131465,
+  "paid_usd": 491466.87
+ },
+ {
+  "region": "NJ",
+  "product": "ATORVASTAT",
+  "period": "2025 Q4",
+  "qty": 4180445,
+  "rx_count": 128493,
+  "paid_usd": 477047.59
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2015 Q1",
+  "qty": 578291.1,
+  "rx_count": 5148,
+  "paid_usd": 41891.18
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2015 Q2",
+  "qty": 427250.5,
+  "rx_count": 3639,
+  "paid_usd": 34262.01
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2015 Q3",
+  "qty": 648627.802,
+  "rx_count": 5736,
+  "paid_usd": 55172.36
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2015 Q4",
+  "qty": 590400.2,
+  "rx_count": 4768,
+  "paid_usd": 43235.44
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2016 Q1",
+  "qty": 720983.1,
+  "rx_count": 6405,
+  "paid_usd": 53843.7
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2016 Q2",
+  "qty": 1028708.9,
+  "rx_count": 8831,
+  "paid_usd": 82337.29
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2016 Q3",
+  "qty": 626470.7,
+  "rx_count": 5498,
+  "paid_usd": 54398.75
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2016 Q4",
+  "qty": 1307140.908,
+  "rx_count": 12308,
+  "paid_usd": 109782
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2017 Q1",
+  "qty": 825608.2,
+  "rx_count": 7783,
+  "paid_usd": 70009.88
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2017 Q2",
+  "qty": 972629.8,
+  "rx_count": 8989,
+  "paid_usd": 80903.71
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2017 Q3",
+  "qty": 1063251.9,
+  "rx_count": 9699,
+  "paid_usd": 84218.9
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2017 Q4",
+  "qty": 1064670.9,
+  "rx_count": 9694,
+  "paid_usd": 86648.26
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2018 Q1",
+  "qty": 1084918.5,
+  "rx_count": 9828,
+  "paid_usd": 83456.99
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2018 Q2",
+  "qty": 1266474.4,
+  "rx_count": 11438,
+  "paid_usd": 87822.27
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2018 Q3",
+  "qty": 1257959.7,
+  "rx_count": 11148,
+  "paid_usd": 88833.56
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2018 Q4",
+  "qty": 1152825,
+  "rx_count": 10132,
+  "paid_usd": 78194.22
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2019 Q1",
+  "qty": 1152471.8,
+  "rx_count": 9948,
+  "paid_usd": 75648.77
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2019 Q2",
+  "qty": 1268865.5,
+  "rx_count": 10899,
+  "paid_usd": 84704.87
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2019 Q3",
+  "qty": 1356413.3,
+  "rx_count": 11572,
+  "paid_usd": 91621.75
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2019 Q4",
+  "qty": 1294839.4,
+  "rx_count": 10918,
+  "paid_usd": 88364.3
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2020 Q1",
+  "qty": 1351465.3,
+  "rx_count": 11163,
+  "paid_usd": 95673.63
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2020 Q2",
+  "qty": 1022521.2,
+  "rx_count": 8299,
+  "paid_usd": 70926.07
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2020 Q3",
+  "qty": 1502594.8,
+  "rx_count": 12196,
+  "paid_usd": 99878.28
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2020 Q4",
+  "qty": 1698974.7,
+  "rx_count": 13761,
+  "paid_usd": 109606.71
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2021 Q1",
+  "qty": 1800523.1,
+  "rx_count": 14593,
+  "paid_usd": 114614.94
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2021 Q2",
+  "qty": 1909388.2,
+  "rx_count": 15528,
+  "paid_usd": 120605.37
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2021 Q3",
+  "qty": 1984956.2,
+  "rx_count": 15854,
+  "paid_usd": 124114
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2021 Q4",
+  "qty": 1573298,
+  "rx_count": 13179,
+  "paid_usd": 104706.12
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2022 Q1",
+  "qty": 1710912.2,
+  "rx_count": 14307,
+  "paid_usd": 113761.17
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2022 Q2",
+  "qty": 1697553,
+  "rx_count": 14375,
+  "paid_usd": 114201.6
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2022 Q3",
+  "qty": 1646623,
+  "rx_count": 14053,
+  "paid_usd": 108112.76
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2022 Q4",
+  "qty": 1626553.7,
+  "rx_count": 13516,
+  "paid_usd": 102520.23
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2023 Q1",
+  "qty": 1780985.5,
+  "rx_count": 14472,
+  "paid_usd": 125166.31
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2023 Q2",
+  "qty": 1904664.5,
+  "rx_count": 15312,
+  "paid_usd": 138945.43
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2023 Q3",
+  "qty": 1916728.9,
+  "rx_count": 15477,
+  "paid_usd": 137774.58
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2023 Q4",
+  "qty": 1773119,
+  "rx_count": 14025,
+  "paid_usd": 124878.67
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2024 Q1",
+  "qty": 1835140.5,
+  "rx_count": 14242,
+  "paid_usd": 126306.99
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2024 Q2",
+  "qty": 1814561.5,
+  "rx_count": 14290,
+  "paid_usd": 124708.39
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2024 Q3",
+  "qty": 1804976,
+  "rx_count": 14187,
+  "paid_usd": 128807.65
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2024 Q4",
+  "qty": 1685449,
+  "rx_count": 13278,
+  "paid_usd": 120582.17
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2025 Q1",
+  "qty": 1341396.5,
+  "rx_count": 10755,
+  "paid_usd": 95514.66
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2025 Q2",
+  "qty": 1522459.7,
+  "rx_count": 12032,
+  "paid_usd": 105515.26
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2025 Q3",
+  "qty": 1486098.5,
+  "rx_count": 11437,
+  "paid_usd": 106625.68
+ },
+ {
+  "region": "NJ",
+  "product": "BENZOYL PE",
+  "period": "2025 Q4",
+  "qty": 1406081.7,
+  "rx_count": 10402,
+  "paid_usd": 98649.36
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2015 Q1",
+  "qty": 2887865,
+  "rx_count": 42092,
+  "paid_usd": 186421.37
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2015 Q2",
+  "qty": 2578860.77,
+  "rx_count": 36647,
+  "paid_usd": 203902.15
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2015 Q3",
+  "qty": 3658352,
+  "rx_count": 54755,
+  "paid_usd": 323734.17
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2015 Q4",
+  "qty": 2667583.4,
+  "rx_count": 40372,
+  "paid_usd": 245239.01
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2016 Q1",
+  "qty": 2823380.01,
+  "rx_count": 41711,
+  "paid_usd": 187465
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2016 Q2",
+  "qty": 5039340.7,
+  "rx_count": 71096,
+  "paid_usd": 339524.32
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2016 Q3",
+  "qty": 2353687.5,
+  "rx_count": 36096,
+  "paid_usd": 158807.84
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2016 Q4",
+  "qty": 4729979.5,
+  "rx_count": 69335,
+  "paid_usd": 325410.89
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2017 Q1",
+  "qty": 3117951.833,
+  "rx_count": 45510,
+  "paid_usd": 202707.15
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2017 Q2",
+  "qty": 4527343.4,
+  "rx_count": 64419,
+  "paid_usd": 282638.13
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2017 Q3",
+  "qty": 2965206.5,
+  "rx_count": 45464,
+  "paid_usd": 196823.77
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2017 Q4",
+  "qty": 3230715.5,
+  "rx_count": 47306,
+  "paid_usd": 196941.15
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2018 Q1",
+  "qty": 2963987,
+  "rx_count": 43637,
+  "paid_usd": 178276.67
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2018 Q2",
+  "qty": 4627947,
+  "rx_count": 64458,
+  "paid_usd": 273271.61
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2018 Q3",
+  "qty": 2878650.5,
+  "rx_count": 42465,
+  "paid_usd": 183034.68
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2018 Q4",
+  "qty": 3211155.5,
+  "rx_count": 46429,
+  "paid_usd": 204610.29
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2019 Q1",
+  "qty": 3052459.5,
+  "rx_count": 44837,
+  "paid_usd": 195394.02
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2019 Q2",
+  "qty": 4223568.5,
+  "rx_count": 63060,
+  "paid_usd": 295623.71
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2019 Q3",
+  "qty": 3091833.167,
+  "rx_count": 47721,
+  "paid_usd": 210106.96
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2019 Q4",
+  "qty": 3122245.5,
+  "rx_count": 45238,
+  "paid_usd": 193954.22
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2020 Q1",
+  "qty": 3187169.167,
+  "rx_count": 45214,
+  "paid_usd": 179062.97
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2020 Q2",
+  "qty": 3018125.7,
+  "rx_count": 45073,
+  "paid_usd": 178596.78
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2020 Q3",
+  "qty": 2688038,
+  "rx_count": 41811,
+  "paid_usd": 162070.95
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2020 Q4",
+  "qty": 2403047.5,
+  "rx_count": 37050,
+  "paid_usd": 142265.58
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2021 Q1",
+  "qty": 2294792,
+  "rx_count": 34816,
+  "paid_usd": 137240.72
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2021 Q2",
+  "qty": 3889317,
+  "rx_count": 54486,
+  "paid_usd": 217666.33
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2021 Q3",
+  "qty": 3075352,
+  "rx_count": 44636,
+  "paid_usd": 173980.76
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2021 Q4",
+  "qty": 3287713.75,
+  "rx_count": 45964,
+  "paid_usd": 183169.34
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2022 Q1",
+  "qty": 2926037,
+  "rx_count": 43505,
+  "paid_usd": 178903.26
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2022 Q2",
+  "qty": 4459265.239,
+  "rx_count": 62748,
+  "paid_usd": 265015.45
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2022 Q3",
+  "qty": 3116015.733,
+  "rx_count": 48561,
+  "paid_usd": 198547.17
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2022 Q4",
+  "qty": 2959275,
+  "rx_count": 46975,
+  "paid_usd": 185171.68
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2023 Q1",
+  "qty": 2594778,
+  "rx_count": 42420,
+  "paid_usd": 217984.17
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2023 Q2",
+  "qty": 3875029.118,
+  "rx_count": 59619,
+  "paid_usd": 318905.49
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2023 Q3",
+  "qty": 2760055.8,
+  "rx_count": 44355,
+  "paid_usd": 238935.62
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2023 Q4",
+  "qty": 3338795.55,
+  "rx_count": 49344,
+  "paid_usd": 275101.48
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2024 Q1",
+  "qty": 3368408.25,
+  "rx_count": 47896,
+  "paid_usd": 267068.64
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2024 Q2",
+  "qty": 4503120.8,
+  "rx_count": 62312,
+  "paid_usd": 316837.62
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2024 Q3",
+  "qty": 3193327.067,
+  "rx_count": 47217,
+  "paid_usd": 240098.11
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2024 Q4",
+  "qty": 3207449.5,
+  "rx_count": 47682,
+  "paid_usd": 241324.34
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2025 Q1",
+  "qty": 3067786.118,
+  "rx_count": 45205,
+  "paid_usd": 228343.56
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2025 Q2",
+  "qty": 4553639.636,
+  "rx_count": 62798,
+  "paid_usd": 327364.78
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2025 Q3",
+  "qty": 3262913.25,
+  "rx_count": 47359,
+  "paid_usd": 240803.46
+ },
+ {
+  "region": "NJ",
+  "product": "CETIRIZINE",
+  "period": "2025 Q4",
+  "qty": 3246527,
+  "rx_count": 48375,
+  "paid_usd": 267995.52
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2015 Q1",
+  "qty": 2300991.59,
+  "rx_count": 40344,
+  "paid_usd": 168952.94
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2015 Q2",
+  "qty": 1620111.68,
+  "rx_count": 28909,
+  "paid_usd": 114869.33
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2015 Q3",
+  "qty": 2222440,
+  "rx_count": 39553,
+  "paid_usd": 163864.85
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2015 Q4",
+  "qty": 1981406,
+  "rx_count": 35493,
+  "paid_usd": 143412.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2016 Q1",
+  "qty": 2176540.916,
+  "rx_count": 39231,
+  "paid_usd": 166992.76
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2016 Q2",
+  "qty": 2620732.5,
+  "rx_count": 46661,
+  "paid_usd": 199389.05
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2016 Q3",
+  "qty": 1580882,
+  "rx_count": 28973,
+  "paid_usd": 116436.95
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2016 Q4",
+  "qty": 3421349.1,
+  "rx_count": 60957,
+  "paid_usd": 288118.11
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2017 Q1",
+  "qty": 2084472.5,
+  "rx_count": 37287,
+  "paid_usd": 150392.5
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2017 Q2",
+  "qty": 2071450.5,
+  "rx_count": 37401,
+  "paid_usd": 158679.45
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2017 Q3",
+  "qty": 1998385,
+  "rx_count": 36159,
+  "paid_usd": 156593.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2017 Q4",
+  "qty": 1943986.648,
+  "rx_count": 35206,
+  "paid_usd": 142202.58
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2018 Q1",
+  "qty": 1924826.463,
+  "rx_count": 34769,
+  "paid_usd": 139977.58
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2018 Q2",
+  "qty": 1916431.75,
+  "rx_count": 35217,
+  "paid_usd": 142298.42
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2018 Q3",
+  "qty": 1885038.23,
+  "rx_count": 34601,
+  "paid_usd": 137522.28
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2018 Q4",
+  "qty": 1863382.634,
+  "rx_count": 34307,
+  "paid_usd": 138695.53
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2019 Q1",
+  "qty": 1836457.15,
+  "rx_count": 34234,
+  "paid_usd": 135363.61
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2019 Q2",
+  "qty": 1857660.5,
+  "rx_count": 34413,
+  "paid_usd": 150695.95
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2019 Q3",
+  "qty": 1851901.75,
+  "rx_count": 34309,
+  "paid_usd": 157047.99
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2019 Q4",
+  "qty": 1799468.046,
+  "rx_count": 33582,
+  "paid_usd": 154371.81
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2020 Q1",
+  "qty": 1851959.497,
+  "rx_count": 34357,
+  "paid_usd": 150895.86
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2020 Q2",
+  "qty": 1933717.497,
+  "rx_count": 35538,
+  "paid_usd": 158759.62
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2020 Q3",
+  "qty": 1980233.749,
+  "rx_count": 36514,
+  "paid_usd": 163343.62
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2020 Q4",
+  "qty": 2000015.05,
+  "rx_count": 36770,
+  "paid_usd": 161737.54
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2021 Q1",
+  "qty": 1981023.55,
+  "rx_count": 36642,
+  "paid_usd": 170909.59
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2021 Q2",
+  "qty": 1957660.75,
+  "rx_count": 36470,
+  "paid_usd": 163518.06
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2021 Q3",
+  "qty": 1958248.25,
+  "rx_count": 36521,
+  "paid_usd": 168650.33
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2021 Q4",
+  "qty": 1936727.2,
+  "rx_count": 36187,
+  "paid_usd": 162178.87
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2022 Q1",
+  "qty": 1932806.8,
+  "rx_count": 36533,
+  "paid_usd": 165930.01
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2022 Q2",
+  "qty": 1918556.7,
+  "rx_count": 36430,
+  "paid_usd": 161165.96
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2022 Q3",
+  "qty": 1909365.961,
+  "rx_count": 36415,
+  "paid_usd": 161674.73
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2022 Q4",
+  "qty": 1861766.311,
+  "rx_count": 35403,
+  "paid_usd": 162315.17
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2023 Q1",
+  "qty": 1854853.625,
+  "rx_count": 35640,
+  "paid_usd": 155479.5
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2023 Q2",
+  "qty": 1859646.75,
+  "rx_count": 35424,
+  "paid_usd": 156924.26
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2023 Q3",
+  "qty": 1826570.375,
+  "rx_count": 34936,
+  "paid_usd": 152791.68
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2023 Q4",
+  "qty": 1717723,
+  "rx_count": 32766,
+  "paid_usd": 143678.25
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2024 Q1",
+  "qty": 1664360.42,
+  "rx_count": 31904,
+  "paid_usd": 144185.25
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2024 Q2",
+  "qty": 1622117,
+  "rx_count": 31043,
+  "paid_usd": 134788.19
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2024 Q3",
+  "qty": 1592294,
+  "rx_count": 30741,
+  "paid_usd": 137665.41
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2024 Q4",
+  "qty": 1573182.5,
+  "rx_count": 30222,
+  "paid_usd": 139953.08
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2025 Q1",
+  "qty": 1531230,
+  "rx_count": 29615,
+  "paid_usd": 139687.48
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2025 Q2",
+  "qty": 1545002.135,
+  "rx_count": 29726,
+  "paid_usd": 138689.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2025 Q3",
+  "qty": 1535348.167,
+  "rx_count": 29444,
+  "paid_usd": 130110.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLONAZEPAM",
+  "period": "2025 Q4",
+  "qty": 1521589.5,
+  "rx_count": 29376,
+  "paid_usd": 118710.87
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2015 Q1",
+  "qty": 559579.46,
+  "rx_count": 18962,
+  "paid_usd": 114120.76
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2015 Q2",
+  "qty": 407452.45,
+  "rx_count": 13906,
+  "paid_usd": 83867.51
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2015 Q3",
+  "qty": 556545,
+  "rx_count": 18989,
+  "paid_usd": 99090.36
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2015 Q4",
+  "qty": 483638,
+  "rx_count": 16586,
+  "paid_usd": 84716.96
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2016 Q1",
+  "qty": 520651,
+  "rx_count": 17883,
+  "paid_usd": 87720.32
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2016 Q2",
+  "qty": 645112,
+  "rx_count": 22112,
+  "paid_usd": 103047.46
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2016 Q3",
+  "qty": 405026,
+  "rx_count": 14020,
+  "paid_usd": 65049.14
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2016 Q4",
+  "qty": 859487,
+  "rx_count": 29405,
+  "paid_usd": 158295.15
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2017 Q1",
+  "qty": 536797,
+  "rx_count": 18436,
+  "paid_usd": 77693.24
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2017 Q2",
+  "qty": 556573.333,
+  "rx_count": 19043,
+  "paid_usd": 83380.61
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2017 Q3",
+  "qty": 564084.199,
+  "rx_count": 19279,
+  "paid_usd": 88452.13
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2017 Q4",
+  "qty": 559723.612,
+  "rx_count": 19133,
+  "paid_usd": 83577.83
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2018 Q1",
+  "qty": 555718.19,
+  "rx_count": 18209,
+  "paid_usd": 79602.36
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2018 Q2",
+  "qty": 560481.143,
+  "rx_count": 18107,
+  "paid_usd": 81357.95
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2018 Q3",
+  "qty": 559929.619,
+  "rx_count": 17852,
+  "paid_usd": 83254.39
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2018 Q4",
+  "qty": 564753.647,
+  "rx_count": 17792,
+  "paid_usd": 85507.49
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2019 Q1",
+  "qty": 545331.665,
+  "rx_count": 17085,
+  "paid_usd": 80111.11
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2019 Q2",
+  "qty": 610658.298,
+  "rx_count": 18563,
+  "paid_usd": 97855.16
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2019 Q3",
+  "qty": 633033.998,
+  "rx_count": 18980,
+  "paid_usd": 98399.74
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2019 Q4",
+  "qty": 634284.498,
+  "rx_count": 19211,
+  "paid_usd": 117670.9
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2020 Q1",
+  "qty": 632222.218,
+  "rx_count": 18816,
+  "paid_usd": 110073.7
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2020 Q2",
+  "qty": 616642.914,
+  "rx_count": 17663,
+  "paid_usd": 115947.44
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2020 Q3",
+  "qty": 626987.44,
+  "rx_count": 17870,
+  "paid_usd": 118599.73
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2020 Q4",
+  "qty": 654174.3,
+  "rx_count": 18356,
+  "paid_usd": 117482.45
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2021 Q1",
+  "qty": 653839.747,
+  "rx_count": 18207,
+  "paid_usd": 119261.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2021 Q2",
+  "qty": 664531.721,
+  "rx_count": 18590,
+  "paid_usd": 111783.76
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2021 Q3",
+  "qty": 678547,
+  "rx_count": 19636,
+  "paid_usd": 113754.28
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2021 Q4",
+  "qty": 673037.893,
+  "rx_count": 19452,
+  "paid_usd": 119583.65
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2022 Q1",
+  "qty": 676786.333,
+  "rx_count": 19586,
+  "paid_usd": 125021.85
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2022 Q2",
+  "qty": 690430.8,
+  "rx_count": 19913,
+  "paid_usd": 126186.64
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2022 Q3",
+  "qty": 690018,
+  "rx_count": 19887,
+  "paid_usd": 122606.67
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2022 Q4",
+  "qty": 684709,
+  "rx_count": 19671,
+  "paid_usd": 123322.11
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2023 Q1",
+  "qty": 692298.2,
+  "rx_count": 19907,
+  "paid_usd": 116825.84
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2023 Q2",
+  "qty": 681163.333,
+  "rx_count": 20187,
+  "paid_usd": 113268.05
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2023 Q3",
+  "qty": 667934.73,
+  "rx_count": 20516,
+  "paid_usd": 106794.66
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2023 Q4",
+  "qty": 641841.44,
+  "rx_count": 19693,
+  "paid_usd": 100801.14
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2024 Q1",
+  "qty": 591979.579,
+  "rx_count": 18394,
+  "paid_usd": 80919.04
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2024 Q2",
+  "qty": 559379.81,
+  "rx_count": 17368,
+  "paid_usd": 71691.25
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2024 Q3",
+  "qty": 531833.8,
+  "rx_count": 16486,
+  "paid_usd": 69134.35
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2024 Q4",
+  "qty": 514072.908,
+  "rx_count": 16291,
+  "paid_usd": 69591.74
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2025 Q1",
+  "qty": 491754.667,
+  "rx_count": 15980,
+  "paid_usd": 68323.86
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2025 Q2",
+  "qty": 508478.2,
+  "rx_count": 16436,
+  "paid_usd": 69285.36
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2025 Q3",
+  "qty": 497614.614,
+  "rx_count": 15815,
+  "paid_usd": 65659.41
+ },
+ {
+  "region": "NJ",
+  "product": "CLOPIDOGRE",
+  "period": "2025 Q4",
+  "qty": 484796.08,
+  "rx_count": 15419,
+  "paid_usd": 64334.79
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2015 Q1",
+  "qty": 478393.843,
+  "rx_count": 15615,
+  "paid_usd": 418444.85
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2015 Q2",
+  "qty": 349310.435,
+  "rx_count": 10790,
+  "paid_usd": 279539.48
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2015 Q3",
+  "qty": 469057.006,
+  "rx_count": 14984,
+  "paid_usd": 359550.54
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2015 Q4",
+  "qty": 433804.6,
+  "rx_count": 12528,
+  "paid_usd": 322928.41
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2016 Q1",
+  "qty": 426003.06,
+  "rx_count": 15366,
+  "paid_usd": 305114.4
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2016 Q2",
+  "qty": 630339.2,
+  "rx_count": 20288,
+  "paid_usd": 496540.1
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2016 Q3",
+  "qty": 465215.1,
+  "rx_count": 15800,
+  "paid_usd": 388431.96
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2016 Q4",
+  "qty": 831958.8,
+  "rx_count": 32988,
+  "paid_usd": 777447.6
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2017 Q1",
+  "qty": 561627.4,
+  "rx_count": 20466,
+  "paid_usd": 461259.12
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2017 Q2",
+  "qty": 525874.75,
+  "rx_count": 22729,
+  "paid_usd": 401404.44
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2017 Q3",
+  "qty": 534111.81,
+  "rx_count": 23684,
+  "paid_usd": 377245.13
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2017 Q4",
+  "qty": 493837.25,
+  "rx_count": 23027,
+  "paid_usd": 363828.51
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2018 Q1",
+  "qty": 460355.05,
+  "rx_count": 21731,
+  "paid_usd": 290779.55
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2018 Q2",
+  "qty": 503721.4,
+  "rx_count": 23802,
+  "paid_usd": 307431.61
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2018 Q3",
+  "qty": 532380.37,
+  "rx_count": 25096,
+  "paid_usd": 332264.84
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2018 Q4",
+  "qty": 475366.45,
+  "rx_count": 22678,
+  "paid_usd": 288866.64
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2019 Q1",
+  "qty": 440667.55,
+  "rx_count": 21097,
+  "paid_usd": 264120.32
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2019 Q2",
+  "qty": 482434.02,
+  "rx_count": 22584,
+  "paid_usd": 285227.82
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2019 Q3",
+  "qty": 525473.47,
+  "rx_count": 24299,
+  "paid_usd": 276104.6
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2019 Q4",
+  "qty": 479452.25,
+  "rx_count": 22269,
+  "paid_usd": 212700.34
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2020 Q1",
+  "qty": 434273.89,
+  "rx_count": 20632,
+  "paid_usd": 165448.02
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2020 Q2",
+  "qty": 374597.47,
+  "rx_count": 17929,
+  "paid_usd": 145386.95
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2020 Q3",
+  "qty": 468801.65,
+  "rx_count": 22241,
+  "paid_usd": 189324.81
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2020 Q4",
+  "qty": 446866.62,
+  "rx_count": 21162,
+  "paid_usd": 180139.42
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2021 Q1",
+  "qty": 422546.27,
+  "rx_count": 20181,
+  "paid_usd": 172559.03
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2021 Q2",
+  "qty": 458363.56,
+  "rx_count": 21479,
+  "paid_usd": 174953.76
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2021 Q3",
+  "qty": 486250.99,
+  "rx_count": 22902,
+  "paid_usd": 192664.31
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2021 Q4",
+  "qty": 454716.6,
+  "rx_count": 21379,
+  "paid_usd": 191634.15
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2022 Q1",
+  "qty": 440458,
+  "rx_count": 20959,
+  "paid_usd": 201976.96
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2022 Q2",
+  "qty": 467550.057,
+  "rx_count": 22450,
+  "paid_usd": 212977.1
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2022 Q3",
+  "qty": 488371.2,
+  "rx_count": 23256,
+  "paid_usd": 222296.25
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2022 Q4",
+  "qty": 453652.2,
+  "rx_count": 21488,
+  "paid_usd": 199852.95
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2023 Q1",
+  "qty": 476938.55,
+  "rx_count": 22412,
+  "paid_usd": 197132.87
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2023 Q2",
+  "qty": 501625.4,
+  "rx_count": 23568,
+  "paid_usd": 203873.28
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2023 Q3",
+  "qty": 520927.68,
+  "rx_count": 24448,
+  "paid_usd": 220291.69
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2023 Q4",
+  "qty": 476799.02,
+  "rx_count": 22257,
+  "paid_usd": 208383.94
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2024 Q1",
+  "qty": 445898.2,
+  "rx_count": 20737,
+  "paid_usd": 188818.93
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2024 Q2",
+  "qty": 467184,
+  "rx_count": 21933,
+  "paid_usd": 193913.18
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2024 Q3",
+  "qty": 466283.6,
+  "rx_count": 21931,
+  "paid_usd": 233564.24
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2024 Q4",
+  "qty": 419547.74,
+  "rx_count": 19981,
+  "paid_usd": 229800.72
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2025 Q1",
+  "qty": 376487.44,
+  "rx_count": 18355,
+  "paid_usd": 156555.99
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2025 Q2",
+  "qty": 423922.76,
+  "rx_count": 20643,
+  "paid_usd": 169732.09
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2025 Q3",
+  "qty": 442849.14,
+  "rx_count": 21340,
+  "paid_usd": 173702.73
+ },
+ {
+  "region": "NJ",
+  "product": "CLOTRIMAZO",
+  "period": "2025 Q4",
+  "qty": 402099.37,
+  "rx_count": 19469,
+  "paid_usd": 147102.71
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2015 Q1",
+  "qty": 1917238.03,
+  "rx_count": 45535,
+  "paid_usd": 151177.09
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2015 Q2",
+  "qty": 1361548.59,
+  "rx_count": 33045,
+  "paid_usd": 105578.76
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2015 Q3",
+  "qty": 1933745,
+  "rx_count": 46514,
+  "paid_usd": 144896.07
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2015 Q4",
+  "qty": 1630262.15,
+  "rx_count": 40318,
+  "paid_usd": 114441.1
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2016 Q1",
+  "qty": 1853315,
+  "rx_count": 45319,
+  "paid_usd": 144360.09
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2016 Q2",
+  "qty": 2163449.29,
+  "rx_count": 52854,
+  "paid_usd": 158877.17
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2016 Q3",
+  "qty": 1288754.37,
+  "rx_count": 31670,
+  "paid_usd": 97778.13
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2016 Q4",
+  "qty": 2859695,
+  "rx_count": 70410,
+  "paid_usd": 240944.63
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2017 Q1",
+  "qty": 1720947,
+  "rx_count": 42143,
+  "paid_usd": 136551.66
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2017 Q2",
+  "qty": 1721175,
+  "rx_count": 42721,
+  "paid_usd": 137999.55
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2017 Q3",
+  "qty": 1656451,
+  "rx_count": 41802,
+  "paid_usd": 139991.01
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2017 Q4",
+  "qty": 1610768,
+  "rx_count": 40460,
+  "paid_usd": 134567.5
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2018 Q1",
+  "qty": 1628473.342,
+  "rx_count": 40784,
+  "paid_usd": 117963.15
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2018 Q2",
+  "qty": 1662356.5,
+  "rx_count": 41683,
+  "paid_usd": 118629.4
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2018 Q3",
+  "qty": 1570754,
+  "rx_count": 40039,
+  "paid_usd": 111692.86
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2018 Q4",
+  "qty": 1549493.5,
+  "rx_count": 39110,
+  "paid_usd": 116930.24
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2019 Q1",
+  "qty": 1493564.5,
+  "rx_count": 37957,
+  "paid_usd": 108973.9
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2019 Q2",
+  "qty": 1492344.8,
+  "rx_count": 38225,
+  "paid_usd": 146372
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2019 Q3",
+  "qty": 1492192,
+  "rx_count": 37925,
+  "paid_usd": 118863.82
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2019 Q4",
+  "qty": 1488174.5,
+  "rx_count": 37611,
+  "paid_usd": 129747.76
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2020 Q1",
+  "qty": 1457733.5,
+  "rx_count": 36023,
+  "paid_usd": 134119.11
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2020 Q2",
+  "qty": 1395939.5,
+  "rx_count": 33051,
+  "paid_usd": 129634.59
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2020 Q3",
+  "qty": 1517987.5,
+  "rx_count": 37507,
+  "paid_usd": 140715.29
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2020 Q4",
+  "qty": 1542645,
+  "rx_count": 38091,
+  "paid_usd": 131392.36
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2021 Q1",
+  "qty": 1551491.5,
+  "rx_count": 38509,
+  "paid_usd": 137772.99
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2021 Q2",
+  "qty": 1500648,
+  "rx_count": 38110,
+  "paid_usd": 133428.8
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2021 Q3",
+  "qty": 1515168,
+  "rx_count": 38987,
+  "paid_usd": 138812.7
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2021 Q4",
+  "qty": 1516946,
+  "rx_count": 38732,
+  "paid_usd": 137652.58
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2022 Q1",
+  "qty": 1525140,
+  "rx_count": 39618,
+  "paid_usd": 140935.28
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2022 Q2",
+  "qty": 1547495,
+  "rx_count": 40686,
+  "paid_usd": 133418.59
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2022 Q3",
+  "qty": 1566228,
+  "rx_count": 41290,
+  "paid_usd": 134665.08
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2022 Q4",
+  "qty": 1558922,
+  "rx_count": 40756,
+  "paid_usd": 146053.83
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2023 Q1",
+  "qty": 1605823.5,
+  "rx_count": 42317,
+  "paid_usd": 133653.78
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2023 Q2",
+  "qty": 1599342.5,
+  "rx_count": 42199,
+  "paid_usd": 132649.08
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2023 Q3",
+  "qty": 1536645,
+  "rx_count": 41146,
+  "paid_usd": 122624.46
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2023 Q4",
+  "qty": 1453833,
+  "rx_count": 38023,
+  "paid_usd": 116497.8
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2024 Q1",
+  "qty": 1371784,
+  "rx_count": 36190,
+  "paid_usd": 121455.88
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2024 Q2",
+  "qty": 1302313,
+  "rx_count": 34806,
+  "paid_usd": 109051.74
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2024 Q3",
+  "qty": 1252303,
+  "rx_count": 33112,
+  "paid_usd": 107699.39
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2024 Q4",
+  "qty": 1238167,
+  "rx_count": 32348,
+  "paid_usd": 107300.87
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2025 Q1",
+  "qty": 1192696,
+  "rx_count": 31430,
+  "paid_usd": 108557.63
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2025 Q2",
+  "qty": 1192597.5,
+  "rx_count": 31827,
+  "paid_usd": 106032.41
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2025 Q3",
+  "qty": 1202279.5,
+  "rx_count": 31757,
+  "paid_usd": 103144.23
+ },
+ {
+  "region": "NJ",
+  "product": "CYCLOBENZA",
+  "period": "2025 Q4",
+  "qty": 1175390.5,
+  "rx_count": 31439,
+  "paid_usd": 95265.64
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2015 Q1",
+  "qty": 1309458.352,
+  "rx_count": 81159,
+  "paid_usd": 821328.48
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2015 Q2",
+  "qty": 1062070.773,
+  "rx_count": 65941,
+  "paid_usd": 618516.5
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2015 Q3",
+  "qty": 1332831.515,
+  "rx_count": 82746,
+  "paid_usd": 702882.8
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2015 Q4",
+  "qty": 1005053,
+  "rx_count": 62068,
+  "paid_usd": 534423.47
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2016 Q1",
+  "qty": 1101262.895,
+  "rx_count": 68471,
+  "paid_usd": 499302.63
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2016 Q2",
+  "qty": 1710304.665,
+  "rx_count": 105906,
+  "paid_usd": 866055.1
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2016 Q3",
+  "qty": 782018.892,
+  "rx_count": 48433,
+  "paid_usd": 365945.04
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2016 Q4",
+  "qty": 1716558.3,
+  "rx_count": 106431,
+  "paid_usd": 929575.38
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2017 Q1",
+  "qty": 1177637,
+  "rx_count": 73225,
+  "paid_usd": 482137.5
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2017 Q2",
+  "qty": 1467482.9,
+  "rx_count": 91388,
+  "paid_usd": 597043.78
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2017 Q3",
+  "qty": 1041091.032,
+  "rx_count": 64712,
+  "paid_usd": 443428.53
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2017 Q4",
+  "qty": 1171290.5,
+  "rx_count": 72883,
+  "paid_usd": 506563.3
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2018 Q1",
+  "qty": 1189262.301,
+  "rx_count": 73804,
+  "paid_usd": 488598.93
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2018 Q2",
+  "qty": 1544847.9,
+  "rx_count": 95923,
+  "paid_usd": 627451.24
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2018 Q3",
+  "qty": 1054736.4,
+  "rx_count": 65178,
+  "paid_usd": 434659
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2018 Q4",
+  "qty": 1184162.5,
+  "rx_count": 73441,
+  "paid_usd": 483328.34
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2019 Q1",
+  "qty": 1247703.4,
+  "rx_count": 76522,
+  "paid_usd": 603678.73
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2019 Q2",
+  "qty": 1535214.999,
+  "rx_count": 92213,
+  "paid_usd": 962914.11
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2019 Q3",
+  "qty": 1167957.783,
+  "rx_count": 69851,
+  "paid_usd": 764450.03
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2019 Q4",
+  "qty": 1256872.7,
+  "rx_count": 75405,
+  "paid_usd": 833999.78
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2020 Q1",
+  "qty": 1331891.45,
+  "rx_count": 80172,
+  "paid_usd": 779060.19
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2020 Q2",
+  "qty": 1140032.1,
+  "rx_count": 68230,
+  "paid_usd": 741483.71
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2020 Q3",
+  "qty": 1015408.53,
+  "rx_count": 60044,
+  "paid_usd": 684675.13
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2020 Q4",
+  "qty": 1044564.313,
+  "rx_count": 61551,
+  "paid_usd": 681465.14
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2021 Q1",
+  "qty": 1043956.185,
+  "rx_count": 61274,
+  "paid_usd": 717326.44
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2021 Q2",
+  "qty": 1440847.528,
+  "rx_count": 86916,
+  "paid_usd": 881157.44
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2021 Q3",
+  "qty": 1217305.6,
+  "rx_count": 70877,
+  "paid_usd": 824255.62
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2021 Q4",
+  "qty": 1326620.7,
+  "rx_count": 77204,
+  "paid_usd": 964857.5
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2022 Q1",
+  "qty": 1265329.56,
+  "rx_count": 75201,
+  "paid_usd": 970627.14
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2022 Q2",
+  "qty": 1688114.165,
+  "rx_count": 102743,
+  "paid_usd": 1794010.79
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2022 Q3",
+  "qty": 1434750.1,
+  "rx_count": 88988,
+  "paid_usd": 4046532.54
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2022 Q4",
+  "qty": 1672517.6,
+  "rx_count": 105232,
+  "paid_usd": 5159362.83
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2023 Q1",
+  "qty": 1645643.3,
+  "rx_count": 103167,
+  "paid_usd": 5253897.65
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2023 Q2",
+  "qty": 2080697.299,
+  "rx_count": 129011,
+  "paid_usd": 5521704.34
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2023 Q3",
+  "qty": 1624530.499,
+  "rx_count": 96837,
+  "paid_usd": 4795032.02
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2023 Q4",
+  "qty": 1877371.9,
+  "rx_count": 108801,
+  "paid_usd": 5288361.02
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2024 Q1",
+  "qty": 1998927.6,
+  "rx_count": 109002,
+  "paid_usd": 5486020.98
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2024 Q2",
+  "qty": 2127484.4,
+  "rx_count": 114645,
+  "paid_usd": 5360064.72
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2024 Q3",
+  "qty": 1821315.2,
+  "rx_count": 90419,
+  "paid_usd": 4592464.2
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2024 Q4",
+  "qty": 1957733.4,
+  "rx_count": 98723,
+  "paid_usd": 4956954.68
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2025 Q1",
+  "qty": 2075789.64,
+  "rx_count": 101488,
+  "paid_usd": 4895559.54
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2025 Q2",
+  "qty": 2276701.02,
+  "rx_count": 112561,
+  "paid_usd": 4939782.22
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2025 Q3",
+  "qty": 1938758.3,
+  "rx_count": 91517,
+  "paid_usd": 4362107.69
+ },
+ {
+  "region": "NJ",
+  "product": "FLUTICASON",
+  "period": "2025 Q4",
+  "qty": 2004657.5,
+  "rx_count": 99012,
+  "paid_usd": 4534017.76
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2015 Q1",
+  "qty": 968260.622,
+  "rx_count": 27976,
+  "paid_usd": 67770.18
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2015 Q2",
+  "qty": 756662.98,
+  "rx_count": 22638,
+  "paid_usd": 49645.67
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2015 Q3",
+  "qty": 1011464.5,
+  "rx_count": 29538,
+  "paid_usd": 64871.19
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2015 Q4",
+  "qty": 891609.6,
+  "rx_count": 27002,
+  "paid_usd": 55666.33
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2016 Q1",
+  "qty": 918479.505,
+  "rx_count": 26886,
+  "paid_usd": 59823.22
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2016 Q2",
+  "qty": 1132679.1,
+  "rx_count": 33989,
+  "paid_usd": 71395.57
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2016 Q3",
+  "qty": 726097.9,
+  "rx_count": 22516,
+  "paid_usd": 47123.25
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2016 Q4",
+  "qty": 1428741.4,
+  "rx_count": 41851,
+  "paid_usd": 97114.51
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2017 Q1",
+  "qty": 967842,
+  "rx_count": 28743,
+  "paid_usd": 60956.68
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2017 Q2",
+  "qty": 1011627.2,
+  "rx_count": 30450,
+  "paid_usd": 83538.58
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2017 Q3",
+  "qty": 1027465.28,
+  "rx_count": 30823,
+  "paid_usd": 83933.31
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2017 Q4",
+  "qty": 1047251.7,
+  "rx_count": 31579,
+  "paid_usd": 82745.27
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2018 Q1",
+  "qty": 1048314.2,
+  "rx_count": 30529,
+  "paid_usd": 80224.29
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2018 Q2",
+  "qty": 1094675.056,
+  "rx_count": 31305,
+  "paid_usd": 81736.13
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2018 Q3",
+  "qty": 1100874.6,
+  "rx_count": 31008,
+  "paid_usd": 82528.73
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2018 Q4",
+  "qty": 1104636.2,
+  "rx_count": 30831,
+  "paid_usd": 83125.91
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2019 Q1",
+  "qty": 1076654.315,
+  "rx_count": 29821,
+  "paid_usd": 79141.76
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2019 Q2",
+  "qty": 1101971.307,
+  "rx_count": 30425,
+  "paid_usd": 79338.54
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2019 Q3",
+  "qty": 1123100.248,
+  "rx_count": 30651,
+  "paid_usd": 78925.71
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2019 Q4",
+  "qty": 1109145,
+  "rx_count": 30368,
+  "paid_usd": 70728.84
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2020 Q1",
+  "qty": 1129064.6,
+  "rx_count": 29931,
+  "paid_usd": 67479.92
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2020 Q2",
+  "qty": 1063250,
+  "rx_count": 26618,
+  "paid_usd": 58792.22
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2020 Q3",
+  "qty": 1140373.653,
+  "rx_count": 28564,
+  "paid_usd": 66352.33
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2020 Q4",
+  "qty": 1149977.6,
+  "rx_count": 28572,
+  "paid_usd": 65567.35
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2021 Q1",
+  "qty": 1140157.6,
+  "rx_count": 27447,
+  "paid_usd": 68265.76
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2021 Q2",
+  "qty": 1172686,
+  "rx_count": 28326,
+  "paid_usd": 69089.6
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2021 Q3",
+  "qty": 1181814.2,
+  "rx_count": 29014,
+  "paid_usd": 69890.04
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2021 Q4",
+  "qty": 1176373.8,
+  "rx_count": 28506,
+  "paid_usd": 69809.76
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2022 Q1",
+  "qty": 1151107,
+  "rx_count": 28015,
+  "paid_usd": 66768.23
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2022 Q2",
+  "qty": 1196105.4,
+  "rx_count": 29027,
+  "paid_usd": 68394.05
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2022 Q3",
+  "qty": 1230304.8,
+  "rx_count": 29995,
+  "paid_usd": 67761.92
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2022 Q4",
+  "qty": 1320785.799,
+  "rx_count": 29691,
+  "paid_usd": 68519.09
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2023 Q1",
+  "qty": 1255350,
+  "rx_count": 30485,
+  "paid_usd": 104383.88
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2023 Q2",
+  "qty": 1238980.2,
+  "rx_count": 30843,
+  "paid_usd": 105595.84
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2023 Q3",
+  "qty": 1199582.9,
+  "rx_count": 30501,
+  "paid_usd": 98268.5
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2023 Q4",
+  "qty": 1136872.9,
+  "rx_count": 28404,
+  "paid_usd": 92178.21
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2024 Q1",
+  "qty": 1099195.2,
+  "rx_count": 27296,
+  "paid_usd": 91286.91
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2024 Q2",
+  "qty": 1070585,
+  "rx_count": 26663,
+  "paid_usd": 87842.89
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2024 Q3",
+  "qty": 1032696.3,
+  "rx_count": 25797,
+  "paid_usd": 84544.33
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2024 Q4",
+  "qty": 1020263.8,
+  "rx_count": 25624,
+  "paid_usd": 84469.43
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2025 Q1",
+  "qty": 1015867.1,
+  "rx_count": 25496,
+  "paid_usd": 81387.6
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2025 Q2",
+  "qty": 1054702.2,
+  "rx_count": 26691,
+  "paid_usd": 83977.7
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2025 Q3",
+  "qty": 1085656.32,
+  "rx_count": 27100,
+  "paid_usd": 87003.34
+ },
+ {
+  "region": "NJ",
+  "product": "FOLIC ACID",
+  "period": "2025 Q4",
+  "qty": 1077348.1,
+  "rx_count": 27012,
+  "paid_usd": 85001.46
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2015 Q1",
+  "qty": 1079002.49,
+  "rx_count": 31402,
+  "paid_usd": 109011.86
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2015 Q2",
+  "qty": 874973.09,
+  "rx_count": 26032,
+  "paid_usd": 89141.97
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2015 Q3",
+  "qty": 1374173.5,
+  "rx_count": 39453,
+  "paid_usd": 136071.95
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2015 Q4",
+  "qty": 1158772.5,
+  "rx_count": 35508,
+  "paid_usd": 115753.53
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2016 Q1",
+  "qty": 1328627.65,
+  "rx_count": 37569,
+  "paid_usd": 113615.2
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2016 Q2",
+  "qty": 1601705.6,
+  "rx_count": 47971,
+  "paid_usd": 134405.18
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2016 Q3",
+  "qty": 997698,
+  "rx_count": 29571,
+  "paid_usd": 83721.81
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2016 Q4",
+  "qty": 2177644,
+  "rx_count": 63057,
+  "paid_usd": 189685.71
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2017 Q1",
+  "qty": 1308089.5,
+  "rx_count": 37697,
+  "paid_usd": 108901.29
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2017 Q2",
+  "qty": 1297163,
+  "rx_count": 37695,
+  "paid_usd": 112512.63
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2017 Q3",
+  "qty": 1286602.4,
+  "rx_count": 37260,
+  "paid_usd": 111411.23
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2017 Q4",
+  "qty": 1262926.072,
+  "rx_count": 36471,
+  "paid_usd": 105683.14
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2018 Q1",
+  "qty": 1271032.4,
+  "rx_count": 34853,
+  "paid_usd": 97446.68
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2018 Q2",
+  "qty": 1330785.8,
+  "rx_count": 35270,
+  "paid_usd": 99978.55
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2018 Q3",
+  "qty": 1302909,
+  "rx_count": 33880,
+  "paid_usd": 98847.47
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2018 Q4",
+  "qty": 1262826.5,
+  "rx_count": 32243,
+  "paid_usd": 96093.85
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2019 Q1",
+  "qty": 1241763.15,
+  "rx_count": 31289,
+  "paid_usd": 94373.05
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2019 Q2",
+  "qty": 1363471.84,
+  "rx_count": 33730,
+  "paid_usd": 102725
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2019 Q3",
+  "qty": 1381850,
+  "rx_count": 33913,
+  "paid_usd": 103757.52
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2019 Q4",
+  "qty": 1583185.5,
+  "rx_count": 37867,
+  "paid_usd": 103567.95
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2020 Q1",
+  "qty": 1656567.4,
+  "rx_count": 38684,
+  "paid_usd": 95893.58
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2020 Q2",
+  "qty": 1591695.4,
+  "rx_count": 34994,
+  "paid_usd": 92046.86
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2020 Q3",
+  "qty": 1616696.6,
+  "rx_count": 34504,
+  "paid_usd": 94949.77
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2020 Q4",
+  "qty": 1580803.564,
+  "rx_count": 32679,
+  "paid_usd": 92147.22
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2021 Q1",
+  "qty": 1548428.332,
+  "rx_count": 31439,
+  "paid_usd": 91793.46
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2021 Q2",
+  "qty": 1565637.466,
+  "rx_count": 31585,
+  "paid_usd": 91766.53
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2021 Q3",
+  "qty": 1567635.448,
+  "rx_count": 31984,
+  "paid_usd": 92576.52
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2021 Q4",
+  "qty": 1566546.4,
+  "rx_count": 31649,
+  "paid_usd": 95687.61
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2022 Q1",
+  "qty": 1596352.656,
+  "rx_count": 32426,
+  "paid_usd": 98010.67
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2022 Q2",
+  "qty": 1589023.4,
+  "rx_count": 32144,
+  "paid_usd": 99059.51
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2022 Q3",
+  "qty": 1568552.067,
+  "rx_count": 31590,
+  "paid_usd": 96998.68
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2022 Q4",
+  "qty": 1514256.902,
+  "rx_count": 30094,
+  "paid_usd": 92273.15
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2023 Q1",
+  "qty": 1518994.7,
+  "rx_count": 30011,
+  "paid_usd": 118297.09
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2023 Q2",
+  "qty": 1487707.7,
+  "rx_count": 30624,
+  "paid_usd": 118888.26
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2023 Q3",
+  "qty": 1446347.2,
+  "rx_count": 31823,
+  "paid_usd": 111200.68
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2023 Q4",
+  "qty": 1351588,
+  "rx_count": 29499,
+  "paid_usd": 103869.7
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2024 Q1",
+  "qty": 1255157.8,
+  "rx_count": 27569,
+  "paid_usd": 97848.99
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2024 Q2",
+  "qty": 1195529.96,
+  "rx_count": 26295,
+  "paid_usd": 90466.42
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2024 Q3",
+  "qty": 1120105.28,
+  "rx_count": 24763,
+  "paid_usd": 87025.52
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2024 Q4",
+  "qty": 1069022.98,
+  "rx_count": 23622,
+  "paid_usd": 83730.87
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2025 Q1",
+  "qty": 1009226.4,
+  "rx_count": 22379,
+  "paid_usd": 78812.43
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2025 Q2",
+  "qty": 1018245.8,
+  "rx_count": 22501,
+  "paid_usd": 77724.04
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2025 Q3",
+  "qty": 999083.6,
+  "rx_count": 21849,
+  "paid_usd": 73821.59
+ },
+ {
+  "region": "NJ",
+  "product": "HYDROCHLOR",
+  "period": "2025 Q4",
+  "qty": 954958.52,
+  "rx_count": 21212,
+  "paid_usd": 70238.52
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2015 Q1",
+  "qty": 13037588.56,
+  "rx_count": 158522,
+  "paid_usd": 833616.86
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2015 Q2",
+  "qty": 8628994.562,
+  "rx_count": 108605,
+  "paid_usd": 562156.16
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2015 Q3",
+  "qty": 10313433.3,
+  "rx_count": 135985,
+  "paid_usd": 708593.74
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2015 Q4",
+  "qty": 9347716.234,
+  "rx_count": 122825,
+  "paid_usd": 659132.38
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2016 Q1",
+  "qty": 11981788.659,
+  "rx_count": 147979,
+  "paid_usd": 752693.97
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2016 Q2",
+  "qty": 14225948.042,
+  "rx_count": 173550,
+  "paid_usd": 955694.99
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2016 Q3",
+  "qty": 7156275.96,
+  "rx_count": 94368,
+  "paid_usd": 492210.41
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2016 Q4",
+  "qty": 16568007.55,
+  "rx_count": 215719,
+  "paid_usd": 1168505.14
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2017 Q1",
+  "qty": 12514672.98,
+  "rx_count": 151426,
+  "paid_usd": 824664.97
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2017 Q2",
+  "qty": 9625432.25,
+  "rx_count": 130584,
+  "paid_usd": 666510.76
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2017 Q3",
+  "qty": 8686471.4,
+  "rx_count": 122169,
+  "paid_usd": 605792.49
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2017 Q4",
+  "qty": 10127976.73,
+  "rx_count": 132766,
+  "paid_usd": 648263.7
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2018 Q1",
+  "qty": 11662871.3,
+  "rx_count": 146079,
+  "paid_usd": 696338.92
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2018 Q2",
+  "qty": 9271228.171,
+  "rx_count": 126474,
+  "paid_usd": 568673.7
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2018 Q3",
+  "qty": 8603611.4,
+  "rx_count": 118951,
+  "paid_usd": 532601.8
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2018 Q4",
+  "qty": 10597555.65,
+  "rx_count": 131508,
+  "paid_usd": 617874.2
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2019 Q1",
+  "qty": 10843617,
+  "rx_count": 133713,
+  "paid_usd": 625398.42
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2019 Q2",
+  "qty": 9030878.097,
+  "rx_count": 120216,
+  "paid_usd": 549190.67
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2019 Q3",
+  "qty": 7944676.65,
+  "rx_count": 111972,
+  "paid_usd": 545957.01
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2019 Q4",
+  "qty": 9670377.45,
+  "rx_count": 121909,
+  "paid_usd": 585185.43
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2020 Q1",
+  "qty": 11207672.45,
+  "rx_count": 132713,
+  "paid_usd": 599030.59
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2020 Q2",
+  "qty": 4162148,
+  "rx_count": 63729,
+  "paid_usd": 285643.79
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2020 Q3",
+  "qty": 5712105.5,
+  "rx_count": 89055,
+  "paid_usd": 378086.55
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2020 Q4",
+  "qty": 5836852,
+  "rx_count": 91191,
+  "paid_usd": 387627.94
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2021 Q1",
+  "qty": 5527504.2,
+  "rx_count": 88227,
+  "paid_usd": 375254.9
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2021 Q2",
+  "qty": 6155593.6,
+  "rx_count": 92321,
+  "paid_usd": 386630.12
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2021 Q3",
+  "qty": 7443610.1,
+  "rx_count": 103144,
+  "paid_usd": 457019.89
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2021 Q4",
+  "qty": 8737870.9,
+  "rx_count": 112887,
+  "paid_usd": 530813.71
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2022 Q1",
+  "qty": 7342101.65,
+  "rx_count": 103732,
+  "paid_usd": 467332.47
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2022 Q2",
+  "qty": 8581841.7,
+  "rx_count": 113765,
+  "paid_usd": 516703.91
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2022 Q3",
+  "qty": 8070853.41,
+  "rx_count": 109196,
+  "paid_usd": 484247.37
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2022 Q4",
+  "qty": 10706842.08,
+  "rx_count": 131970,
+  "paid_usd": 585526.63
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2023 Q1",
+  "qty": 9310241.667,
+  "rx_count": 125076,
+  "paid_usd": 626130.71
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2023 Q2",
+  "qty": 8864763.654,
+  "rx_count": 119282,
+  "paid_usd": 598499.06
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2023 Q3",
+  "qty": 7857502.45,
+  "rx_count": 111277,
+  "paid_usd": 530632.13
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2023 Q4",
+  "qty": 9896081.2,
+  "rx_count": 122053,
+  "paid_usd": 611213.34
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2024 Q1",
+  "qty": 10074247.749,
+  "rx_count": 123610,
+  "paid_usd": 662959.03
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2024 Q2",
+  "qty": 7943158.95,
+  "rx_count": 105564,
+  "paid_usd": 522321.05
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2024 Q3",
+  "qty": 6784566.36,
+  "rx_count": 95445,
+  "paid_usd": 500425.36
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2024 Q4",
+  "qty": 8169970.8,
+  "rx_count": 103523,
+  "paid_usd": 546846.73
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2025 Q1",
+  "qty": 9730481.625,
+  "rx_count": 115664,
+  "paid_usd": 609567.85
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2025 Q2",
+  "qty": 7376399.175,
+  "rx_count": 97822,
+  "paid_usd": 500948.5
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2025 Q3",
+  "qty": 7114610.9,
+  "rx_count": 92979,
+  "paid_usd": 468842.57
+ },
+ {
+  "region": "NJ",
+  "product": "IBUPROFEN",
+  "period": "2025 Q4",
+  "qty": 9310060.68,
+  "rx_count": 107200,
+  "paid_usd": 558114.42
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2015 Q1",
+  "qty": 1211631.254,
+  "rx_count": 17937,
+  "paid_usd": 337858.93
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2015 Q2",
+  "qty": 879142.06,
+  "rx_count": 12735,
+  "paid_usd": 300345.64
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2015 Q3",
+  "qty": 1178879.853,
+  "rx_count": 18556,
+  "paid_usd": 420273.24
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2015 Q4",
+  "qty": 1069701.101,
+  "rx_count": 15693,
+  "paid_usd": 518249.79
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2016 Q1",
+  "qty": 1117461.1,
+  "rx_count": 17001,
+  "paid_usd": 561971.81
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2016 Q2",
+  "qty": 1343447.5,
+  "rx_count": 20368,
+  "paid_usd": 695323.89
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2016 Q3",
+  "qty": 851455,
+  "rx_count": 13323,
+  "paid_usd": 514341.88
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2016 Q4",
+  "qty": 1765004.5,
+  "rx_count": 27573,
+  "paid_usd": 851666.01
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2017 Q1",
+  "qty": 1141413.9,
+  "rx_count": 17188,
+  "paid_usd": 625952.44
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2017 Q2",
+  "qty": 1231764,
+  "rx_count": 18878,
+  "paid_usd": 576293.53
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2017 Q3",
+  "qty": 1246307.893,
+  "rx_count": 19371,
+  "paid_usd": 587634.89
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2017 Q4",
+  "qty": 1150857.998,
+  "rx_count": 18647,
+  "paid_usd": 495112.36
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2018 Q1",
+  "qty": 1683520.839,
+  "rx_count": 23068,
+  "paid_usd": 527571.65
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2018 Q2",
+  "qty": 1886117.28,
+  "rx_count": 26236,
+  "paid_usd": 659613.21
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2018 Q3",
+  "qty": 1850314.78,
+  "rx_count": 26719,
+  "paid_usd": 705967.35
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2018 Q4",
+  "qty": 1860035.5,
+  "rx_count": 26169,
+  "paid_usd": 659432.93
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2019 Q1",
+  "qty": 1787488.5,
+  "rx_count": 24137,
+  "paid_usd": 508583.1
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2019 Q2",
+  "qty": 1892847.5,
+  "rx_count": 26047,
+  "paid_usd": 507988.6
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2019 Q3",
+  "qty": 1903815,
+  "rx_count": 27243,
+  "paid_usd": 562415.58
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2019 Q4",
+  "qty": 1869172.274,
+  "rx_count": 25973,
+  "paid_usd": 446353.96
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2020 Q1",
+  "qty": 1860593,
+  "rx_count": 25144,
+  "paid_usd": 403675.42
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2020 Q2",
+  "qty": 1452370,
+  "rx_count": 19601,
+  "paid_usd": 314133.04
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2020 Q3",
+  "qty": 1794850.5,
+  "rx_count": 25012,
+  "paid_usd": 399380.87
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2020 Q4",
+  "qty": 1857816.5,
+  "rx_count": 25114,
+  "paid_usd": 403610.01
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2021 Q1",
+  "qty": 1972838,
+  "rx_count": 25638,
+  "paid_usd": 410355.34
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2021 Q2",
+  "qty": 2067200,
+  "rx_count": 27466,
+  "paid_usd": 411454.1
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2021 Q3",
+  "qty": 2092686.273,
+  "rx_count": 28263,
+  "paid_usd": 405181.87
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2021 Q4",
+  "qty": 2123790.274,
+  "rx_count": 27942,
+  "paid_usd": 405232.62
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2022 Q1",
+  "qty": 2165457.822,
+  "rx_count": 28060,
+  "paid_usd": 399812.85
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2022 Q2",
+  "qty": 2227555.096,
+  "rx_count": 29455,
+  "paid_usd": 395636.83
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2022 Q3",
+  "qty": 2301590.274,
+  "rx_count": 31238,
+  "paid_usd": 402900.56
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2022 Q4",
+  "qty": 2280745,
+  "rx_count": 30209,
+  "paid_usd": 374952.6
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2023 Q1",
+  "qty": 2463598.5,
+  "rx_count": 32314,
+  "paid_usd": 368310.41
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2023 Q2",
+  "qty": 2552950.36,
+  "rx_count": 33560,
+  "paid_usd": 367507.16
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2023 Q3",
+  "qty": 2530170,
+  "rx_count": 33816,
+  "paid_usd": 353866.7
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2023 Q4",
+  "qty": 2484949.79,
+  "rx_count": 31823,
+  "paid_usd": 348001.15
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2024 Q1",
+  "qty": 2504943.706,
+  "rx_count": 31784,
+  "paid_usd": 381877.29
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2024 Q2",
+  "qty": 2504182.294,
+  "rx_count": 32356,
+  "paid_usd": 335356.75
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2024 Q3",
+  "qty": 2427892,
+  "rx_count": 31851,
+  "paid_usd": 342542.02
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2024 Q4",
+  "qty": 2371465.274,
+  "rx_count": 30319,
+  "paid_usd": 319222.37
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2025 Q1",
+  "qty": 2453429.732,
+  "rx_count": 30524,
+  "paid_usd": 318079.84
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2025 Q2",
+  "qty": 2616743,
+  "rx_count": 32820,
+  "paid_usd": 302637.99
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2025 Q3",
+  "qty": 2594394,
+  "rx_count": 32571,
+  "paid_usd": 304980.94
+ },
+ {
+  "region": "NJ",
+  "product": "KETOCONAZO",
+  "period": "2025 Q4",
+  "qty": 2482810,
+  "rx_count": 30918,
+  "paid_usd": 294928.34
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2015 Q1",
+  "qty": 52941,
+  "rx_count": 10496,
+  "paid_usd": 108245.08
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2015 Q2",
+  "qty": 75535.01,
+  "rx_count": 15010,
+  "paid_usd": 159352.55
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2015 Q3",
+  "qty": 135240.5,
+  "rx_count": 26903,
+  "paid_usd": 287104.06
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2015 Q4",
+  "qty": 60761,
+  "rx_count": 12037,
+  "paid_usd": 132548.5
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2016 Q1",
+  "qty": 52733.624,
+  "rx_count": 10503,
+  "paid_usd": 104583.8
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2016 Q2",
+  "qty": 136675.5,
+  "rx_count": 27045,
+  "paid_usd": 279609.94
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2016 Q3",
+  "qty": 56895.5,
+  "rx_count": 11240,
+  "paid_usd": 113978.47
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2016 Q4",
+  "qty": 99071,
+  "rx_count": 19621,
+  "paid_usd": 184898.56
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2017 Q1",
+  "qty": 52459,
+  "rx_count": 10355,
+  "paid_usd": 98206.42
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2017 Q2",
+  "qty": 158638,
+  "rx_count": 31498,
+  "paid_usd": 326433.74
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2017 Q3",
+  "qty": 77770.3,
+  "rx_count": 15418,
+  "paid_usd": 163518.26
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2017 Q4",
+  "qty": 58632.17,
+  "rx_count": 11635,
+  "paid_usd": 113261.05
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2018 Q1",
+  "qty": 51055.166,
+  "rx_count": 10090,
+  "paid_usd": 85503.45
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2018 Q2",
+  "qty": 144925.166,
+  "rx_count": 28806,
+  "paid_usd": 242948.49
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2018 Q3",
+  "qty": 77853.498,
+  "rx_count": 15438,
+  "paid_usd": 132892.05
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2018 Q4",
+  "qty": 63471.5,
+  "rx_count": 12555,
+  "paid_usd": 106724.03
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2019 Q1",
+  "qty": 61920.666,
+  "rx_count": 12255,
+  "paid_usd": 104352.86
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2019 Q2",
+  "qty": 128643.5,
+  "rx_count": 25532,
+  "paid_usd": 213418.31
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2019 Q3",
+  "qty": 76856,
+  "rx_count": 15256,
+  "paid_usd": 121528.19
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2019 Q4",
+  "qty": 62282,
+  "rx_count": 12386,
+  "paid_usd": 89376.86
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2020 Q1",
+  "qty": 61348,
+  "rx_count": 12187,
+  "paid_usd": 90810.38
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2020 Q2",
+  "qty": 94507,
+  "rx_count": 18799,
+  "paid_usd": 146166.47
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2020 Q3",
+  "qty": 74454,
+  "rx_count": 14765,
+  "paid_usd": 116225.38
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2020 Q4",
+  "qty": 64794.5,
+  "rx_count": 12846,
+  "paid_usd": 100851.25
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2021 Q1",
+  "qty": 61998.5,
+  "rx_count": 12263,
+  "paid_usd": 97360.08
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2021 Q2",
+  "qty": 155055.5,
+  "rx_count": 30908,
+  "paid_usd": 244501.07
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2021 Q3",
+  "qty": 79601,
+  "rx_count": 15830,
+  "paid_usd": 124440.49
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2021 Q4",
+  "qty": 63597,
+  "rx_count": 12642,
+  "paid_usd": 95687.07
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2022 Q1",
+  "qty": 64801,
+  "rx_count": 12959,
+  "paid_usd": 91817.94
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2022 Q2",
+  "qty": 145647.5,
+  "rx_count": 29501,
+  "paid_usd": 204187.52
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2022 Q3",
+  "qty": 83100.51,
+  "rx_count": 16726,
+  "paid_usd": 115104.46
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2022 Q4",
+  "qty": 66360,
+  "rx_count": 13223,
+  "paid_usd": 110177.35
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2023 Q1",
+  "qty": 52171.5,
+  "rx_count": 10306,
+  "paid_usd": 77092.35
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2023 Q2",
+  "qty": 136824.5,
+  "rx_count": 27547,
+  "paid_usd": 220838.85
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2023 Q3",
+  "qty": 66541.17,
+  "rx_count": 13308,
+  "paid_usd": 120172.55
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2023 Q4",
+  "qty": 53939.5,
+  "rx_count": 10777,
+  "paid_usd": 112970.04
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2024 Q1",
+  "qty": 55428,
+  "rx_count": 10956,
+  "paid_usd": 113006.23
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2024 Q2",
+  "qty": 117103,
+  "rx_count": 23455,
+  "paid_usd": 243653.21
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2024 Q3",
+  "qty": 61438.5,
+  "rx_count": 12214,
+  "paid_usd": 125552.8
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2024 Q4",
+  "qty": 47574.5,
+  "rx_count": 9467,
+  "paid_usd": 96666.35
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2025 Q1",
+  "qty": 48751.5,
+  "rx_count": 9625,
+  "paid_usd": 97290.29
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2025 Q2",
+  "qty": 115420.5,
+  "rx_count": 23068,
+  "paid_usd": 236321.16
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2025 Q3",
+  "qty": 62944.5,
+  "rx_count": 12435,
+  "paid_usd": 126629.71
+ },
+ {
+  "region": "NJ",
+  "product": "KETOTIFEN",
+  "period": "2025 Q4",
+  "qty": 49324,
+  "rx_count": 9897,
+  "paid_usd": 97309.68
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2015 Q1",
+  "qty": 3207447.53,
+  "rx_count": 57617,
+  "paid_usd": 288725.5
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2015 Q2",
+  "qty": 2982961.1,
+  "rx_count": 51290,
+  "paid_usd": 262892.97
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2015 Q3",
+  "qty": 4101808.2,
+  "rx_count": 72546,
+  "paid_usd": 380796.55
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2015 Q4",
+  "qty": 2969372.25,
+  "rx_count": 54756,
+  "paid_usd": 287865.62
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2016 Q1",
+  "qty": 3050671.2,
+  "rx_count": 55980,
+  "paid_usd": 282738.27
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2016 Q2",
+  "qty": 5180587.7,
+  "rx_count": 89413,
+  "paid_usd": 481210.89
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2016 Q3",
+  "qty": 2274811.5,
+  "rx_count": 43604,
+  "paid_usd": 208934.03
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2016 Q4",
+  "qty": 5375526.397,
+  "rx_count": 97575,
+  "paid_usd": 496634.35
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2017 Q1",
+  "qty": 2980026.5,
+  "rx_count": 56136,
+  "paid_usd": 272210.96
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2017 Q2",
+  "qty": 4609875.9,
+  "rx_count": 79821,
+  "paid_usd": 396053.7
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2017 Q3",
+  "qty": 3033300.5,
+  "rx_count": 58692,
+  "paid_usd": 273650.4
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2017 Q4",
+  "qty": 3278932,
+  "rx_count": 61072,
+  "paid_usd": 280040.74
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2018 Q1",
+  "qty": 2870388.5,
+  "rx_count": 55669,
+  "paid_usd": 234969.18
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2018 Q2",
+  "qty": 4424289.5,
+  "rx_count": 78261,
+  "paid_usd": 341368.32
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2018 Q3",
+  "qty": 2679452,
+  "rx_count": 53289,
+  "paid_usd": 217778.4
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2018 Q4",
+  "qty": 2967497.7,
+  "rx_count": 56228,
+  "paid_usd": 228208.9
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2019 Q1",
+  "qty": 2787692.5,
+  "rx_count": 53698,
+  "paid_usd": 216222.95
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2019 Q2",
+  "qty": 4251613.5,
+  "rx_count": 76825,
+  "paid_usd": 321768.64
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2019 Q3",
+  "qty": 2826812,
+  "rx_count": 57917,
+  "paid_usd": 207443.92
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2019 Q4",
+  "qty": 2851265,
+  "rx_count": 55926,
+  "paid_usd": 196941.67
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2020 Q1",
+  "qty": 2987894.25,
+  "rx_count": 57396,
+  "paid_usd": 205350.93
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2020 Q2",
+  "qty": 2881984.5,
+  "rx_count": 59162,
+  "paid_usd": 202088.44
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2020 Q3",
+  "qty": 2525874,
+  "rx_count": 53027,
+  "paid_usd": 180541.66
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2020 Q4",
+  "qty": 2342428.5,
+  "rx_count": 49646,
+  "paid_usd": 172057.52
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2021 Q1",
+  "qty": 2090645.5,
+  "rx_count": 45624,
+  "paid_usd": 159110.12
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2021 Q2",
+  "qty": 3647338,
+  "rx_count": 67236,
+  "paid_usd": 247324.48
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2021 Q3",
+  "qty": 2775835,
+  "rx_count": 54265,
+  "paid_usd": 193577.35
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2021 Q4",
+  "qty": 2914449.75,
+  "rx_count": 55652,
+  "paid_usd": 200936.35
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2022 Q1",
+  "qty": 2584047.75,
+  "rx_count": 51629,
+  "paid_usd": 184794.56
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2022 Q2",
+  "qty": 4148636.87,
+  "rx_count": 73027,
+  "paid_usd": 276768.52
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2022 Q3",
+  "qty": 2614544.5,
+  "rx_count": 53980,
+  "paid_usd": 189174.18
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2022 Q4",
+  "qty": 2777032.3,
+  "rx_count": 55621,
+  "paid_usd": 195201.51
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2023 Q1",
+  "qty": 2650951.7,
+  "rx_count": 52907,
+  "paid_usd": 239692.83
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2023 Q2",
+  "qty": 3916307.7,
+  "rx_count": 72408,
+  "paid_usd": 345414.22
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2023 Q3",
+  "qty": 2467780,
+  "rx_count": 51511,
+  "paid_usd": 232130.5
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2023 Q4",
+  "qty": 2619985.75,
+  "rx_count": 50871,
+  "paid_usd": 237817.77
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2024 Q1",
+  "qty": 2440555.5,
+  "rx_count": 47951,
+  "paid_usd": 231984.73
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2024 Q2",
+  "qty": 3118975,
+  "rx_count": 57832,
+  "paid_usd": 281792.82
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2024 Q3",
+  "qty": 1990630.5,
+  "rx_count": 41111,
+  "paid_usd": 194978.07
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2024 Q4",
+  "qty": 2033503.292,
+  "rx_count": 40659,
+  "paid_usd": 194137.88
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2025 Q1",
+  "qty": 1949019,
+  "rx_count": 39777,
+  "paid_usd": 184131.47
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2025 Q2",
+  "qty": 2690912.5,
+  "rx_count": 51725,
+  "paid_usd": 242607.57
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2025 Q3",
+  "qty": 1846291.5,
+  "rx_count": 39765,
+  "paid_usd": 177182.21
+ },
+ {
+  "region": "NJ",
+  "product": "LORATADINE",
+  "period": "2025 Q4",
+  "qty": 1776470.1,
+  "rx_count": 38815,
+  "paid_usd": 169836.84
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2015 Q1",
+  "qty": 602441.83,
+  "rx_count": 19805,
+  "paid_usd": 72192.96
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2015 Q2",
+  "qty": 449717.987,
+  "rx_count": 14650,
+  "paid_usd": 52995.31
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2015 Q3",
+  "qty": 676593.813,
+  "rx_count": 21744,
+  "paid_usd": 73867.07
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2015 Q4",
+  "qty": 574369.218,
+  "rx_count": 18615,
+  "paid_usd": 56391.48
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2016 Q1",
+  "qty": 635937.589,
+  "rx_count": 20458,
+  "paid_usd": 62187.43
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2016 Q2",
+  "qty": 785737.739,
+  "rx_count": 25423,
+  "paid_usd": 71920.08
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2016 Q3",
+  "qty": 430925.646,
+  "rx_count": 13859,
+  "paid_usd": 37367.35
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2016 Q4",
+  "qty": 910085.068,
+  "rx_count": 29261,
+  "paid_usd": 74323.98
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2017 Q1",
+  "qty": 550524.468,
+  "rx_count": 17554,
+  "paid_usd": 42645.35
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2017 Q2",
+  "qty": 590072,
+  "rx_count": 18915,
+  "paid_usd": 46411.74
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2017 Q3",
+  "qty": 597265,
+  "rx_count": 19192,
+  "paid_usd": 49458.63
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2017 Q4",
+  "qty": 593969,
+  "rx_count": 19002,
+  "paid_usd": 50045.96
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2018 Q1",
+  "qty": 585573,
+  "rx_count": 18767,
+  "paid_usd": 44499.52
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2018 Q2",
+  "qty": 621583,
+  "rx_count": 19880,
+  "paid_usd": 47169.98
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2018 Q3",
+  "qty": 605846,
+  "rx_count": 19443,
+  "paid_usd": 47865.15
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2018 Q4",
+  "qty": 600049,
+  "rx_count": 19093,
+  "paid_usd": 48564.56
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2019 Q1",
+  "qty": 574113,
+  "rx_count": 18304,
+  "paid_usd": 46317.53
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2019 Q2",
+  "qty": 619026,
+  "rx_count": 19695,
+  "paid_usd": 48480.03
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2019 Q3",
+  "qty": 612378,
+  "rx_count": 19468,
+  "paid_usd": 46693.13
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2019 Q4",
+  "qty": 586213,
+  "rx_count": 18570,
+  "paid_usd": 64192.14
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2020 Q1",
+  "qty": 547036,
+  "rx_count": 17291,
+  "paid_usd": 65462.56
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2020 Q2",
+  "qty": 498588,
+  "rx_count": 15643,
+  "paid_usd": 63059
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2020 Q3",
+  "qty": 581726.5,
+  "rx_count": 18496,
+  "paid_usd": 96005.58
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2020 Q4",
+  "qty": 603273,
+  "rx_count": 19053,
+  "paid_usd": 112703.29
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2021 Q1",
+  "qty": 609758,
+  "rx_count": 19293,
+  "paid_usd": 123862.56
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2021 Q2",
+  "qty": 613701,
+  "rx_count": 19648,
+  "paid_usd": 131208.83
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2021 Q3",
+  "qty": 641295,
+  "rx_count": 20557,
+  "paid_usd": 137076.41
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2021 Q4",
+  "qty": 637852,
+  "rx_count": 20552,
+  "paid_usd": 118485.4
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2022 Q1",
+  "qty": 569217,
+  "rx_count": 18658,
+  "paid_usd": 115756.29
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2022 Q2",
+  "qty": 583209,
+  "rx_count": 19087,
+  "paid_usd": 116431.49
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2022 Q3",
+  "qty": 604182,
+  "rx_count": 19736,
+  "paid_usd": 121921.03
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2022 Q4",
+  "qty": 588059,
+  "rx_count": 19138,
+  "paid_usd": 119103.55
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2023 Q1",
+  "qty": 607881.5,
+  "rx_count": 19828,
+  "paid_usd": 112238.59
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2023 Q2",
+  "qty": 639190,
+  "rx_count": 21175,
+  "paid_usd": 101075.28
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2023 Q3",
+  "qty": 623503,
+  "rx_count": 20887,
+  "paid_usd": 111468.79
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2023 Q4",
+  "qty": 593237,
+  "rx_count": 19409,
+  "paid_usd": 89346.61
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2024 Q1",
+  "qty": 629712,
+  "rx_count": 20564,
+  "paid_usd": 74192.12
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2024 Q2",
+  "qty": 625967,
+  "rx_count": 20538,
+  "paid_usd": 84751.59
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2024 Q3",
+  "qty": 599849,
+  "rx_count": 19504,
+  "paid_usd": 89889.89
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2024 Q4",
+  "qty": 570582,
+  "rx_count": 18851,
+  "paid_usd": 79380.28
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2025 Q1",
+  "qty": 542103,
+  "rx_count": 17693,
+  "paid_usd": 56612.71
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2025 Q2",
+  "qty": 566440,
+  "rx_count": 18559,
+  "paid_usd": 59621
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2025 Q3",
+  "qty": 594184,
+  "rx_count": 19122,
+  "paid_usd": 60674.25
+ },
+ {
+  "region": "NJ",
+  "product": "MELOXICAM",
+  "period": "2025 Q4",
+  "qty": 568734,
+  "rx_count": 18824,
+  "paid_usd": 59873.05
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2015 Q1",
+  "qty": 364713.975,
+  "rx_count": 15986,
+  "paid_usd": 380311.76
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2015 Q2",
+  "qty": 267970.797,
+  "rx_count": 12331,
+  "paid_usd": 272990.35
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2015 Q3",
+  "qty": 366483.505,
+  "rx_count": 16664,
+  "paid_usd": 347444.25
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2015 Q4",
+  "qty": 308244.73,
+  "rx_count": 14084,
+  "paid_usd": 296525.79
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2016 Q1",
+  "qty": 367187.48,
+  "rx_count": 16420,
+  "paid_usd": 311176.33
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2016 Q2",
+  "qty": 441054.645,
+  "rx_count": 20045,
+  "paid_usd": 410483.88
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2016 Q3",
+  "qty": 245079.316,
+  "rx_count": 11203,
+  "paid_usd": 224021.4
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2016 Q4",
+  "qty": 587708.268,
+  "rx_count": 26888,
+  "paid_usd": 517298.82
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2017 Q1",
+  "qty": 382602.739,
+  "rx_count": 17505,
+  "paid_usd": 319084.01
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2017 Q2",
+  "qty": 382436.485,
+  "rx_count": 17732,
+  "paid_usd": 289501.41
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2017 Q3",
+  "qty": 345251.405,
+  "rx_count": 15838,
+  "paid_usd": 269376.56
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2017 Q4",
+  "qty": 371177.75,
+  "rx_count": 17259,
+  "paid_usd": 245557.48
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2018 Q1",
+  "qty": 392005.923,
+  "rx_count": 18173,
+  "paid_usd": 241450.61
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2018 Q2",
+  "qty": 401754.123,
+  "rx_count": 18808,
+  "paid_usd": 245574
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2018 Q3",
+  "qty": 354860.268,
+  "rx_count": 16565,
+  "paid_usd": 210077.92
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2018 Q4",
+  "qty": 397458.965,
+  "rx_count": 18548,
+  "paid_usd": 220217.26
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2019 Q1",
+  "qty": 414865.089,
+  "rx_count": 19538,
+  "paid_usd": 218755.7
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2019 Q2",
+  "qty": 394641.65,
+  "rx_count": 18705,
+  "paid_usd": 183609.63
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2019 Q3",
+  "qty": 374967.375,
+  "rx_count": 17718,
+  "paid_usd": 174312.79
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2019 Q4",
+  "qty": 414372.185,
+  "rx_count": 19791,
+  "paid_usd": 168383.43
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2020 Q1",
+  "qty": 428851.21,
+  "rx_count": 20341,
+  "paid_usd": 159485
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2020 Q2",
+  "qty": 294705.245,
+  "rx_count": 13674,
+  "paid_usd": 112792.52
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2020 Q3",
+  "qty": 336118.753,
+  "rx_count": 15727,
+  "paid_usd": 127993.64
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2020 Q4",
+  "qty": 390450.368,
+  "rx_count": 18285,
+  "paid_usd": 151381.76
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2021 Q1",
+  "qty": 389876.505,
+  "rx_count": 18326,
+  "paid_usd": 162212
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2021 Q2",
+  "qty": 441604.669,
+  "rx_count": 21314,
+  "paid_usd": 184946.32
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2021 Q3",
+  "qty": 452802.84,
+  "rx_count": 21709,
+  "paid_usd": 177555.59
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2021 Q4",
+  "qty": 512684.492,
+  "rx_count": 24734,
+  "paid_usd": 201616.72
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2022 Q1",
+  "qty": 489338.821,
+  "rx_count": 23830,
+  "paid_usd": 194094.55
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2022 Q2",
+  "qty": 545004.472,
+  "rx_count": 26994,
+  "paid_usd": 208288.32
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2022 Q3",
+  "qty": 488754.736,
+  "rx_count": 24007,
+  "paid_usd": 165779.42
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2022 Q4",
+  "qty": 588785.026,
+  "rx_count": 28969,
+  "paid_usd": 181237.81
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2023 Q1",
+  "qty": 566226.522,
+  "rx_count": 27918,
+  "paid_usd": 179489.54
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2023 Q2",
+  "qty": 560972.16,
+  "rx_count": 27738,
+  "paid_usd": 176896.42
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2023 Q3",
+  "qty": 491613.388,
+  "rx_count": 24387,
+  "paid_usd": 146847.05
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2023 Q4",
+  "qty": 568121.331,
+  "rx_count": 27782,
+  "paid_usd": 172749.4
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2024 Q1",
+  "qty": 523710.869,
+  "rx_count": 25895,
+  "paid_usd": 164305.88
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2024 Q2",
+  "qty": 456587.157,
+  "rx_count": 23011,
+  "paid_usd": 141543.76
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2024 Q3",
+  "qty": 396695.488,
+  "rx_count": 20290,
+  "paid_usd": 128931.71
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2024 Q4",
+  "qty": 442911.192,
+  "rx_count": 22383,
+  "paid_usd": 149271.07
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2025 Q1",
+  "qty": 459002.301,
+  "rx_count": 23395,
+  "paid_usd": 159214.36
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2025 Q2",
+  "qty": 434026.697,
+  "rx_count": 22089,
+  "paid_usd": 147060.22
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2025 Q3",
+  "qty": 387956.73,
+  "rx_count": 19907,
+  "paid_usd": 131082.86
+ },
+ {
+  "region": "NJ",
+  "product": "METHYLPRED",
+  "period": "2025 Q4",
+  "qty": 456718.148,
+  "rx_count": 21491,
+  "paid_usd": 125351.63
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2015 Q1",
+  "qty": 1451010.03,
+  "rx_count": 48479,
+  "paid_usd": 707575.04
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2015 Q2",
+  "qty": 1067978.09,
+  "rx_count": 35679,
+  "paid_usd": 485737.88
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2015 Q3",
+  "qty": 1567885,
+  "rx_count": 52459,
+  "paid_usd": 604516.63
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2015 Q4",
+  "qty": 1279294.3,
+  "rx_count": 42768,
+  "paid_usd": 508612.59
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2016 Q1",
+  "qty": 1434192,
+  "rx_count": 47935,
+  "paid_usd": 503595.75
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2016 Q2",
+  "qty": 1940072,
+  "rx_count": 64801,
+  "paid_usd": 731406.11
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2016 Q3",
+  "qty": 1100510,
+  "rx_count": 36863,
+  "paid_usd": 382330.15
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2016 Q4",
+  "qty": 2381863,
+  "rx_count": 79362,
+  "paid_usd": 837372.43
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2017 Q1",
+  "qty": 1481846,
+  "rx_count": 49570,
+  "paid_usd": 526595.7
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2017 Q2",
+  "qty": 1762024,
+  "rx_count": 58984,
+  "paid_usd": 575671.79
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2017 Q3",
+  "qty": 1572708,
+  "rx_count": 52542,
+  "paid_usd": 491559.71
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2017 Q4",
+  "qty": 1584948,
+  "rx_count": 53027,
+  "paid_usd": 441672.62
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2018 Q1",
+  "qty": 1549624,
+  "rx_count": 50331,
+  "paid_usd": 396972.27
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2018 Q2",
+  "qty": 1862590,
+  "rx_count": 59765,
+  "paid_usd": 466615.58
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2018 Q3",
+  "qty": 1651776,
+  "rx_count": 52419,
+  "paid_usd": 403719.47
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2018 Q4",
+  "qty": 1663644,
+  "rx_count": 52717,
+  "paid_usd": 414560.46
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2019 Q1",
+  "qty": 1595697,
+  "rx_count": 50311,
+  "paid_usd": 379983.13
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2019 Q2",
+  "qty": 1931829.3,
+  "rx_count": 60471,
+  "paid_usd": 442537.58
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2019 Q3",
+  "qty": 1724898,
+  "rx_count": 53822,
+  "paid_usd": 323911.47
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2019 Q4",
+  "qty": 1726533,
+  "rx_count": 53948,
+  "paid_usd": 352865.4
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2020 Q1",
+  "qty": 1762449,
+  "rx_count": 54295,
+  "paid_usd": 344709.86
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2020 Q2",
+  "qty": 1785952,
+  "rx_count": 54490,
+  "paid_usd": 353718.99
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2020 Q3",
+  "qty": 1710485,
+  "rx_count": 51719,
+  "paid_usd": 330604.03
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2020 Q4",
+  "qty": 1698817,
+  "rx_count": 51096,
+  "paid_usd": 328518.81
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2021 Q1",
+  "qty": 1663321,
+  "rx_count": 49956,
+  "paid_usd": 329314.84
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2021 Q2",
+  "qty": 1942374,
+  "rx_count": 58623,
+  "paid_usd": 383119.34
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2021 Q3",
+  "qty": 1805253,
+  "rx_count": 54764,
+  "paid_usd": 358334.4
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2021 Q4",
+  "qty": 1816792,
+  "rx_count": 55014,
+  "paid_usd": 375145.09
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2022 Q1",
+  "qty": 1770758,
+  "rx_count": 54548,
+  "paid_usd": 390761.57
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2022 Q2",
+  "qty": 2032884,
+  "rx_count": 62950,
+  "paid_usd": 430282.18
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2022 Q3",
+  "qty": 1846359,
+  "rx_count": 57238,
+  "paid_usd": 396897.9
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2022 Q4",
+  "qty": 1858410,
+  "rx_count": 57364,
+  "paid_usd": 449682.02
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2023 Q1",
+  "qty": 1831731,
+  "rx_count": 56123,
+  "paid_usd": 290705.28
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2023 Q2",
+  "qty": 2090374,
+  "rx_count": 64985,
+  "paid_usd": 327391.23
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2023 Q3",
+  "qty": 1813844,
+  "rx_count": 56752,
+  "paid_usd": 278558.88
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2023 Q4",
+  "qty": 1741035,
+  "rx_count": 53833,
+  "paid_usd": 269899.4
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2024 Q1",
+  "qty": 1607431,
+  "rx_count": 49975,
+  "paid_usd": 256612.17
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2024 Q2",
+  "qty": 1647905,
+  "rx_count": 51646,
+  "paid_usd": 269598.92
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2024 Q3",
+  "qty": 1431210,
+  "rx_count": 44556,
+  "paid_usd": 234961.66
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2024 Q4",
+  "qty": 1400589,
+  "rx_count": 44065,
+  "paid_usd": 245744.96
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2025 Q1",
+  "qty": 1310134,
+  "rx_count": 41200,
+  "paid_usd": 218084.85
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2025 Q2",
+  "qty": 1454441,
+  "rx_count": 45798,
+  "paid_usd": 231833.79
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2025 Q3",
+  "qty": 1311441,
+  "rx_count": 40560,
+  "paid_usd": 194575.9
+ },
+ {
+  "region": "NJ",
+  "product": "MONTELUKAS",
+  "period": "2025 Q4",
+  "qty": 1253479,
+  "rx_count": 39471,
+  "paid_usd": 187917.33
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2015 Q1",
+  "qty": 561278.136,
+  "rx_count": 23675,
+  "paid_usd": 264417.38
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2015 Q2",
+  "qty": 434232.054,
+  "rx_count": 18240,
+  "paid_usd": 205272.68
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2015 Q3",
+  "qty": 622338.341,
+  "rx_count": 26065,
+  "paid_usd": 271384.98
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2015 Q4",
+  "qty": 524879.76,
+  "rx_count": 22270,
+  "paid_usd": 416739.09
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2016 Q1",
+  "qty": 477540.85,
+  "rx_count": 20678,
+  "paid_usd": 247155.04
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2016 Q2",
+  "qty": 679236.462,
+  "rx_count": 28759,
+  "paid_usd": 410202.19
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2016 Q3",
+  "qty": 456896.8,
+  "rx_count": 19440,
+  "paid_usd": 294615.75
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2016 Q4",
+  "qty": 775762,
+  "rx_count": 33756,
+  "paid_usd": 454021.54
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2017 Q1",
+  "qty": 472641.833,
+  "rx_count": 20414,
+  "paid_usd": 305683.89
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2017 Q2",
+  "qty": 506252.5,
+  "rx_count": 22693,
+  "paid_usd": 285635.65
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2017 Q3",
+  "qty": 551017.837,
+  "rx_count": 24649,
+  "paid_usd": 283141.07
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2017 Q4",
+  "qty": 483423.382,
+  "rx_count": 21714,
+  "paid_usd": 228223.97
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2018 Q1",
+  "qty": 464691.977,
+  "rx_count": 20787,
+  "paid_usd": 213909.81
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2018 Q2",
+  "qty": 534125.61,
+  "rx_count": 23971,
+  "paid_usd": 253193.64
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2018 Q3",
+  "qty": 569171.63,
+  "rx_count": 25465,
+  "paid_usd": 262016.96
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2018 Q4",
+  "qty": 483395.985,
+  "rx_count": 21659,
+  "paid_usd": 205235.79
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2019 Q1",
+  "qty": 471628.855,
+  "rx_count": 21069,
+  "paid_usd": 202895.26
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2019 Q2",
+  "qty": 522758.81,
+  "rx_count": 23349,
+  "paid_usd": 257136.07
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2019 Q3",
+  "qty": 563708.942,
+  "rx_count": 25248,
+  "paid_usd": 240697.18
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2019 Q4",
+  "qty": 483999.351,
+  "rx_count": 21720,
+  "paid_usd": 198145.76
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2020 Q1",
+  "qty": 451517.853,
+  "rx_count": 20239,
+  "paid_usd": 159864.89
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2020 Q2",
+  "qty": 364240.833,
+  "rx_count": 16460,
+  "paid_usd": 126895.21
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2020 Q3",
+  "qty": 502017.113,
+  "rx_count": 22745,
+  "paid_usd": 164177.37
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2020 Q4",
+  "qty": 423703.932,
+  "rx_count": 19239,
+  "paid_usd": 149856.57
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2021 Q1",
+  "qty": 422034.233,
+  "rx_count": 19164,
+  "paid_usd": 154742.45
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2021 Q2",
+  "qty": 501714.739,
+  "rx_count": 23008,
+  "paid_usd": 166574.12
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2021 Q3",
+  "qty": 560742.582,
+  "rx_count": 25522,
+  "paid_usd": 184778
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2021 Q4",
+  "qty": 479614.617,
+  "rx_count": 21857,
+  "paid_usd": 171797.59
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2022 Q1",
+  "qty": 452106.304,
+  "rx_count": 21906,
+  "paid_usd": 151493.58
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2022 Q2",
+  "qty": 497889.854,
+  "rx_count": 24171,
+  "paid_usd": 168985.41
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2022 Q3",
+  "qty": 566204.752,
+  "rx_count": 27786,
+  "paid_usd": 211080.11
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2022 Q4",
+  "qty": 473650.702,
+  "rx_count": 22050,
+  "paid_usd": 187946.05
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2023 Q1",
+  "qty": 531924,
+  "rx_count": 26039,
+  "paid_usd": 195508.37
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2023 Q2",
+  "qty": 589415.5,
+  "rx_count": 27401,
+  "paid_usd": 205183.92
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2023 Q3",
+  "qty": 625367.7,
+  "rx_count": 29159,
+  "paid_usd": 231972.95
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2023 Q4",
+  "qty": 516070,
+  "rx_count": 23912,
+  "paid_usd": 215776.23
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2024 Q1",
+  "qty": 520857.92,
+  "rx_count": 23790,
+  "paid_usd": 229944.48
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2024 Q2",
+  "qty": 543257.9,
+  "rx_count": 25274,
+  "paid_usd": 208184.71
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2024 Q3",
+  "qty": 552747.2,
+  "rx_count": 25805,
+  "paid_usd": 206128.77
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2024 Q4",
+  "qty": 461629.46,
+  "rx_count": 21634,
+  "paid_usd": 174463.43
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2025 Q1",
+  "qty": 467195.58,
+  "rx_count": 21766,
+  "paid_usd": 167333.9
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2025 Q2",
+  "qty": 532406.38,
+  "rx_count": 24845,
+  "paid_usd": 186526.93
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2025 Q3",
+  "qty": 596385.19,
+  "rx_count": 27401,
+  "paid_usd": 199881.14
+ },
+ {
+  "region": "NJ",
+  "product": "MUPIROCIN",
+  "period": "2025 Q4",
+  "qty": 456381.7,
+  "rx_count": 21484,
+  "paid_usd": 148183.81
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2015 Q1",
+  "qty": 3266346.237,
+  "rx_count": 99653,
+  "paid_usd": 1151169.9
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2015 Q2",
+  "qty": 2369402.815,
+  "rx_count": 70523,
+  "paid_usd": 699012.5
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2015 Q3",
+  "qty": 3155703.142,
+  "rx_count": 98189,
+  "paid_usd": 700639.06
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2015 Q4",
+  "qty": 2702622.354,
+  "rx_count": 83587,
+  "paid_usd": 616490.25
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2016 Q1",
+  "qty": 2980893.336,
+  "rx_count": 92639,
+  "paid_usd": 639094.46
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2016 Q2",
+  "qty": 3669509.875,
+  "rx_count": 113549,
+  "paid_usd": 794821.73
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2016 Q3",
+  "qty": 2171004.572,
+  "rx_count": 68154,
+  "paid_usd": 489555.32
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2016 Q4",
+  "qty": 4309485.404,
+  "rx_count": 134607,
+  "paid_usd": 1208576.41
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2017 Q1",
+  "qty": 2842830.4,
+  "rx_count": 86909,
+  "paid_usd": 996702.68
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2017 Q2",
+  "qty": 2814184.821,
+  "rx_count": 87783,
+  "paid_usd": 937602.5
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2017 Q3",
+  "qty": 2772554.027,
+  "rx_count": 86254,
+  "paid_usd": 1021587.26
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2017 Q4",
+  "qty": 2742391.142,
+  "rx_count": 85249,
+  "paid_usd": 1152699.11
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2018 Q1",
+  "qty": 2754754.773,
+  "rx_count": 83010,
+  "paid_usd": 1030849.72
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2018 Q2",
+  "qty": 2769058.091,
+  "rx_count": 82739,
+  "paid_usd": 1116913.36
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2018 Q3",
+  "qty": 2648810.996,
+  "rx_count": 79185,
+  "paid_usd": 1335203.12
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2018 Q4",
+  "qty": 2606540.019,
+  "rx_count": 77509,
+  "paid_usd": 1766224.32
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2019 Q1",
+  "qty": 2518585.646,
+  "rx_count": 74791,
+  "paid_usd": 1644131.67
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2019 Q2",
+  "qty": 2616631.479,
+  "rx_count": 76807,
+  "paid_usd": 1821026.99
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2019 Q3",
+  "qty": 2572704.585,
+  "rx_count": 75461,
+  "paid_usd": 747865.39
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2019 Q4",
+  "qty": 2553713.581,
+  "rx_count": 75017,
+  "paid_usd": 696840.18
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2020 Q1",
+  "qty": 2628823.799,
+  "rx_count": 76515,
+  "paid_usd": 907308.94
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2020 Q2",
+  "qty": 2737390.033,
+  "rx_count": 75408,
+  "paid_usd": 1501009.53
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2020 Q3",
+  "qty": 2853234.45,
+  "rx_count": 81092,
+  "paid_usd": 1256406.03
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2020 Q4",
+  "qty": 2850313.624,
+  "rx_count": 80951,
+  "paid_usd": 1301946.94
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2021 Q1",
+  "qty": 2838328.954,
+  "rx_count": 80701,
+  "paid_usd": 1049758.04
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2021 Q2",
+  "qty": 2780961.364,
+  "rx_count": 79561,
+  "paid_usd": 577938.74
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2021 Q3",
+  "qty": 2821600.178,
+  "rx_count": 81429,
+  "paid_usd": 564966.8
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2021 Q4",
+  "qty": 2787582.356,
+  "rx_count": 80339,
+  "paid_usd": 596093.62
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2022 Q1",
+  "qty": 2781481.466,
+  "rx_count": 81360,
+  "paid_usd": 648633.4
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2022 Q2",
+  "qty": 2784252.018,
+  "rx_count": 81255,
+  "paid_usd": 648234.95
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2022 Q3",
+  "qty": 2769345.654,
+  "rx_count": 80772,
+  "paid_usd": 619453.34
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2022 Q4",
+  "qty": 2712751.491,
+  "rx_count": 79033,
+  "paid_usd": 642821.82
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2023 Q1",
+  "qty": 2820956.93,
+  "rx_count": 81863,
+  "paid_usd": 654729.15
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2023 Q2",
+  "qty": 2842479.148,
+  "rx_count": 83220,
+  "paid_usd": 756436.07
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2023 Q3",
+  "qty": 2786022.379,
+  "rx_count": 82829,
+  "paid_usd": 744717.21
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2023 Q4",
+  "qty": 2633726.412,
+  "rx_count": 76723,
+  "paid_usd": 859424.57
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2024 Q1",
+  "qty": 2527298.54,
+  "rx_count": 73995,
+  "paid_usd": 1316713.21
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2024 Q2",
+  "qty": 2393439.32,
+  "rx_count": 70756,
+  "paid_usd": 764105.42
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2024 Q3",
+  "qty": 2304199.57,
+  "rx_count": 67101,
+  "paid_usd": 652628.08
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2024 Q4",
+  "qty": 2200877.92,
+  "rx_count": 65114,
+  "paid_usd": 503294.84
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2025 Q1",
+  "qty": 2131517.11,
+  "rx_count": 62875,
+  "paid_usd": 480243.61
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2025 Q2",
+  "qty": 2139808,
+  "rx_count": 63016,
+  "paid_usd": 463020.36
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2025 Q3",
+  "qty": 2089488.164,
+  "rx_count": 61536,
+  "paid_usd": 304418.14
+ },
+ {
+  "region": "NJ",
+  "product": "OMEPRAZOLE",
+  "period": "2025 Q4",
+  "qty": 2032551.43,
+  "rx_count": 60608,
+  "paid_usd": 339124.93
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2015 Q1",
+  "qty": 710475.11,
+  "rx_count": 42353,
+  "paid_usd": 548697.45
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2015 Q2",
+  "qty": 519870.34,
+  "rx_count": 35268,
+  "paid_usd": 418771.58
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2015 Q3",
+  "qty": 535764.94,
+  "rx_count": 33690,
+  "paid_usd": 374961.89
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2015 Q4",
+  "qty": 438202.64,
+  "rx_count": 30140,
+  "paid_usd": 301717.83
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2016 Q1",
+  "qty": 606319.036,
+  "rx_count": 39946,
+  "paid_usd": 367811.85
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2016 Q2",
+  "qty": 698536.044,
+  "rx_count": 44718,
+  "paid_usd": 406649.78
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2016 Q3",
+  "qty": 371869.514,
+  "rx_count": 28779,
+  "paid_usd": 196784.07
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2016 Q4",
+  "qty": 866428.36,
+  "rx_count": 54258,
+  "paid_usd": 567365.86
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2017 Q1",
+  "qty": 686552.55,
+  "rx_count": 46468,
+  "paid_usd": 338379.51
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2017 Q2",
+  "qty": 538278.545,
+  "rx_count": 36318,
+  "paid_usd": 323503.83
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2017 Q3",
+  "qty": 479908.93,
+  "rx_count": 32658,
+  "paid_usd": 234955.27
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2017 Q4",
+  "qty": 575374.733,
+  "rx_count": 38261,
+  "paid_usd": 253156.54
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2018 Q1",
+  "qty": 675818.685,
+  "rx_count": 47686,
+  "paid_usd": 274947.79
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2018 Q2",
+  "qty": 601548.228,
+  "rx_count": 40439,
+  "paid_usd": 251318.02
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2018 Q3",
+  "qty": 524131.112,
+  "rx_count": 34814,
+  "paid_usd": 200965.41
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2018 Q4",
+  "qty": 589547.389,
+  "rx_count": 39054,
+  "paid_usd": 225061.2
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2019 Q1",
+  "qty": 729500.459,
+  "rx_count": 49944,
+  "paid_usd": 273716.29
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2019 Q2",
+  "qty": 614726.272,
+  "rx_count": 41166,
+  "paid_usd": 246650.48
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2019 Q3",
+  "qty": 564016.492,
+  "rx_count": 37806,
+  "paid_usd": 233105.8
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2019 Q4",
+  "qty": 646674.11,
+  "rx_count": 42936,
+  "paid_usd": 257973.3
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2020 Q1",
+  "qty": 957092.207,
+  "rx_count": 53731,
+  "paid_usd": 290741.79
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2020 Q2",
+  "qty": 487327.32,
+  "rx_count": 27603,
+  "paid_usd": 182060.5
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2020 Q3",
+  "qty": 539333.95,
+  "rx_count": 33664,
+  "paid_usd": 204269.52
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2020 Q4",
+  "qty": 567269.96,
+  "rx_count": 34523,
+  "paid_usd": 213109.41
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2021 Q1",
+  "qty": 626186.795,
+  "rx_count": 37098,
+  "paid_usd": 231636.06
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2021 Q2",
+  "qty": 692825.765,
+  "rx_count": 44918,
+  "paid_usd": 262376.59
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2021 Q3",
+  "qty": 775347.768,
+  "rx_count": 45747,
+  "paid_usd": 260354.14
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2021 Q4",
+  "qty": 781591.919,
+  "rx_count": 48716,
+  "paid_usd": 270400.73
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2022 Q1",
+  "qty": 834384.22,
+  "rx_count": 54206,
+  "paid_usd": 297480.36
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2022 Q2",
+  "qty": 813483.341,
+  "rx_count": 56714,
+  "paid_usd": 302636.54
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2022 Q3",
+  "qty": 742146.362,
+  "rx_count": 49604,
+  "paid_usd": 266315.96
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2022 Q4",
+  "qty": 904287.909,
+  "rx_count": 60291,
+  "paid_usd": 374949.02
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2023 Q1",
+  "qty": 1087118.449,
+  "rx_count": 74541,
+  "paid_usd": 331512.33
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2023 Q2",
+  "qty": 902741.558,
+  "rx_count": 61146,
+  "paid_usd": 282290.77
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2023 Q3",
+  "qty": 782549.937,
+  "rx_count": 53019,
+  "paid_usd": 235321.56
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2023 Q4",
+  "qty": 839940.625,
+  "rx_count": 56650,
+  "paid_usd": 259252.14
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2024 Q1",
+  "qty": 987433.089,
+  "rx_count": 66125,
+  "paid_usd": 378395.84
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2024 Q2",
+  "qty": 853252.685,
+  "rx_count": 52470,
+  "paid_usd": 349306.38
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2024 Q3",
+  "qty": 728473.462,
+  "rx_count": 47818,
+  "paid_usd": 277720.73
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2024 Q4",
+  "qty": 854593.091,
+  "rx_count": 56503,
+  "paid_usd": 305858.61
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2025 Q1",
+  "qty": 1107723.26,
+  "rx_count": 76147,
+  "paid_usd": 446202.77
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2025 Q2",
+  "qty": 832972.878,
+  "rx_count": 56239,
+  "paid_usd": 332064.97
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2025 Q3",
+  "qty": 737512.994,
+  "rx_count": 48023,
+  "paid_usd": 307952.21
+ },
+ {
+  "region": "NJ",
+  "product": "ONDANSETRO",
+  "period": "2025 Q4",
+  "qty": 833867.256,
+  "rx_count": 52501,
+  "paid_usd": 320500.53
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2015 Q1",
+  "qty": 972610.99,
+  "rx_count": 32459,
+  "paid_usd": 218525.93
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2015 Q2",
+  "qty": 729317.21,
+  "rx_count": 24317,
+  "paid_usd": 156239.03
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2015 Q3",
+  "qty": 1084837.5,
+  "rx_count": 36304,
+  "paid_usd": 213490.37
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2015 Q4",
+  "qty": 987644.5,
+  "rx_count": 32941,
+  "paid_usd": 209394.82
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2016 Q1",
+  "qty": 1166135.003,
+  "rx_count": 39413,
+  "paid_usd": 204826.44
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2016 Q2",
+  "qty": 1431313.302,
+  "rx_count": 47358,
+  "paid_usd": 297969.3
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2016 Q3",
+  "qty": 883935.675,
+  "rx_count": 29510,
+  "paid_usd": 159900.6
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2016 Q4",
+  "qty": 1925950.275,
+  "rx_count": 64295,
+  "paid_usd": 373009.89
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2017 Q1",
+  "qty": 1086661.975,
+  "rx_count": 36088,
+  "paid_usd": 178767.51
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2017 Q2",
+  "qty": 1119873.765,
+  "rx_count": 37413,
+  "paid_usd": 186814.68
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2017 Q3",
+  "qty": 1115167.156,
+  "rx_count": 37138,
+  "paid_usd": 208406.39
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2017 Q4",
+  "qty": 1098695.375,
+  "rx_count": 36315,
+  "paid_usd": 182684.92
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2018 Q1",
+  "qty": 1104765.875,
+  "rx_count": 35208,
+  "paid_usd": 181243.67
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2018 Q2",
+  "qty": 1151969.125,
+  "rx_count": 36089,
+  "paid_usd": 188927.32
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2018 Q3",
+  "qty": 1146257.65,
+  "rx_count": 35708,
+  "paid_usd": 192935.25
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2018 Q4",
+  "qty": 1150329.55,
+  "rx_count": 35533,
+  "paid_usd": 198123.24
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2019 Q1",
+  "qty": 1125804.57,
+  "rx_count": 34963,
+  "paid_usd": 190920.79
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2019 Q2",
+  "qty": 1184212,
+  "rx_count": 36206,
+  "paid_usd": 220231.31
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2019 Q3",
+  "qty": 1209122.5,
+  "rx_count": 36615,
+  "paid_usd": 218066.1
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2019 Q4",
+  "qty": 1192332.5,
+  "rx_count": 36053,
+  "paid_usd": 244941.81
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2020 Q1",
+  "qty": 1178681.223,
+  "rx_count": 35427,
+  "paid_usd": 242725.18
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2020 Q2",
+  "qty": 1145030.85,
+  "rx_count": 34016,
+  "paid_usd": 255194.82
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2020 Q3",
+  "qty": 1233267.1,
+  "rx_count": 36483,
+  "paid_usd": 277904.14
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2020 Q4",
+  "qty": 1299168,
+  "rx_count": 38181,
+  "paid_usd": 273242.2
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2021 Q1",
+  "qty": 1351395.4,
+  "rx_count": 39290,
+  "paid_usd": 258507.84
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2021 Q2",
+  "qty": 1398739.575,
+  "rx_count": 40484,
+  "paid_usd": 256284.58
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2021 Q3",
+  "qty": 1462174.4,
+  "rx_count": 42897,
+  "paid_usd": 266753.77
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2021 Q4",
+  "qty": 1478055.95,
+  "rx_count": 43069,
+  "paid_usd": 288074.41
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2022 Q1",
+  "qty": 1481910.5,
+  "rx_count": 43728,
+  "paid_usd": 287997.51
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2022 Q2",
+  "qty": 1535743.25,
+  "rx_count": 45080,
+  "paid_usd": 281615.16
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2022 Q3",
+  "qty": 1565931,
+  "rx_count": 45921,
+  "paid_usd": 311860.49
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2022 Q4",
+  "qty": 1535784.2,
+  "rx_count": 44700,
+  "paid_usd": 355610.14
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2023 Q1",
+  "qty": 1591355.2,
+  "rx_count": 45825,
+  "paid_usd": 241809.89
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2023 Q2",
+  "qty": 1639637.75,
+  "rx_count": 47785,
+  "paid_usd": 240153.82
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2023 Q3",
+  "qty": 1622508,
+  "rx_count": 48410,
+  "paid_usd": 232792.48
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2023 Q4",
+  "qty": 1511723.867,
+  "rx_count": 44467,
+  "paid_usd": 215362.18
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2024 Q1",
+  "qty": 1395303.7,
+  "rx_count": 40968,
+  "paid_usd": 200636.67
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2024 Q2",
+  "qty": 1340255.65,
+  "rx_count": 39757,
+  "paid_usd": 184276.86
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2024 Q3",
+  "qty": 1346971.5,
+  "rx_count": 40732,
+  "paid_usd": 193334.08
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2024 Q4",
+  "qty": 1321033.88,
+  "rx_count": 40623,
+  "paid_usd": 201977.66
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2025 Q1",
+  "qty": 1301674.25,
+  "rx_count": 40140,
+  "paid_usd": 199456.1
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2025 Q2",
+  "qty": 1333907,
+  "rx_count": 40840,
+  "paid_usd": 194343.34
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2025 Q3",
+  "qty": 1366543.55,
+  "rx_count": 41067,
+  "paid_usd": 189183.44
+ },
+ {
+  "region": "NJ",
+  "product": "PANTOPRAZO",
+  "period": "2025 Q4",
+  "qty": 1313970,
+  "rx_count": 40281,
+  "paid_usd": 184476.37
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2015 Q1",
+  "qty": 5765357.527,
+  "rx_count": 15207,
+  "paid_usd": 273910.89
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2015 Q2",
+  "qty": 4079927.635,
+  "rx_count": 11045,
+  "paid_usd": 202832.18
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2015 Q3",
+  "qty": 5081959.369,
+  "rx_count": 13615,
+  "paid_usd": 246992.93
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2015 Q4",
+  "qty": 4411868.37,
+  "rx_count": 11919,
+  "paid_usd": 214694.84
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2016 Q1",
+  "qty": 4976850,
+  "rx_count": 13619,
+  "paid_usd": 224181.9
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2016 Q2",
+  "qty": 6110201,
+  "rx_count": 16450,
+  "paid_usd": 299900.87
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2016 Q3",
+  "qty": 3363905.22,
+  "rx_count": 9234,
+  "paid_usd": 160915.27
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2016 Q4",
+  "qty": 7156574,
+  "rx_count": 19765,
+  "paid_usd": 345977.5
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2017 Q1",
+  "qty": 4554742,
+  "rx_count": 12921,
+  "paid_usd": 214108.55
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2017 Q2",
+  "qty": 3996176.193,
+  "rx_count": 11454,
+  "paid_usd": 205377.55
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2017 Q3",
+  "qty": 3925077.476,
+  "rx_count": 11808,
+  "paid_usd": 195985.52
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2017 Q4",
+  "qty": 3998336.815,
+  "rx_count": 12309,
+  "paid_usd": 198507.39
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2018 Q1",
+  "qty": 4417546.305,
+  "rx_count": 13657,
+  "paid_usd": 205115.92
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2018 Q2",
+  "qty": 4299652.002,
+  "rx_count": 13081,
+  "paid_usd": 201381.08
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2018 Q3",
+  "qty": 3898786.527,
+  "rx_count": 11417,
+  "paid_usd": 181883.41
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2018 Q4",
+  "qty": 3408480.275,
+  "rx_count": 10065,
+  "paid_usd": 158308.19
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2019 Q1",
+  "qty": 3641455,
+  "rx_count": 11002,
+  "paid_usd": 166463.56
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2019 Q2",
+  "qty": 4003624,
+  "rx_count": 11693,
+  "paid_usd": 188767.12
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2019 Q3",
+  "qty": 4782355,
+  "rx_count": 12905,
+  "paid_usd": 184655.07
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2019 Q4",
+  "qty": 5028356,
+  "rx_count": 13047,
+  "paid_usd": 149821.6
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2020 Q1",
+  "qty": 5381219,
+  "rx_count": 13416,
+  "paid_usd": 133103.57
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2020 Q2",
+  "qty": 5067063,
+  "rx_count": 12207,
+  "paid_usd": 119410.65
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2020 Q3",
+  "qty": 5820221,
+  "rx_count": 14042,
+  "paid_usd": 141097.78
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2020 Q4",
+  "qty": 5957357,
+  "rx_count": 14351,
+  "paid_usd": 143375.77
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2021 Q1",
+  "qty": 5948812,
+  "rx_count": 14610,
+  "paid_usd": 143449.09
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2021 Q2",
+  "qty": 5814263,
+  "rx_count": 14462,
+  "paid_usd": 138923.73
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2021 Q3",
+  "qty": 5247275.9,
+  "rx_count": 13194,
+  "paid_usd": 120140.77
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2021 Q4",
+  "qty": 5745917.8,
+  "rx_count": 13916,
+  "paid_usd": 123924.75
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2022 Q1",
+  "qty": 6829508.77,
+  "rx_count": 16193,
+  "paid_usd": 144079.46
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2022 Q2",
+  "qty": 6071859,
+  "rx_count": 15073,
+  "paid_usd": 131602.63
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2022 Q3",
+  "qty": 5464852,
+  "rx_count": 13987,
+  "paid_usd": 124104.69
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2022 Q4",
+  "qty": 5173443,
+  "rx_count": 13545,
+  "paid_usd": 107590.93
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2023 Q1",
+  "qty": 6086137,
+  "rx_count": 15764,
+  "paid_usd": 155129.63
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2023 Q2",
+  "qty": 6008896,
+  "rx_count": 15408,
+  "paid_usd": 153135.82
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2023 Q3",
+  "qty": 5683120,
+  "rx_count": 14538,
+  "paid_usd": 153518.46
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2023 Q4",
+  "qty": 5502592,
+  "rx_count": 14045,
+  "paid_usd": 136870.24
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2024 Q1",
+  "qty": 5447999,
+  "rx_count": 14623,
+  "paid_usd": 150859.61
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2024 Q2",
+  "qty": 5325494,
+  "rx_count": 14451,
+  "paid_usd": 151131.71
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2024 Q3",
+  "qty": 4813851,
+  "rx_count": 13021,
+  "paid_usd": 140283.92
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2024 Q4",
+  "qty": 4590858.479,
+  "rx_count": 12995,
+  "paid_usd": 139831.88
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2025 Q1",
+  "qty": 5398584.208,
+  "rx_count": 14611,
+  "paid_usd": 151117.51
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2025 Q2",
+  "qty": 5919505,
+  "rx_count": 15075,
+  "paid_usd": 154754.82
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2025 Q3",
+  "qty": 6154811.999,
+  "rx_count": 15288,
+  "paid_usd": 158101.54
+ },
+ {
+  "region": "NJ",
+  "product": "POLYETHYLE",
+  "period": "2025 Q4",
+  "qty": 6226659,
+  "rx_count": 15879,
+  "paid_usd": 162956.04
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2015 Q1",
+  "qty": 1534925.047,
+  "rx_count": 34620,
+  "paid_usd": 391209.06
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2015 Q2",
+  "qty": 933365.533,
+  "rx_count": 21695,
+  "paid_usd": 276730.39
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2015 Q3",
+  "qty": 953474.522,
+  "rx_count": 22712,
+  "paid_usd": 363165.65
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2015 Q4",
+  "qty": 1010078.11,
+  "rx_count": 23995,
+  "paid_usd": 346145.34
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2016 Q1",
+  "qty": 1342568.03,
+  "rx_count": 31354,
+  "paid_usd": 329030.25
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2016 Q2",
+  "qty": 1364651.195,
+  "rx_count": 32436,
+  "paid_usd": 444072.79
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2016 Q3",
+  "qty": 521334.253,
+  "rx_count": 14300,
+  "paid_usd": 234054.07
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2016 Q4",
+  "qty": 1805904.969,
+  "rx_count": 44276,
+  "paid_usd": 531910.79
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2017 Q1",
+  "qty": 1115666.293,
+  "rx_count": 26417,
+  "paid_usd": 323706.88
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2017 Q2",
+  "qty": 1000388.829,
+  "rx_count": 24665,
+  "paid_usd": 334838.84
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2017 Q3",
+  "qty": 643053.917,
+  "rx_count": 17512,
+  "paid_usd": 271135.61
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2017 Q4",
+  "qty": 1147877.859,
+  "rx_count": 27979,
+  "paid_usd": 296335.34
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2018 Q1",
+  "qty": 1009579.977,
+  "rx_count": 24541,
+  "paid_usd": 279162.67
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2018 Q2",
+  "qty": 925410.327,
+  "rx_count": 23315,
+  "paid_usd": 301812.66
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2018 Q3",
+  "qty": 624677.683,
+  "rx_count": 16926,
+  "paid_usd": 258400.32
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2018 Q4",
+  "qty": 1211343.238,
+  "rx_count": 29519,
+  "paid_usd": 316579.26
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2019 Q1",
+  "qty": 905104.884,
+  "rx_count": 22199,
+  "paid_usd": 266496.22
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2019 Q2",
+  "qty": 890528.676,
+  "rx_count": 22647,
+  "paid_usd": 290432.28
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2019 Q3",
+  "qty": 599788.561,
+  "rx_count": 16730,
+  "paid_usd": 258010.08
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2019 Q4",
+  "qty": 1029109.213,
+  "rx_count": 26236,
+  "paid_usd": 291609.94
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2020 Q1",
+  "qty": 860518.324,
+  "rx_count": 21663,
+  "paid_usd": 249856.51
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2020 Q2",
+  "qty": 217855.787,
+  "rx_count": 6523,
+  "paid_usd": 126629.23
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2020 Q3",
+  "qty": 330324.462,
+  "rx_count": 9457,
+  "paid_usd": 188265.42
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2020 Q4",
+  "qty": 330644.733,
+  "rx_count": 10328,
+  "paid_usd": 203941.72
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2021 Q1",
+  "qty": 321541.137,
+  "rx_count": 10483,
+  "paid_usd": 205552.03
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2021 Q2",
+  "qty": 561219.528,
+  "rx_count": 16531,
+  "paid_usd": 265609.3
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2021 Q3",
+  "qty": 613691.919,
+  "rx_count": 17849,
+  "paid_usd": 264798.24
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2021 Q4",
+  "qty": 938928.334,
+  "rx_count": 23972,
+  "paid_usd": 334870.11
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2022 Q1",
+  "qty": 686869.191,
+  "rx_count": 18273,
+  "paid_usd": 286646.7
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2022 Q2",
+  "qty": 1048797.84,
+  "rx_count": 26127,
+  "paid_usd": 367868.11
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2022 Q3",
+  "qty": 716819.584,
+  "rx_count": 20031,
+  "paid_usd": 310443.14
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2022 Q4",
+  "qty": 1378679.371,
+  "rx_count": 33542,
+  "paid_usd": 441903.58
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2023 Q1",
+  "qty": 868086.956,
+  "rx_count": 22920,
+  "paid_usd": 365848.36
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2023 Q2",
+  "qty": 892218.361,
+  "rx_count": 23723,
+  "paid_usd": 473227.31
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2023 Q3",
+  "qty": 611774.382,
+  "rx_count": 17960,
+  "paid_usd": 420529.02
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2023 Q4",
+  "qty": 1044898.628,
+  "rx_count": 26665,
+  "paid_usd": 575668.15
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2024 Q1",
+  "qty": 760694.536,
+  "rx_count": 20090,
+  "paid_usd": 451529.51
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2024 Q2",
+  "qty": 674765.848,
+  "rx_count": 18563,
+  "paid_usd": 418945.86
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2024 Q3",
+  "qty": 474295.916,
+  "rx_count": 13924,
+  "paid_usd": 308379.06
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2024 Q4",
+  "qty": 896824.78,
+  "rx_count": 23289,
+  "paid_usd": 484884.21
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2025 Q1",
+  "qty": 685683.894,
+  "rx_count": 18029,
+  "paid_usd": 354367.04
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2025 Q2",
+  "qty": 632655.11,
+  "rx_count": 17384,
+  "paid_usd": 343551.01
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2025 Q3",
+  "qty": 446218.438,
+  "rx_count": 13311,
+  "paid_usd": 280719.74
+ },
+ {
+  "region": "NJ",
+  "product": "PREDNISOLO",
+  "period": "2025 Q4",
+  "qty": 682532.812,
+  "rx_count": 18058,
+  "paid_usd": 331504.64
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2015 Q1",
+  "qty": 1530111.27,
+  "rx_count": 43329,
+  "paid_usd": 183089.93
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2015 Q2",
+  "qty": 1098896.18,
+  "rx_count": 31436,
+  "paid_usd": 131797.74
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2015 Q3",
+  "qty": 1509319.5,
+  "rx_count": 42829,
+  "paid_usd": 175886.85
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2015 Q4",
+  "qty": 1327755.4,
+  "rx_count": 38283,
+  "paid_usd": 158019.89
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2016 Q1",
+  "qty": 1477660.5,
+  "rx_count": 42063,
+  "paid_usd": 176480.27
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2016 Q2",
+  "qty": 1846601,
+  "rx_count": 52860,
+  "paid_usd": 232794
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2016 Q3",
+  "qty": 1106575.5,
+  "rx_count": 31836,
+  "paid_usd": 132520.94
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2016 Q4",
+  "qty": 2471102,
+  "rx_count": 70540,
+  "paid_usd": 309494.69
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2017 Q1",
+  "qty": 1551161.25,
+  "rx_count": 44355,
+  "paid_usd": 186470.64
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2017 Q2",
+  "qty": 1580520.5,
+  "rx_count": 45121,
+  "paid_usd": 194641.36
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2017 Q3",
+  "qty": 1579721.5,
+  "rx_count": 44981,
+  "paid_usd": 209801.92
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2017 Q4",
+  "qty": 1566017.5,
+  "rx_count": 44786,
+  "paid_usd": 203825.62
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2018 Q1",
+  "qty": 1612030,
+  "rx_count": 45144,
+  "paid_usd": 200552.83
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2018 Q2",
+  "qty": 1667594.5,
+  "rx_count": 46497,
+  "paid_usd": 207553.7
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2018 Q3",
+  "qty": 1652028.5,
+  "rx_count": 45876,
+  "paid_usd": 208162.66
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2018 Q4",
+  "qty": 1656369.5,
+  "rx_count": 45695,
+  "paid_usd": 217523.2
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2019 Q1",
+  "qty": 1636568,
+  "rx_count": 45306,
+  "paid_usd": 208912.73
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2019 Q2",
+  "qty": 1697645.5,
+  "rx_count": 46959,
+  "paid_usd": 231987.34
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2019 Q3",
+  "qty": 1701900.5,
+  "rx_count": 47224,
+  "paid_usd": 220379.76
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2019 Q4",
+  "qty": 1710566,
+  "rx_count": 47609,
+  "paid_usd": 233798.49
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2020 Q1",
+  "qty": 1766619.5,
+  "rx_count": 48394,
+  "paid_usd": 258790.45
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2020 Q2",
+  "qty": 1814941.5,
+  "rx_count": 48359,
+  "paid_usd": 275500.73
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2020 Q3",
+  "qty": 1883168,
+  "rx_count": 50064,
+  "paid_usd": 298499.59
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2020 Q4",
+  "qty": 1954472,
+  "rx_count": 51714,
+  "paid_usd": 279847.6
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2021 Q1",
+  "qty": 2020259,
+  "rx_count": 53354,
+  "paid_usd": 296635.03
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2021 Q2",
+  "qty": 2056161,
+  "rx_count": 54711,
+  "paid_usd": 286865.18
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2021 Q3",
+  "qty": 2106249.875,
+  "rx_count": 56048,
+  "paid_usd": 295194.44
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2021 Q4",
+  "qty": 2116109.5,
+  "rx_count": 56261,
+  "paid_usd": 282121.13
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2022 Q1",
+  "qty": 2165227,
+  "rx_count": 58620,
+  "paid_usd": 296876.91
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2022 Q2",
+  "qty": 2205103,
+  "rx_count": 59841,
+  "paid_usd": 297161.24
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2022 Q3",
+  "qty": 2244265.702,
+  "rx_count": 60834,
+  "paid_usd": 298150.53
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2022 Q4",
+  "qty": 2231750.5,
+  "rx_count": 60455,
+  "paid_usd": 307904.73
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2023 Q1",
+  "qty": 2320735.5,
+  "rx_count": 62910,
+  "paid_usd": 300318.79
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2023 Q2",
+  "qty": 2305994,
+  "rx_count": 64476,
+  "paid_usd": 303965.02
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2023 Q3",
+  "qty": 2298947.5,
+  "rx_count": 65488,
+  "paid_usd": 299857.24
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2023 Q4",
+  "qty": 2222512.512,
+  "rx_count": 62226,
+  "paid_usd": 295233.49
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2024 Q1",
+  "qty": 2159897.43,
+  "rx_count": 60688,
+  "paid_usd": 311231.37
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2024 Q2",
+  "qty": 2085408.5,
+  "rx_count": 58923,
+  "paid_usd": 315871.62
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2024 Q3",
+  "qty": 2038293.5,
+  "rx_count": 57486,
+  "paid_usd": 328436.23
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2024 Q4",
+  "qty": 2012462,
+  "rx_count": 57210,
+  "paid_usd": 353481.57
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2025 Q1",
+  "qty": 2034409,
+  "rx_count": 58024,
+  "paid_usd": 375891.7
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2025 Q2",
+  "qty": 2066569.25,
+  "rx_count": 59060,
+  "paid_usd": 375105.62
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2025 Q3",
+  "qty": 2114869.5,
+  "rx_count": 59616,
+  "paid_usd": 364911.3
+ },
+ {
+  "region": "NJ",
+  "product": "SERTRALINE",
+  "period": "2025 Q4",
+  "qty": 2061306.8,
+  "rx_count": 59595,
+  "paid_usd": 304565.94
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2015 Q1",
+  "qty": 776573,
+  "rx_count": 20792,
+  "paid_usd": 166035.67
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2015 Q2",
+  "qty": 582020.2,
+  "rx_count": 15289,
+  "paid_usd": 129490.4
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2015 Q3",
+  "qty": 874757,
+  "rx_count": 21720,
+  "paid_usd": 215786.9
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2015 Q4",
+  "qty": 766068.6,
+  "rx_count": 18719,
+  "paid_usd": 210374.34
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2016 Q1",
+  "qty": 787286.7,
+  "rx_count": 19596,
+  "paid_usd": 176755.21
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2016 Q2",
+  "qty": 976145.2,
+  "rx_count": 23064,
+  "paid_usd": 238336.39
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2016 Q3",
+  "qty": 599554.35,
+  "rx_count": 14693,
+  "paid_usd": 143263.25
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2016 Q4",
+  "qty": 1215692.1,
+  "rx_count": 31131,
+  "paid_usd": 271542.83
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2017 Q1",
+  "qty": 723473.5,
+  "rx_count": 18199,
+  "paid_usd": 152549.45
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2017 Q2",
+  "qty": 725243.49,
+  "rx_count": 18752,
+  "paid_usd": 158810.7
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2017 Q3",
+  "qty": 747397.5,
+  "rx_count": 19490,
+  "paid_usd": 158239.21
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2017 Q4",
+  "qty": 687389,
+  "rx_count": 18005,
+  "paid_usd": 140335.91
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2018 Q1",
+  "qty": 629201.543,
+  "rx_count": 16655,
+  "paid_usd": 127020.96
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2018 Q2",
+  "qty": 617463.8,
+  "rx_count": 17275,
+  "paid_usd": 123199.82
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2018 Q3",
+  "qty": 656005.125,
+  "rx_count": 18302,
+  "paid_usd": 130973.94
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2018 Q4",
+  "qty": 565686.6,
+  "rx_count": 16409,
+  "paid_usd": 105191.31
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2019 Q1",
+  "qty": 523471.8,
+  "rx_count": 15259,
+  "paid_usd": 95876.68
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2019 Q2",
+  "qty": 530692.8,
+  "rx_count": 15703,
+  "paid_usd": 100022.75
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2019 Q3",
+  "qty": 587475.9,
+  "rx_count": 16830,
+  "paid_usd": 117630.75
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2019 Q4",
+  "qty": 491186.575,
+  "rx_count": 14132,
+  "paid_usd": 88343.35
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2020 Q1",
+  "qty": 435347.25,
+  "rx_count": 11946,
+  "paid_usd": 65976.94
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2020 Q2",
+  "qty": 347528.438,
+  "rx_count": 10084,
+  "paid_usd": 52767.16
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2020 Q3",
+  "qty": 413434.8,
+  "rx_count": 11831,
+  "paid_usd": 64047.71
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2020 Q4",
+  "qty": 370421,
+  "rx_count": 11071,
+  "paid_usd": 58589.33
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2021 Q1",
+  "qty": 361004.45,
+  "rx_count": 10458,
+  "paid_usd": 61845.78
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2021 Q2",
+  "qty": 368539.7,
+  "rx_count": 11265,
+  "paid_usd": 57345.66
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2021 Q3",
+  "qty": 429923.3,
+  "rx_count": 12069,
+  "paid_usd": 65730.4
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2021 Q4",
+  "qty": 403804.813,
+  "rx_count": 11895,
+  "paid_usd": 63820.32
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2022 Q1",
+  "qty": 409605.6,
+  "rx_count": 11528,
+  "paid_usd": 68527.06
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2022 Q2",
+  "qty": 406233.9,
+  "rx_count": 11698,
+  "paid_usd": 63196.89
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2022 Q3",
+  "qty": 436471.5,
+  "rx_count": 12487,
+  "paid_usd": 61818.03
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2022 Q4",
+  "qty": 420745.4,
+  "rx_count": 11582,
+  "paid_usd": 58405.24
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2023 Q1",
+  "qty": 458056.757,
+  "rx_count": 12359,
+  "paid_usd": 69680.16
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2023 Q2",
+  "qty": 406021.6,
+  "rx_count": 12107,
+  "paid_usd": 61010.41
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2023 Q3",
+  "qty": 479521.45,
+  "rx_count": 13062,
+  "paid_usd": 67083.71
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2023 Q4",
+  "qty": 430876.4,
+  "rx_count": 11473,
+  "paid_usd": 62076.34
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2024 Q1",
+  "qty": 446033.7,
+  "rx_count": 11221,
+  "paid_usd": 73866.34
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2024 Q2",
+  "qty": 416918.5,
+  "rx_count": 10758,
+  "paid_usd": 65040.91
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2024 Q3",
+  "qty": 424934.4,
+  "rx_count": 11018,
+  "paid_usd": 69450.84
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2024 Q4",
+  "qty": 393462.56,
+  "rx_count": 10086,
+  "paid_usd": 65109.24
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2025 Q1",
+  "qty": 375865.3,
+  "rx_count": 9395,
+  "paid_usd": 57609.5
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2025 Q2",
+  "qty": 385428.1,
+  "rx_count": 10001,
+  "paid_usd": 56416.19
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2025 Q3",
+  "qty": 409370.2,
+  "rx_count": 11446,
+  "paid_usd": 59508.23
+ },
+ {
+  "region": "NJ",
+  "product": "SULFAMETHO",
+  "period": "2025 Q4",
+  "qty": 446624,
+  "rx_count": 10328,
+  "paid_usd": 53438.47
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2015 Q1",
+  "qty": 394212.21,
+  "rx_count": 12627,
+  "paid_usd": 175006.53
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2015 Q2",
+  "qty": 299289.93,
+  "rx_count": 9671,
+  "paid_usd": 183104.4
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2015 Q3",
+  "qty": 434104,
+  "rx_count": 13963,
+  "paid_usd": 262316.81
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2015 Q4",
+  "qty": 378171.4,
+  "rx_count": 12280,
+  "paid_usd": 213648.21
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2016 Q1",
+  "qty": 432295.8,
+  "rx_count": 13915,
+  "paid_usd": 165465.25
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2016 Q2",
+  "qty": 533806.8,
+  "rx_count": 17174,
+  "paid_usd": 197567.22
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2016 Q3",
+  "qty": 338905,
+  "rx_count": 11027,
+  "paid_usd": 123141.09
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2016 Q4",
+  "qty": 724529.4,
+  "rx_count": 23267,
+  "paid_usd": 245616.68
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2017 Q1",
+  "qty": 462196.4,
+  "rx_count": 14758,
+  "paid_usd": 155813.38
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2017 Q2",
+  "qty": 486726.4,
+  "rx_count": 15659,
+  "paid_usd": 158177.32
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2017 Q3",
+  "qty": 491139.6,
+  "rx_count": 15826,
+  "paid_usd": 132272.05
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2017 Q4",
+  "qty": 500564.6,
+  "rx_count": 16079,
+  "paid_usd": 125921.34
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2018 Q1",
+  "qty": 498985.2,
+  "rx_count": 15450,
+  "paid_usd": 109420.96
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2018 Q2",
+  "qty": 516800,
+  "rx_count": 15798,
+  "paid_usd": 106139.46
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2018 Q3",
+  "qty": 514481,
+  "rx_count": 15503,
+  "paid_usd": 101737.97
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2018 Q4",
+  "qty": 521869,
+  "rx_count": 15637,
+  "paid_usd": 104448.96
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2019 Q1",
+  "qty": 506408,
+  "rx_count": 15160,
+  "paid_usd": 97516.48
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2019 Q2",
+  "qty": 571562.5,
+  "rx_count": 16648,
+  "paid_usd": 110248.48
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2019 Q3",
+  "qty": 596157,
+  "rx_count": 17258,
+  "paid_usd": 102528.15
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2019 Q4",
+  "qty": 603834,
+  "rx_count": 17407,
+  "paid_usd": 112148.01
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2020 Q1",
+  "qty": 595082,
+  "rx_count": 16883,
+  "paid_usd": 104469.81
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2020 Q2",
+  "qty": 586792,
+  "rx_count": 16062,
+  "paid_usd": 108041.92
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2020 Q3",
+  "qty": 609288,
+  "rx_count": 16848,
+  "paid_usd": 113133.32
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2020 Q4",
+  "qty": 636098,
+  "rx_count": 17084,
+  "paid_usd": 111016.37
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2021 Q1",
+  "qty": 648400,
+  "rx_count": 17277,
+  "paid_usd": 116700.4
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2021 Q2",
+  "qty": 673013,
+  "rx_count": 17978,
+  "paid_usd": 111162.78
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2021 Q3",
+  "qty": 686238,
+  "rx_count": 18764,
+  "paid_usd": 113443.83
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2021 Q4",
+  "qty": 709353,
+  "rx_count": 19262,
+  "paid_usd": 133740.94
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2022 Q1",
+  "qty": 709576,
+  "rx_count": 19247,
+  "paid_usd": 150474.04
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2022 Q2",
+  "qty": 730070,
+  "rx_count": 19755,
+  "paid_usd": 152958.96
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2022 Q3",
+  "qty": 746242,
+  "rx_count": 20244,
+  "paid_usd": 151724.28
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2022 Q4",
+  "qty": 745566,
+  "rx_count": 20127,
+  "paid_usd": 156995.06
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2023 Q1",
+  "qty": 767199,
+  "rx_count": 20573,
+  "paid_usd": 127013.86
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2023 Q2",
+  "qty": 767255,
+  "rx_count": 21320,
+  "paid_usd": 122464.35
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2023 Q3",
+  "qty": 770620,
+  "rx_count": 21956,
+  "paid_usd": 121241.11
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2023 Q4",
+  "qty": 749896,
+  "rx_count": 21019,
+  "paid_usd": 117264.85
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2024 Q1",
+  "qty": 700088,
+  "rx_count": 20108,
+  "paid_usd": 98813.71
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2024 Q2",
+  "qty": 669509,
+  "rx_count": 19479,
+  "paid_usd": 95293.5
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2024 Q3",
+  "qty": 666030,
+  "rx_count": 19147,
+  "paid_usd": 95960.76
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2024 Q4",
+  "qty": 641525,
+  "rx_count": 18830,
+  "paid_usd": 94752.09
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2025 Q1",
+  "qty": 603620,
+  "rx_count": 17985,
+  "paid_usd": 87034.39
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2025 Q2",
+  "qty": 621986,
+  "rx_count": 18499,
+  "paid_usd": 87669.57
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2025 Q3",
+  "qty": 632420,
+  "rx_count": 18730,
+  "paid_usd": 86142.93
+ },
+ {
+  "region": "NJ",
+  "product": "TAMSULOSIN",
+  "period": "2025 Q4",
+  "qty": 624203,
+  "rx_count": 18504,
+  "paid_usd": 84350.42
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2015 Q1",
+  "qty": 1255760.5,
+  "rx_count": 35351,
+  "paid_usd": 175079.89
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2015 Q2",
+  "qty": 903283.03,
+  "rx_count": 25612,
+  "paid_usd": 108706.16
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2015 Q3",
+  "qty": 1234057,
+  "rx_count": 35205,
+  "paid_usd": 150250.48
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2015 Q4",
+  "qty": 1084305,
+  "rx_count": 30903,
+  "paid_usd": 153833.26
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2016 Q1",
+  "qty": 1237386,
+  "rx_count": 35065,
+  "paid_usd": 170083.23
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2016 Q2",
+  "qty": 1473483.5,
+  "rx_count": 41800,
+  "paid_usd": 227644.03
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2016 Q3",
+  "qty": 895404.5,
+  "rx_count": 25638,
+  "paid_usd": 135424.93
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2016 Q4",
+  "qty": 1982467,
+  "rx_count": 56311,
+  "paid_usd": 339799.88
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2017 Q1",
+  "qty": 1233934,
+  "rx_count": 35439,
+  "paid_usd": 206524.53
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2017 Q2",
+  "qty": 1240778,
+  "rx_count": 35674,
+  "paid_usd": 211254.86
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2017 Q3",
+  "qty": 1246353,
+  "rx_count": 36066,
+  "paid_usd": 224253.22
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2017 Q4",
+  "qty": 1232074.5,
+  "rx_count": 35840,
+  "paid_usd": 208443.82
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2018 Q1",
+  "qty": 1268623.5,
+  "rx_count": 36863,
+  "paid_usd": 209015.5
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2018 Q2",
+  "qty": 1279743.5,
+  "rx_count": 36814,
+  "paid_usd": 205086.82
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2018 Q3",
+  "qty": 1259168.7,
+  "rx_count": 36293,
+  "paid_usd": 202363.37
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2018 Q4",
+  "qty": 1256872.1,
+  "rx_count": 36364,
+  "paid_usd": 200832.04
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2019 Q1",
+  "qty": 1249647,
+  "rx_count": 35860,
+  "paid_usd": 201339.97
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2019 Q2",
+  "qty": 1298244,
+  "rx_count": 37185,
+  "paid_usd": 222649.08
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2019 Q3",
+  "qty": 1295116,
+  "rx_count": 37096,
+  "paid_usd": 230430.13
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2019 Q4",
+  "qty": 1286151.5,
+  "rx_count": 37342,
+  "paid_usd": 210614.74
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2020 Q1",
+  "qty": 1319579.5,
+  "rx_count": 37888,
+  "paid_usd": 191371.54
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2020 Q2",
+  "qty": 1378609.33,
+  "rx_count": 38832,
+  "paid_usd": 203807.98
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2020 Q3",
+  "qty": 1414952,
+  "rx_count": 40139,
+  "paid_usd": 209386.38
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2020 Q4",
+  "qty": 1446364.5,
+  "rx_count": 40856,
+  "paid_usd": 215282.07
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2021 Q1",
+  "qty": 1470677.5,
+  "rx_count": 41551,
+  "paid_usd": 205655.32
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2021 Q2",
+  "qty": 1449841.5,
+  "rx_count": 41366,
+  "paid_usd": 198865.58
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2021 Q3",
+  "qty": 1448014,
+  "rx_count": 41720,
+  "paid_usd": 195675.54
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2021 Q4",
+  "qty": 1458098.5,
+  "rx_count": 42017,
+  "paid_usd": 210234.69
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2022 Q1",
+  "qty": 1481911.5,
+  "rx_count": 43190,
+  "paid_usd": 212001.42
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2022 Q2",
+  "qty": 1474707,
+  "rx_count": 42962,
+  "paid_usd": 209750.04
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2022 Q3",
+  "qty": 1483883,
+  "rx_count": 43377,
+  "paid_usd": 206070.71
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2022 Q4",
+  "qty": 1481833.5,
+  "rx_count": 43340,
+  "paid_usd": 196505.32
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2023 Q1",
+  "qty": 1559236.5,
+  "rx_count": 45508,
+  "paid_usd": 233987.82
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2023 Q2",
+  "qty": 1548319.714,
+  "rx_count": 46022,
+  "paid_usd": 235978.76
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2023 Q3",
+  "qty": 1514540.5,
+  "rx_count": 45818,
+  "paid_usd": 235416.1
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2023 Q4",
+  "qty": 1449490.57,
+  "rx_count": 43396,
+  "paid_usd": 229494.9
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2024 Q1",
+  "qty": 1432760.43,
+  "rx_count": 43163,
+  "paid_usd": 231430.57
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2024 Q2",
+  "qty": 1394817.5,
+  "rx_count": 42153,
+  "paid_usd": 215216.72
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2024 Q3",
+  "qty": 1360596.5,
+  "rx_count": 41465,
+  "paid_usd": 217141.36
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2024 Q4",
+  "qty": 1368691.5,
+  "rx_count": 42120,
+  "paid_usd": 217090.29
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2025 Q1",
+  "qty": 1387323.5,
+  "rx_count": 42618,
+  "paid_usd": 209892.45
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2025 Q2",
+  "qty": 1400668.5,
+  "rx_count": 42966,
+  "paid_usd": 204017.73
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2025 Q3",
+  "qty": 1423259,
+  "rx_count": 43421,
+  "paid_usd": 197949.37
+ },
+ {
+  "region": "NJ",
+  "product": "TRAZODONE",
+  "period": "2025 Q4",
+  "qty": 1421609.5,
+  "rx_count": 44206,
+  "paid_usd": 199567.49
+ }
+]

@@ -102,3 +102,77 @@ def test_run_outcome():
     # overall status lagging behind the steps (seen live: stale cached 'running' after every step was done)
     assert util.run_outcome({"status": "running", "steps": _steps("done", "done", "done")}) == "completed"
     assert util.run_outcome({"status": "running", "steps": _steps("done", "failed", "pending")}) == "failed"
+
+
+def _ev(seq, step, msg):
+    return {"seq": seq, "step": step, "message": msg}
+
+
+def test_sub_messages_and_merge():
+    evs = [_ev(0, "load", "a"), _ev(1, "load", "a"), _ev(2, "forecast", "x"), _ev(3, "load", "b"),
+           _ev(4, "load", "c"), _ev(5, "load", "d"), _ev(6, "load", "")]
+    assert util.sub_messages(evs, "load", 3) == ["b", "c", "d"]
+    assert util.sub_messages(evs, "nope") == []
+    merged = util.merge_events(evs[:3], evs[1:5])
+    assert [e["seq"] for e in merged] == [0, 1, 2, 3, 4]
+    assert util.merge_events([], []) == []
+
+
+def test_timeline_md():
+    steps = [{"step": "load", "label": "Load", "status": "done", "seconds": 20.0},
+             {"step": "forecast", "label": "Forecast", "status": "running", "seconds": None},
+             {"step": "plan", "label": "Plan", "status": "pending", "seconds": None}]
+    md = util.timeline_md(steps, [_ev(0, "load", "old"), _ev(1, "forecast", "Forecasting <90> series")], 3, 1234)
+    assert "✓ Load (20s)" in md and "◔ Forecast" in md and "○ Plan" in md
+    assert "Forecasting &lt;90&gt; series" in md and "old" not in md       # only the running step's sub-steps
+    assert md.endswith("<small>LLM calls: 3 · tokens: 1,234</small>")
+    assert util.timeline_md([], [], 0, 0) == "Starting..."
+    assert "LLM calls" not in util.timeline_md(steps, [], 0, 0)
+
+
+def test_run_events_and_404_fallback():
+    def handler(req: httpx.Request):
+        assert req.url.params["after"] == "4"
+        if req.url.path == "/runs/r1/events":
+            return httpx.Response(200, json={"run_id": "r1", "status": "running", "events": [], "steps": []})
+        if req.url.path == "/runs/old/events":
+            return httpx.Response(404, json={"detail": "Not Found"})
+        return httpx.Response(404, json={"detail": "run r2 not found"})
+    c = _client(handler)
+    assert c.run_events("r1", 4)["status"] == "running"
+    assert c.run_events("old", 4) is None                      # old orchestrator: no endpoint
+    with pytest.raises(RuntimeError):
+        c.run_events("r2", 4)                                  # endpoint exists, run unknown
+
+
+def test_fmt_ts_display_timezone():
+    assert util.fmt_ts("2026-12-03T15:15:00+00:00", "America/New_York") == "03 Dec 2026 10:15 EST"
+    assert util.fmt_ts("2026-07-03T15:15:00", "America/New_York") == "03 Jul 2026 11:15 EDT"   # naive = UTC, DST
+    assert util.fmt_ts("2026-12-03T15:15:00Z") == "03 Dec 2026 15:15 UTC"
+    assert util.fmt_ts(None) == "-"
+    assert util.version_caption({"version": 2, "status": "completed", "created_at": "2026-12-03T15:15:00Z"},
+                                "America/New_York") == "v2 · completed · 03 Dec 2026 10:15 EST"
+
+
+def test_timeline_hides_substep_equal_to_step_label():
+    steps = [{"step": "assemble", "label": "Assemble this version's data", "status": "running"}]
+    events = [{"seq": 0, "step": "assemble", "message": "Assemble this version's data"},
+              {"seq": 1, "step": "assemble", "message": "Merging 3 files"}]
+    assert util.sub_messages(events, "assemble", 3, "Assemble this version's data") == ["Merging 3 files"]
+    md = util.timeline_md(steps, events)
+    assert md.count("Assemble this version's data") == 1 and "Merging 3 files" in md
+
+
+def test_grouped_diff_item_line():
+    it = {"type": "series_removed", "severity": "medium", "state": "CA", "drug": None, "count": 30,
+          "text": "CA: 30 series no longer in this version (demand_CA.xlsx removed)"}
+    line = util.diff_item_line(it)
+    assert "**CA**" in line and "30 series no longer in this version (demand_CA.xlsx removed)" in line
+
+
+def test_allowed_extensions_come_from_accepted_formats():
+    exts = api_client.allowed_extensions()
+    assert set(exts) == {".xlsx", ".csv", ".tsv", ".pdf", ".json", ".parquet"}
+    assert util.safe_filename("demand NJ.csv", exts) == "demand NJ.csv" and util.safe_filename("a.PARQUET", exts) == "a.PARQUET"
+    with pytest.raises(ValueError):
+        util.safe_filename("a.exe", exts)

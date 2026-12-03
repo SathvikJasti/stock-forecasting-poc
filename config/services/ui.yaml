@@ -1,0 +1,27 @@
+service:
+  model: null                    # the UI calls no model
+  prompt_file: null
+  description: Streamlit front end (uploads files, calls the orchestrator REST API, shows chat and the summary download).
+  server: {port: 8080}
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, cpu_boost: false, cpu_throttling: true}
+
+ui:
+  display_timezone: America/New_York   # all times shown in this zone, with its abbreviation
+  progress_poll_s: 1             # seconds between GET /runs/{id}/events polls while a run is building
+  recent_sub_steps: 3            # latest sub-step messages shown under the running step
+  workspace_poll_s: 2            # seconds between GET /workspaces/{id} refreshes of the Files panel while files/run are in flight
+  alert_severities: [high, medium, low]   # display order of the "What changed" badges
+
+dashboard:
+  stockout_window_days: 30       # timeline shows stock-outs within this many days (plus every drug to order now)
+  max_timeline_rows: 40
+  max_transport_rows: 30
+  max_risk_rows: 15
+  chat_context_max_rows: 40      # rows of a chart sent to chat by "Ask about this chart"
+  chart_height_row_px: 22        # per-row height of the timeline and transport charts
+
+whatif:                          # slider ranges and defaults (defaults = the stored plan, so the first scenario has a zero delta)
+  service_level:         {min: 0.80, max: 0.99, step: 0.01, default: 0.95}
+  review_days:           {min: 7,    max: 90,   step: 1,    default: 30}
+  lead_time_delta_days:  {min: -14,  max: 30,   step: 1,    default: 0}
+  demand_scale_pct:      {min: -30,  max: 50,   step: 5,    default: 0}    # sent as demand_scale = 1 + pct / 100

@@ -1,4 +1,4 @@
-# Stock forecasting POC — 2-day build plan
+# Stock forecasting POC
 
 Nov 24, 2026 · @Sathvik
 

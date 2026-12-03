@@ -1,0 +1,33 @@
+service:
+  model: MODEL_FLASH
+  prompt_file: prompts/stock-planner.md
+  description: >-
+    Computes safety stock, reorder point, order quantity and stockout date for each drug and state from the
+    forecast and current (simulated) stock, and returns a short JSON summary.
+  retries:
+    gemini: {attempts: 6, initial_delay: 2.0, max_delay: 40.0, exp_base: 2.0, http_status_codes: [429, 500, 503, 504]}
+    bigquery: {delays_s: [2, 4, 8, 15]}
+  server:
+    a2a_host: localhost
+    a2a_port: 8080
+    a2a_protocol: http
+    mcp_path: /mcp
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, cpu_boost: true, cpu_throttling: true}
+
+planner:
+  service_level: 0.95            # z = 1.645
+  review_days: 30
+  quarter_days: 91
+  z_p10_p90: 1.2816
+  as_of: null                    # planning date (YYYY-MM-DD). null = first day of the first forecast quarter
+
+whatif:                          # server-side bounds for simulate_plan / simulate_transport / orchestrator what-if
+  service_level_min: 0.80        # (the UI slider ranges in ui.yaml must sit inside these)
+  service_level_max: 0.995
+  review_days_min: 7
+  review_days_max: 90
+  lead_time_delta_min: -14       # days added to every supplier lead time (result floored at 0)
+  lead_time_delta_max: 30
+  demand_scale_min: 0.5          # multiplies next-quarter P10/P50/P90
+  demand_scale_max: 2.0
+  qty_tolerance: 0.5             # units: order_qty differences below this are rounding, not a change

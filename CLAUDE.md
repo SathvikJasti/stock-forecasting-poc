@@ -1,7 +1,7 @@
 # Stock forecasting POC — project context
 
 ## What we are building (2-day POC, demo on Nov 26, 2026)
-One working path: **upload Excel → orchestrator → agents → forecast run → stock plan → summary sheet (.xlsx)**.
+One working path: **upload files (.xlsx, .csv, .tsv, .pdf text tables, .json, .parquet) into a workspace → orchestrator → agents (MCP tool calls) → forecast → stock plan → versioned summary sheet (.xlsx) + dashboard** (v2; every file add/remove makes a new version).
 The summary sheet ends with a transport recommendation: standard (truck) vs express (air), days and cost, per drug that needs reordering.
 
 Out of scope: approvals, versioning UI, memory, prod project, auth beyond Cloud Run IAM, GxP.
@@ -11,8 +11,9 @@ Out of scope: approvals, versioning UI, memory, prod project, auth beyond Cloud 
 - **The LLM never does arithmetic.** Forecasts come from BigQuery `AI.FORECAST` (TimesFM). Stock and transport numbers come from plain, unit-tested Python. Agents call tools and explain results.
 - **US data only in anything the client sees.** Demand = CMS Medicaid State Drug Utilization Data (SDUD) for NY, NJ, CA. Stock columns are SIMULATED and must be labelled "SIMULATED". Never name the hospital calibration dataset in outputs.
 - **Don't overpromise.** Transport numbers are labelled "benchmark: US national freight averages (BTS, CFS 2022)". Not quotes.
-- Data passes between agents through BigQuery, keyed by `run_id`. Agents return short JSON summaries, not data.
-- Model names, service levels, thresholds: all in `config/settings.yaml`, never hard-coded.
+- Data passes between agents through BigQuery, keyed by `run_id`. Agents return short JSON summaries, not data. Exception (v2 what-if): `simulate_plan` / `simulate_transport` take and return rows in the call, with no writes, so the dashboard can show a scenario without touching stored runs.
+- Model names, service levels, thresholds, table names, prompts: all in `config/` (`base.yaml`, `services/<svc>.yaml`, `prompts/<svc>.md`), never hard-coded (guard test in `tests/test_config.py`).
+- **LLM only where it adds value.** The pipeline calls agent tools directly over MCP (0 tokens). LLM calls: header mapping for unknown layouts (cached in `layouts`), chat, reasoning over A2A.
 
 ## Stack
 - Python 3.12, Google ADK (`google-adk`), A2A between services, FastAPI/uvicorn
@@ -26,16 +27,16 @@ Out of scope: approvals, versioning UI, memory, prod project, auth beyond Cloud 
 ## Services
 | Service | Kind | Model | Job |
 |---|---|---|---|
-| `ui` | Streamlit | – | Upload .xlsx files to GCS, call orchestrator, chat, download summary |
-| `orchestrator` | ADK LlmAgent + FastAPI | MODEL_PRO | Runs pipeline (SequentialAgent of remote agents), answers chat, builds .xlsx |
-| `data-steward` | ADK agent over A2A | MODEL_FLASH | Read Excel, map headers to schema, validate, load `demand` / `stock` |
-| `forecaster` | ADK agent over A2A | MODEL_FLASH | `AI.FORECAST` per drug × state, 4 quarters, P10/P50/P90, backtest WAPE |
-| `stock-planner` | ADK agent over A2A | MODEL_FLASH | Safety stock, reorder point, order qty, stockout date |
-| `transport` | ADK agent over A2A | MODEL_FLASH | Standard vs express days/cost, recommendation |
+| `ui` | Streamlit | – | Workspaces: upload files (any accepted format) to GCS, call orchestrator REST, live step timeline, dashboard + what-if, chat, download summaries |
+| `orchestrator` | ADK LlmAgent + FastAPI | MODEL_PRO | Runs the pipeline (MCP tool calls in code, 0 LLM tokens), workspaces/versions/diff, dashboard, what-if, answers chat, builds .xlsx |
+| `data-steward` | ADK agent over A2A + MCP tools | MODEL_FLASH | Read Excel, map headers to schema, validate, load `demand` / `stock` |
+| `forecaster` | ADK agent over A2A + MCP tools | MODEL_FLASH | `AI.FORECAST` per drug × state, 4 quarters, P10/P50/P90, backtest WAPE |
+| `stock-planner` | ADK agent over A2A + MCP tools | MODEL_FLASH | Safety stock, reorder point, order qty, stockout date |
+| `transport` | ADK agent over A2A + MCP tools | MODEL_FLASH | Standard vs express days/cost, recommendation |
 
 ## Repo layout
 ```
-config/settings.yaml
+config/base.yaml, config/services/<svc>.yaml, config/prompts/<svc>.md   # was config/settings.yaml (removed 2026-12-03)
 shared/            # schemas.py, bq.py, gcs.py, auth.py (ID tokens), logging
 prep/              # one-off data prep scripts (Phase 1)
 services/<name>/   # agent.py, tools.py, main.py, Dockerfile, requirements.txt, tests/
@@ -156,3 +157,53 @@ SELECT * FROM AI.FORECAST(TABLE `ds.t` /* or (SELECT ...) */, data_col => 'units
 - IT granted the invoker bindings and the service-account roles. On Cloud Run, run `run-20261125-01`: load 43 s, forecast 67.5, plan 34.4, transport 23.3, summary 3.6 = 198 s wall (cold starts included), bigquery rows as before (demand 3960, stock 90, forecast 360, plan 90, transport 6), summary.xlsx downloads, chat answers from tools (14 s). This also verifies Phase 0 check 3: A2A between Cloud Run services with Google ID tokens works (orchestrator -> agents via RemoteA2aAgent).
 - UI walkthrough via `gcloud run services proxy stockpoc-ui --region us-central1 --project qi-ai-sbx --port 8080` (UI private): upload 4 files -> progress -> download -> chat, ~140 s.
 - Open: signed URLs return null (orchestrator SA lacks serviceAccountTokenCreator on itself; the authenticated /summary/download works); min-instances not set yet (cold starts; Phase 7); GitHub remote not added yet.
+
+## v2 Phase 1 (2026-12-03): pipeline on MCP, per-service config, live progress
+Context: after the Nov 26 demo we are upgrading in phases (one phase at a time, each reviewed): 1 MCP pipeline + config + progress; 2 workspaces (add/remove files, versions, diff, 3-tab UI); 3 dashboard + what-if + ask-about-chart + quality report; 4 CSV/TSV, PDF, JSON, Parquet; 5 polish.
+- **Config**: `shared/config.py` `settings()` = base.yaml + every services/*.yaml when `SERVICE_NAME` is unset; else base + the service's `include:` list + its own file. `STOCKPOC_CONFIG` = config dir (a file path is accepted, its parent is used). Helpers: `service_cfg`, `table`, `table_name`, `prompt`, `retry_cfg`, `agent_url`, `service_account`. Each Dockerfile sets `STOCKPOC_CONFIG=/app/config SERVICE_NAME=<svc>`; deploy.sh copies all of `config/` and reads `service.deploy` (memory, timeout, min/max_instances, cpu_boost, cpu_throttling). Config tests: `python -m pytest tests`.
+- **MCP (mcp==2.3.0, verified by `infra/checks/check_mcp.py`)**: `mcp.server.fastmcp` is GONE in 2.x; use `from mcp.server.mcpserver import MCPServer, Context`. Transport options go on `mcp.streamable_http_app(streamable_http_path="/mcp", stateless_http=True, transport_security=TransportSecuritySettings(allowed_hosts=[<run.app host>, "localhost:*", "127.0.0.1:*"], ...))`: without allowed_hosts Cloud Run gets 421. Mount by passing a lifespan that runs `mcp.session_manager.run()` into `to_a2a(..., lifespan=)` and `app.routes.extend(mcp_app.routes)`. Path is exactly `/mcp` (`/mcp/` -> 307, breaks behind TLS). Return type `-> dict[str, Any]` gives `structured_content` (bare `dict` does not). Sync tools run in a thread (loop not blocked); progress from a thread: `anyio.from_thread.run(ctx.report_progress, done, total, msg)`. Client: `mcp.client.streamable_http.streamable_http_client(url, http_client=httpx2.AsyncClient(headers=..., timeout=...))` (httpx2, not httpx), `ClientSession.call_tool(name, args, read_timeout_seconds=float, progress_callback=)`. `ctx.info/log` are deprecated from protocol 2026-07-28: rely on progress messages.
+- **Code**: `shared/mcp_tools.py` (wraps plain sync tools as MCP tools with progress + LLM usage), `shared/service_app.py` (one app: A2A + `/mcp` + `/healthz` + `/health`), `shared/progress.py` (`progress.report(msg, done, total)`, `progress.add_llm(calls, tokens)` from any tool code; ThreadPoolExecutor needs `contextvars.copy_context().run`), `services/orchestrator/mcp_client.py`. Pipeline transport: `orchestrator.pipeline_transport: mcp|a2a` (env `PIPELINE_TRANSPORT`).
+- **Run events**: in-process buffer in the orchestrator (`runs.RunEvents`), persisted to `run_events` with load jobs at step/run end; `GET /runs/{id}/events?after=<seq>` -> `{run_id, status, events[seq, ts, step, sub_step, status, message, pct, seconds, llm_calls, llm_tokens], steps, llm_calls, llm_tokens}`. Orchestrator runs with `max_instances: 1` because the buffer is in memory.
+- **Forecaster**: forecast and backtest are two concurrent SELECT jobs (results in BigQuery's temporary result tables) + one DELETE/INSERT with a LEFT JOIN for WAPE. Verified bit-identical to the old sequential code and to `run-20261125-01` (0 of 360 rows differ); 20.5 s vs 25.9 s on the same data.
+- **Steward**: parses files in a thread pool (`steward.parse_workers`), one lookup / one Gemini call per distinct layout; counts Gemini tokens.
+- **Deployed + verified on Cloud Run (2026-12-03, `DEPLOY_MODE=docker bash infra/deploy.sh` with the venv first on PATH)**: run `run-20261203-c1a` completed in ~60 s wall, 0 LLM calls, 36 run events (persisted). forecast/plan/transport_options are identical to `run-20261125-01` (0 differing rows). This also verifies MCP over Cloud Run with ID tokens (orchestrator -> agents). The `setIamPolicy` errors in deploy.sh are expected (our user lacks it; IT's invoker bindings persist across revisions).
+
+| step (s) | Cloud Run before (11-25) | Cloud Run after | local before | local after |
+|---|---|---|---|---|
+| load | 43.0 | 14.9 | 25.9 | 12.5 |
+| forecast | 67.5 | 22.7 | 33.8 | 23.5 |
+| plan | 34.4 | 5.1 | 11.4 | 6.8 |
+| transport | 23.3 | 6.4 | 11.6 | 8.6 |
+| summary | 3.6 | 2.2 | 3.7 | 2.5 |
+| wall | 198 | ~60 | ~126 | 66.4 |
+
+## v2 Phase 2 (2026-12-03): workspaces, versions, diff, 3-tab UI — built and verified LOCALLY (not deployed, not committed)
+- **Model**: workspace `ws-YYYYMMDD-HHMMSS-xxxx` (one per chat) holds files; file_id = sha256(bytes)[:16]; uploads at `gs://<bucket>/raw/<ws>/<file_id>__<name>`. Every add/remove → debounced (`orchestrator.workspace.debounce_s`) recompute → version n with run_id `<ws>-v<n>`; a newer change supersedes a running version (cancel check between steps). Tables: workspaces, workspace_files, versions, chat_messages, demand_staged, stock_staged, forecast_cache (schemas in shared/schemas.py).
+- **Version steps**: ingest (steward MCP `ingest_file`, only pending files, parallel; file parsed once into *_staged) → assemble (`assemble_run`: one BigQuery script, later file wins on overlapping keys) → forecast (per-series cache, see below) → plan → transport → summary (workbook + `diff.py`).
+- **Forecast cache**: key = (state, drug, SHA256 of that series' (quarter_start, units), model, horizon, confidence). Verified: TimesFM 3.0 gives bit-identical results per series whether forecast alone, in a subset or with all 90, and repeated runs are deterministic. 0 misses → no AI.FORECAST job at all (forecast step ~6-8 s vs ~29 s). `forecast.cache_enabled: false` restores the old path.
+- **Orchestrator**: `workspaces.py` (memory mirror + BigQuery store, one MERGE per table per write round, flush at version end), `manager.py` (WorkspaceManager), `diff.py` (pure; thresholds `orchestrator.diff`), new workbook tabs What changed / Files in this version / Data quality. REST: /workspaces CRUD, /workspaces/{id}/files (POST, DELETE), /versions/{v}, /versions/{v}/summary/download, /workspaces/{id}/chat, POST /chat {workspace_id, message}. Chat tool `version_changes`.
+- **UI**: left rail = workspaces from REST; tabs Files & summary (upload, file table + remove + quality report, live timeline via st.fragment, version selector, download, What changed) | Chat (persisted, "about version vN") | Dashboard (placeholder until Phase 3).
+- **Verified (Playwright through the real UI, local stack, real BigQuery/GCS)**: demo workspace `ws-20261203-163824-dcb3`. v1 forecast/plan/transport = `run-20261125-01` (0 differing rows); + `data/demo/stock_levels_update.xlsx` → v2 "3 new drugs to reorder, 3 earlier stock-outs" with 90 cache hits; − demand_CA → v3 "30 series removed", 60 hits; reload after orchestrator restart restores everything. 0 LLM calls per version (known layouts); chat ~17-20 s.
+
+| version | wall | ingest | assemble | forecast | plan | transport | summary |
+|---|---|---|---|---|---|---|---|
+| v1 (4 files, cache warm) | 62.5 (incl. ~9 s UI upload to GCS) | 8.8 | 6.2 | 8.1 | 6.7 | 7.4 | 2.6 |
+| v2 (+ stock update) | 51.5 | 5.3 | 6.2 | 7.2 | 6.0 | 7.1 | 3.5 |
+| v3 (− CA) | 43.4 | 0 | 7.2 | 8.3 | 5.4 | 7.1 | 3.2 |
+Walls include the debounce and ~3 s before the first event.
+
+## v2 Phase 3 (2026-12-03): dashboard, what-if, ask-about-chart — built and verified LOCALLY
+- **Dashboard API** (`services/orchestrator/dashboard.py`, pure `compute_kpis(plan_rows, cfg)` shared with what-if): `GET /workspaces/{id}/dashboard?version=` → kpis (series, order_now, stockouts_30d, express, standard, extra_express_cost_usd, order_value_usd, median_wape), states, stockouts, transport, risks, trend (one BigQuery query for all versions: `queries.plan_rows_many`), quality, notes; `GET .../dashboard/series?state=&drug=` (history + P10/P50/P90 + WAPE). Cached per (workspace, version); ~1.5 s cold.
+- **What-if** (no writes, no LLM): MCP tools stock-planner `simulate_plan(run_id, service_level, review_days, lead_time_delta_days, demand_scale)` and transport `simulate_transport(run_id, plan_rows, lead_time_delta_days)` reuse `build_plan_rows` / `build_options`; inputs cached per completed run. Limits in `config/services/stock-planner.yaml` `whatif:`. `POST /workspaces/{id}/whatif` (`whatif.py`) returns baseline/scenario/delta KPIs + `changed` rows with kind decision|quantity|date (sorted in that order). Verified: defaults reproduce the stored plan (90/90) and transport (9/9) exactly; demand +20% on demo v8 → order_now +2, express +3, order value +$4.3M. ~3.6 s round trip. Plan rows pass as JSON between orchestrator and transport here (deliberate exception to "data via BigQuery": ephemeral, ~90 rows).
+- **Ask about this chart**: `POST /chat` takes `context {chart, title, rows, notes}` (rows capped by `chat.context_max_rows`, numbers rounded in the UI); prompt rule: explain only from the given data/tool results, no new arithmetic, keep caveats. Replies are stripped of an echoed "[Workspace: ...; Current run_id: ...]" prefix (`api.strip_context_echo`).
+- **UI** (`services/ui/dashboard_view.py`, `dashboard_util.py`, Altair only): KPI tiles, per-state tiles, stock-out timeline (dates at P90 = "high-demand case"), forecast fan chart, transport dot plot (standard blue #2a78d6, express orange #eb6834), risks, version trend, data quality, What-if panel, Ask buttons. Vega reads bare ISO dates as UTC: use `du.chart_date` (local midnight) or dates show a day early.
+- Demo numbers (ws-20261203-163824-dcb3 v8): series 90, order now 9, possible stock-outs ≤30 d 21, express 7, standard 2, extra express $167.8K, order value $12.2M, median WAPE 9.2%.
+
+## v2 Phase 4 (2026-12-03): any-format ingestion — built and verified LOCALLY
+- **Formats**: `services/data-steward/readers.py` `read_tables(name, data)` dispatches by extension: xlsx (openpyxl), csv/tsv (`csv.Sniffer`, utf-8-sig then cp1252, fallback delimiters in config), json (list of records, `{"data": [...]}` or dict of lists), parquet (pyarrow), pdf (pdfplumber `extract_tables`; tables with the same header across pages are merged and repeated header rows dropped; scanned PDFs/images are not supported and fail with a clear message). One reader output feeds the unchanged pipeline: header detection -> fingerprint -> known layout or Gemini mapping -> `check_mapping` -> validate -> stage.
+- **Config**: `accepted_formats` in `config/base.yaml` is the single list used by the steward, the orchestrator URI checks and the UI uploader; `formats.*` limits (max_bytes, csv, pdf.min_rows) in `config/services/data-steward.yaml`. `ingest_file` reports `format`; Files tab shows it.
+- **Fingerprints** are computed from normalised headers, so the same layout in any format is the same fingerprint: a known layout costs 0 LLM calls whatever the file type. `data/demo/formats/` (made by `prep/make_format_demos.py`): demand_NJ as .csv/.pdf/.json/.parquet, `stock_levels.tsv`, and `demand_regional.json` with different field names (region/product/period/qty), which Gemini maps once (then it is a learned layout).
+- **Verified**: every format of demand_NJ stages rows with 0 diff vs the xlsx; 0 LLM calls on known layouts; mixed-format workspace `ws-20261203-202907-02fc` v1 = `run-20261125-01` (forecast/plan/transport 0 differing rows); v1 wall 65.7 s. `/chat` accepts `version` (the UI's "Ask about this chart" sends the viewed version).
+
+## v2 Phase 5 (2026-12-03): polish and release readiness
+- Guards: `tests/test_static.py` (pyflakes undefined names / redefinitions over shared/ and services/), `_compute_plan` / `_compute_transport` / `run_forecast_pipeline` tests against in-memory sinks. `README.md` (architecture, run, deploy), `docs/demo_script.md` (8-10 min stakeholder demo with fallback workspace `ws-20261203-163824-dcb3`).

@@ -1,6 +1,8 @@
 """Summary workbook (openpyxl). Pure: takes plain dicts/lists, returns bytes. No BigQuery, no LLM.
 
 Tabs: "Stock plan" (one row per drug x state, last line = transport summary), "Forecast detail", "Sources and assumptions".
+For a workspace version (version_info given) three more tabs follow "Stock plan": "What changed" (diff items, colored by
+severity), "Files in this version", "Data quality"; the workspace title and version go in every sheet's print header.
 US data only. Stock columns are SIMULATED and labelled so; transport numbers are labelled as benchmarks, not quotes.
 """
 import io
@@ -67,9 +69,12 @@ def _put(ws, row, col, value, fmt=None, fill=None):
     return c
 
 
-def build_summary_xlsx(plan_rows: list[dict], forecast_rows: list[dict], meta: dict) -> bytes:
+def build_summary_xlsx(plan_rows: list[dict], forecast_rows: list[dict], meta: dict,
+                       version_info: dict | None = None) -> bytes:
     """meta: run_id, as_of, service_level, review_days, benchmark_label, forecast_model, express_days, lane_distance_mi,
-    lane_policy, ground_note, generated_at (optional)."""
+    lane_policy, ground_note, generated_at (optional).
+    version_info (workspace versions only): workspace_id, title, version, files (workspace_files rows), overlaps
+    (assemble_run overlaps), diff (diff.compute_diff / diff.first_version)."""
     wb = Workbook()
     ws = wb.active
     ws.title = "Stock plan"
@@ -93,6 +98,9 @@ def build_summary_xlsx(plan_rows: list[dict], forecast_rows: list[dict], meta: d
     c = _put(ws, last, 1, transport_summary_line(rows))
     c.font = BOLD
 
+    if version_info:
+        _version_tabs(wb, version_info)
+
     fd = wb.create_sheet("Forecast detail")
     heads = ["Product", "State", "Quarter start", "P10", "P50", "P90"]
     for j, h in enumerate(heads, start=1):
@@ -111,6 +119,7 @@ def build_summary_xlsx(plan_rows: list[dict], forecast_rows: list[dict], meta: d
     gen = meta.get("generated_at") or datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         ("Run", f"{meta['run_id']} (generated {gen})"),
+        *([("Workspace", version_title(version_info))] if version_info else []),
         ("", ""),
         ("DATA SOURCES", ""),
         ("Demand", "CMS Medicaid State Drug Utilization Data (SDUD), NY, NJ and CA, quarterly 2015 Q1 to 2025 Q4; "
@@ -154,6 +163,113 @@ def build_summary_xlsx(plan_rows: list[dict], forecast_rows: list[dict], meta: d
             ca.font = BOLD
         elif a:
             ca.font = BOLD
+    if version_info:
+        for sh in wb.worksheets:
+            sh.oddHeader.center.text = version_title(version_info)[:250]
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+# ------------------------------------------------------------------ workspace version tabs
+
+SEVERITY_FILL = {"high": PatternFill("solid", fgColor="F8CBAD"), "medium": PatternFill("solid", fgColor="FFE699"),
+                 "low": PatternFill("solid", fgColor="E2EFDA")}
+TYPE_LABEL = {"new_stockout": "New reorder", "cleared": "Reorder cleared", "stockout_earlier": "Stock-out earlier",
+              "order_qty_change": "Order quantity changed", "mode_switch": "Transport switch",
+              "series_added": "Series added", "series_removed": "Series removed"}
+
+
+def version_title(vi: dict) -> str:
+    name = vi.get("title") or vi.get("workspace_id")
+    return f"Workspace: {name} ({vi.get('workspace_id')}), version v{vi.get('version')}"
+
+
+def _state_text(s: dict | None) -> str:
+    if not s:
+        return ""
+    parts = ["order now" if s.get("order_now") else "no order"]
+    if s.get("order_now") and s.get("order_qty") is not None:
+        parts.append(f"qty {s['order_qty']:,.0f}")
+    if s.get("stockout_date"):
+        parts.append(f"stock-out {s['stockout_date']}")
+    if s.get("recommended"):
+        parts.append(s["recommended"])
+    return ", ".join(parts)
+
+
+def _heads(ws, row: int, heads: list[tuple[str, int]]) -> None:
+    for j, (h, width) in enumerate(heads, start=1):
+        c = _put(ws, row, j, h, fill=HEAD_FILL)
+        c.font = BOLD
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+        ws.column_dimensions[get_column_letter(j)].width = width
+
+
+def _title(ws, vi: dict, text: str) -> None:
+    _put(ws, 1, 1, version_title(vi)).font = BOLD
+    _put(ws, 2, 1, text)
+
+
+def _version_tabs(wb, vi: dict) -> None:
+    files = [f for f in (vi.get("files") or []) if f]
+    d = vi.get("diff") or {}
+
+    wc = wb.create_sheet("What changed")
+    if d.get("first_version"):
+        _title(wc, vi, "First version: nothing to compare yet.")
+    else:
+        _title(wc, vi, f"Compared with v{d.get('from_version')}. {d.get('headline', '')}")
+    _heads(wc, 4, [("Severity", 10), ("Change", 22), ("State", 8), ("Product", 14), ("What changed", 60),
+                   ("Before", 40), ("After", 40)])
+    for i, it in enumerate(d.get("items") or [], start=5):
+        fill = SEVERITY_FILL.get(it.get("severity"))
+        vals = [it.get("severity"), TYPE_LABEL.get(it.get("type"), it.get("type")), it.get("state"),
+                it.get("drug") or ", ".join(it.get("drugs") or []),      # grouped items list their drugs
+                it.get("text"), _state_text(it.get("before")), _state_text(it.get("after"))]
+        for j, v in enumerate(vals, start=1):
+            _put(wc, i, j, v, fill=fill if j == 1 else None)
+    if d.get("truncated"):
+        _put(wc, wc.max_row + 2, 1, f"Showing {len(d.get('items') or [])} of {d.get('total_items')} changes "
+                                    "(highest severity first).")
+    wc.freeze_panes = "A5"
+
+    ff = wb.create_sheet("Files in this version")
+    _title(ff, vi, f"{len(files)} file(s) used in this version, in the order they were added (a later file wins on "
+                   "overlapping rows). Stock levels are SIMULATED.")
+    _heads(ff, 4, [("File", 34), ("Kind", 10), ("States", 12), ("Rows loaded", 12), ("Rows quarantined", 12),
+                   ("Mapping source", 16), ("File id", 20)])
+    for i, f in enumerate(files, start=5):
+        q = f.get("quality") or {}
+        vals = [f.get("name"), f.get("kind"), ", ".join(f.get("states") or []), f.get("rows_loaded"),
+                f.get("rows_quarantined"), (q.get("mapping") or {}).get("source"), f.get("file_id")]
+        for j, v in enumerate(vals, start=1):
+            _put(ff, i, j, v, NUM if j in (4, 5) else None)
+    ff.freeze_panes = "A5"
+
+    dq = wb.create_sheet("Data quality")
+    _title(dq, vi, "How each file was read: column mapping, quarantined rows and why.")
+    _heads(dq, 4, [("File", 34), ("Rows quarantined", 12), ("Quarantine reasons", 50), ("Column mapping", 70),
+                   ("Note", 50)])
+    for i, f in enumerate(files, start=5):
+        q = f.get("quality") or {}
+        reasons = "; ".join(f"{k}: {v}" for k, v in (q.get("quarantine_reasons") or {}).items())
+        fields = (q.get("mapping") or {}).get("fields") or {}
+        mapping = "; ".join(f"{t} <- {(m or {}).get('header')}" +
+                            (f" ({float(m['confidence']):.2f})" if (m or {}).get("confidence") is not None else "")
+                            for t, m in fields.items())
+        vals = [f.get("name"), f.get("rows_quarantined"), reasons or "none", mapping, q.get("message")]
+        for j, v in enumerate(vals, start=1):
+            c = _put(dq, i, j, v, NUM if j == 2 else None)
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    overlaps = vi.get("overlaps") or []
+    if overlaps:
+        names = {f.get("file_id"): f.get("name") for f in files}
+        r = dq.max_row + 2
+        _put(dq, r, 1, "Overlapping rows (the later file wins)").font = BOLD
+        for k, o in enumerate(overlaps, start=r + 1):
+            keys = o.get("keys")
+            n = len(keys) if isinstance(keys, list) else keys
+            _put(dq, k, 1, f"{names.get(o.get('file_id'), o.get('file_id'))} overridden by "
+                           f"{names.get(o.get('overridden_by'), o.get('overridden_by'))}: {n} key(s)")
+    dq.freeze_panes = "A5"

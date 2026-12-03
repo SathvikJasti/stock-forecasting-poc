@@ -11,3 +11,13 @@ prep/output/calibration.json
 services/*/shared/
 services/*/config/
 .pytest_cache/
+# parquet is ignored in general but the demo format file is an upload fixture
+!data/demo/formats/*.parquet
+.env
+.env.*
+.DS_Store
+*.egg-info/
+.playwright*/
+node_modules/
+scratch/
+*.tmp

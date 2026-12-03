@@ -1,21 +1,20 @@
 """Read-only BigQuery queries: data for the summary workbook and the chat tools.
 Every number the chat agent states comes from these rows (it never computes anything)."""
 from shared.bq import BigQuerySink
-from shared.config import settings
+from shared.config import settings, table
 from shared.asof import resolve_as_of
 from statistics import NormalDist
 
 
 def _t(name: str) -> str:
-    s = settings()
-    return f"`{s['project']}.{s['dataset']}.{name}`"
+    return f"`{table(name)}`"
 
 
 _PLAN_SQL = """
 SELECT p.state, p.drug, s.on_hand, p.avg_monthly_use, f.p10, f.p50, f.p90, f.backtest_wape, p.safety_stock, p.reorder_point,
        p.order_now, p.order_qty, p.stockout_date, s.current_min, s.current_max, s.lead_time_days,
        t.std_days, t.std_cost_usd, t.exp_days, t.exp_cost_usd, t.recommended, t.extra_cost_usd,
-       t.days_until_stockout, t.express_still_late, t.tons
+       t.days_until_stockout, t.express_still_late, t.tons, s.unit_price, f.quarter_start AS forecast_quarter
 FROM {plan} p
 JOIN {stock} s USING (run_id, state, drug)
 JOIN (SELECT * FROM {forecast} WHERE run_id = @r
@@ -29,6 +28,19 @@ def plan_rows(run_id: str, sink: BigQuerySink, extra_where: str = "", **params) 
     sql = _PLAN_SQL.format(plan=_t("plan"), stock=_t("stock"), forecast=_t("forecast"), transport=_t("transport_options"))
     sql += extra_where
     return sink.query(sql, r=("STRING", run_id), **params)
+
+
+def plan_rows_many(run_ids: list[str], sink: BigQuerySink) -> dict[str, list[dict]]:
+    """plan_rows for several runs in ONE query (dashboard version trend): run_id -> rows."""
+    if not run_ids:
+        return {}
+    sql = (_PLAN_SQL.replace("run_id = @r", "run_id IN UNNEST(@rs)").replace("run_id=@r", "run_id IN UNNEST(@rs)")
+           .replace("PARTITION BY state, drug", "PARTITION BY run_id, state, drug").replace("SELECT p.state", "SELECT p.run_id, p.state", 1)
+           .format(plan=_t("plan"), stock=_t("stock"), forecast=_t("forecast"), transport=_t("transport_options")))
+    out: dict[str, list[dict]] = {r: [] for r in run_ids}
+    for row in sink.query(sql, rs=("ARRAY<STRING>", list(run_ids))):
+        out.setdefault(row["run_id"], []).append(row)
+    return out
 
 
 def summary_data(run_id: str, sink: BigQuerySink | None = None) -> tuple[list[dict], list[dict], dict]:
@@ -127,3 +139,21 @@ def run_overview(run_id: str, sink: BigQuerySink | None = None) -> dict:
             "standard": sum(1 for r in rows if r["recommended"] == "standard"),
             "median_backtest_wape": round(med, 4) if med is not None else None,
             "stock_is": "SIMULATED", "demand_source": "CMS SDUD (US Medicaid), NY/NJ/CA"}
+
+
+def version_changes(ws_store, workspace_id: str, limit: int = 30) -> dict:
+    """Latest completed version's diff (from the workspace store; computed in Python by diff.py) + version history."""
+    if not ws_store.has(workspace_id):
+        return {"workspace_id": workspace_id, "status": "unknown_workspace"}
+    versions = ws_store.versions(workspace_id)
+    history = [{"version": v["version"], "status": v["status"], "trigger": v["trigger"]} for v in versions[:10]]
+    cur = next((v for v in versions if v["status"] == "completed"), None)
+    if cur is None:
+        return {"workspace_id": workspace_id, "status": "no_completed_version", "versions": history}
+    d = cur.get("diff") or {}
+    return {"workspace_id": workspace_id, "version": cur["version"], "run_id": cur["run_id"],
+            "compared_with_version": d.get("from_version"), "first_version": bool(d.get("first_version")),
+            "headline": d.get("headline"), "counts": d.get("counts"), "total_changes": d.get("total_items"),
+            "changes": [{k: i.get(k) for k in ("severity", "type", "state", "drug", "text", "before", "after")}
+                        for i in (d.get("items") or [])[:limit]],
+            "versions": history}

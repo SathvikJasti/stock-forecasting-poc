@@ -7,3 +7,5 @@ openpyxl
 pydantic>=2
 pyyaml
 uvicorn
+mcp==2.3.0
+httpx2

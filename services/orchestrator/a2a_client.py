@@ -11,7 +11,7 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 from shared import auth
-from shared.config import settings
+from shared.config import agent_url as cloud_run_url, settings
 
 CARD_PATH = "/.well-known/agent-card.json"
 
@@ -25,7 +25,7 @@ def agent_url(name: str) -> str:
     mode = os.environ.get("AGENTS_MODE", s["orchestrator"]["agents_mode"])
     if mode == "local":
         return f"http://localhost:{s['orchestrator']['local_ports'][name]}"
-    return f"https://stockpoc-{name}-{s['project_number']}.{s['region']}.run.app"
+    return cloud_run_url(name)
 
 
 def extract_json(text: str) -> dict:

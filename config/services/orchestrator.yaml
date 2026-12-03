@@ -1,0 +1,49 @@
+include: [forecaster, stock-planner, transport]   # chat/workbook queries read forecast, planner and transport settings
+service:
+  model: MODEL_PRO
+  prompt_file: prompts/orchestrator.md
+  description: Builds the stock plan for uploaded demand and stock files and answers questions about the results.
+  retries:
+    gemini: {attempts: 6, initial_delay: 2.0, max_delay: 40.0, exp_base: 2.0, http_status_codes: [429, 500, 503, 504]}
+    bigquery: {delays_s: [2, 4, 8, 15]}
+  server: {port: 8080, mcp_path: /mcp}
+  # max_instances 1: the run progress-event buffer (GET /runs/{id}/events) lives in this process's memory, so every
+  # request must reach the same instance (POC; a shared store would lift this).
+  deploy: {memory: 1Gi, timeout: 900, min_instances: 1, max_instances: 1, cpu_boost: false, cpu_throttling: false}
+
+orchestrator:
+  # How the orchestrator finds the four agents. local: http://localhost:810x (infra/local_agents.py);
+  # cloud_run: cloud_run_url_pattern in base.yaml. Env AGENTS_MODE overrides; AGENT_URL_<NAME> overrides one.
+  agents_mode: local
+  local_ports: {data-steward: 8101, forecaster: 8102, stock-planner: 8103, transport: 8104}
+  step_timeout_s: 900
+  local_port: 8100               # orchestrator port when run locally (infra/local_agents.py --orchestrator)
+  # How pipeline steps reach the agents. mcp: direct tool call over MCP streamable HTTP (no LLM, 0 tokens, live
+  # progress); a2a: message to the agent's LLM, which calls the same tool (old path). Env PIPELINE_TRANSPORT overrides.
+  pipeline_transport: mcp
+  mcp_connect_timeout_s: 30      # MCP HTTP connect/write timeout; the read timeout is step_timeout_s
+  events:                        # run progress events (GET /runs/{id}/events)
+    max_runs_in_memory: 50       # per-process buffer; older finished runs are evicted (then served from BigQuery)
+    persist: true                # append to BigQuery run_events at each step end (load job, background thread)
+  signed_url_minutes: 60
+  workspace:                     # v2 workspaces (POST/DELETE files -> debounced recompute -> version n+1)
+    debounce_s: 8                # wait this long after the last file change before starting a version
+    store_write_interval_s: 2.5  # min seconds between two writes to the same workspace table (BigQuery DML ~5/10 s/table)
+  diff:                          # "what changed" between versions (diff.py); severities documented there
+    stockout_earlier_days: 7     # report a stock-out date moved earlier by more than this
+    stockout_earlier_high_days: 30
+    order_qty_change_pct: 10     # report an order quantity change above this percent
+    order_qty_change_high_pct: 50
+    group_min: 5                 # >= this many series added/removed in one state -> one grouped item per state
+    max_items: 200               # items kept per diff (counts always complete)
+  dashboard:                     # Dashboard tab (dashboard.py); every number is computed in Python/SQL
+    stockout_window_days: 30     # "stock-outs soon" = projected stock-out within this many days of as_of
+    top_risks: 10                # rows in the risk table (fewest days until stock-out first)
+    history_quarters: 12         # demand history quarters in the forecast fan chart
+    trend_versions: 10           # most recent completed versions in the version trend
+    cache_max: 64                # (workspace, version) dashboards kept in memory (versions are immutable once completed)
+    notes:
+      stock: "Stock levels are SIMULATED"
+      # the transport note is transport.benchmark_label (transport.yaml)
+  chat:
+    context_max_rows: 60         # rows of a chart's data accepted in POST /chat context

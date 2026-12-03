@@ -3,6 +3,7 @@ It never calculates: every figure it states must come from a tool result."""
 from google.adk.agents import LlmAgent
 
 from shared.adk_model import make_model
+from shared.config import prompt, service_cfg
 
 import queries
 import service
@@ -45,25 +46,19 @@ def run_overview(run_id: str) -> dict:
     return queries.run_overview(run_id)
 
 
-INSTRUCTION = """You are the stock planning assistant for a US pharmacy demand and stock demo.
-Every message starts with [Current run_id: ...]; use that run_id in every tool call.
-Rules:
-- Use tools for every fact and number. Never calculate, estimate or invent numbers; quote tool results.
-- If asked to build or start the plan, call build_plan, then tell the user it is running (get_run_status shows progress).
-- Demand data is real: CMS Medicaid State Drug Utilization Data for NY, NJ and CA. Stock levels, lead times, min and max are
-  SIMULATED: say so whenever you discuss stock.
-- Transport costs are benchmarks (US national freight averages, BTS and CFS 2022), not quotes. Say so when you give costs.
-- When asked why a drug needs express, use transport_choices: explain with lead_time_days, days_until_stockout, the standard and
-  express arrival days, and standard_late_by_days / express_late_by_days (already computed: quote them, never subtract yourself);
-  express_still_late true means even express arrives after the stock-out.
-- Product names are shortened to 10 characters by the data source; use them as given.
-- Never mention tool or field names (like express_still_late) to the user; say it in plain words.
-- Be concise. If a tool returns nothing, say so."""
+def version_changes(workspace_id: str) -> dict:
+    """What changed in the workspace's latest completed version compared with the previous completed version: headline,
+    counts per change type and the changes themselves (severity, state, drug, before/after, text). Also lists the
+    versions (number, status, trigger such as 'added x.xlsx')."""
+    return queries.version_changes(service.ws_store(), workspace_id)
+
+
+_svc = service_cfg("orchestrator")
 
 root_agent = LlmAgent(
     name="orchestrator",
-    model=make_model("MODEL_PRO"),
-    description="Builds the stock plan for uploaded demand and stock files and answers questions about the results.",
-    instruction=INSTRUCTION,
-    tools=[build_plan, get_run_status, top_risks, drug_forecast, transport_choices, run_overview],
+    model=make_model(service="orchestrator"),
+    description=_svc["description"],
+    instruction=prompt("orchestrator"),
+    tools=[build_plan, get_run_status, top_risks, drug_forecast, transport_choices, run_overview, version_changes],
 )
