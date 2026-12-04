@@ -141,6 +141,7 @@ BQ_SCHEMAS = {
         ("workspace_id", "STRING", "REQUIRED"), ("title", "STRING", "NULLABLE"), ("created_at", "TIMESTAMP", "REQUIRED"),
         ("updated_at", "TIMESTAMP", "REQUIRED"), ("current_version", "INT64", "NULLABLE"),
         ("deleted_at", "TIMESTAMP", "NULLABLE"),     # soft delete ("Delete chat"): rows are kept
+        ("owner", "STRING", "NULLABLE"),             # X-User-Id of the creator (null: created without one, visible to all)
     ],
     # status: pending | ready | needs_review | failed | removed
     "workspace_files": [

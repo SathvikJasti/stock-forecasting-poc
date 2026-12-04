@@ -47,3 +47,21 @@ orchestrator:
       # the transport note is transport.benchmark_label (transport.yaml)
   chat:
     context_max_rows: 60         # rows of a chart's data accepted in POST /chat context
+  limits:                        # guardrails (guards.py). Per orchestrator process; it runs as one instance (max_instances 1)
+    max_request_bytes: 33554432  # 32 MiB = Cloud Run's HTTP/1 request limit; a larger body gets 413
+    rate_per_minute:             # per caller (X-User-Id header, else the ID token's email, else client IP): 429 + Retry-After
+      chat: 10                   # POST /chat (each one is a Gemini call)
+      whatif: 30                 # POST /workspaces/{id}/whatif
+      write: 60                  # other POST / PATCH / DELETE (workspaces, files, uploads, runs)
+      read: 1200                 # GET (the Streamlit UI polls ~1/s per open build)
+    max_concurrent_chats: 4      # Gemini chat calls in flight; more -> 503 + Retry-After
+    max_concurrent_whatif: 4     # what-if recomputes in flight; more -> 503 + Retry-After
+    max_concurrent_versions: 3   # versions computed at once across all workspaces; others wait their turn (pending)
+    max_workspaces: 200          # active (not deleted) workspaces per owner (X-User-Id), or in total without it
+    max_files_per_workspace: 30  # active (not removed) files in one workspace
+    max_files_per_request: 10    # gcs_uris or uploaded files in one request
+    max_upload_bytes: 31457280   # one uploaded file (30 MiB; the whole request must also fit max_request_bytes)
+    max_title_chars: 120
+    max_message_chars: 4000      # POST /chat message
+    max_context_bytes: 65536     # POST /chat context (chart data) as JSON
+  expose_error_details: false    # false: a 500 returns {detail: "internal error", error_id}; the error text is only logged

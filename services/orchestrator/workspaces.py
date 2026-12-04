@@ -88,11 +88,12 @@ class MemoryWorkspaceStore:
                 return not self._ws[workspace_id].get("deleted_at")     # a soft-deleted workspace does not exist
         return self._load_workspace(workspace_id) and not self._ws[workspace_id].get("deleted_at")
 
-    def create_workspace(self, title: str | None = None, workspace_id: str | None = None) -> dict:
+    def create_workspace(self, title: str | None = None, workspace_id: str | None = None,
+                         owner: str | None = None) -> dict:
         self._ensure_loaded()
         t = now_iso()
         row = _row("workspaces", workspace_id=workspace_id or new_workspace_id(), title=title, created_at=t,
-                   updated_at=t, current_version=None)
+                   updated_at=t, current_version=None, owner=owner)
         with self._lock:
             ws = row["workspace_id"]
             self._ws[ws] = row
@@ -101,6 +102,16 @@ class MemoryWorkspaceStore:
             self._chat.setdefault(ws, [])
         self._persist("workspaces", row)
         return copy.deepcopy(row)
+
+    def can_access(self, workspace_id: str, owner: str | None) -> bool:
+        """The workspace exists and `owner` may use it: no owner given (trusted internal caller), or the workspace has
+        no owner (created without X-User-Id), or the same owner."""
+        if not self.has(workspace_id):
+            return False
+        if owner is None:
+            return True
+        with self._lock:
+            return self._ws[workspace_id].get("owner") in (None, owner)
 
     def get_workspace(self, workspace_id: str) -> dict | None:
         if not self.has(workspace_id):
@@ -125,14 +136,16 @@ class MemoryWorkspaceStore:
         self.update_workspace(workspace_id, deleted_at=t, updated_at=t)
         return True
 
-    def list_workspaces(self) -> list[dict]:
-        """[{workspace_id, title, updated_at, current_version, file_count}] most recently updated first."""
+    def list_workspaces(self, owner: str | None = None) -> list[dict]:
+        """[{workspace_id, title, updated_at, current_version, file_count}] most recently updated first; with `owner`
+        only that owner's workspaces."""
         self._ensure_loaded()
         with self._lock:
             out = [{"workspace_id": w["workspace_id"], "title": w["title"], "created_at": w["created_at"],
                     "updated_at": w["updated_at"], "current_version": w["current_version"],
                     "file_count": sum(1 for f in self._files.get(ws, {}).values() if f["status"] != "removed")}
-                   for ws, w in self._ws.items() if not w.get("deleted_at")]
+                   for ws, w in self._ws.items()
+                   if not w.get("deleted_at") and (owner is None or w.get("owner") == owner)]
         return sorted(out, key=lambda r: r["updated_at"] or "", reverse=True)
 
     # ------------------------------------------------------------ files

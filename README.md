@@ -92,10 +92,22 @@ for s in orchestrator data-steward forecaster stock-planner transport ui; do
 ```
 
 ## REST API (orchestrator)
-`POST /workspaces`, `GET /workspaces/{id}`, `POST /workspaces/{id}/files`, `DELETE /workspaces/{id}/files/{file_id}`,
-`GET /workspaces/{id}/versions/{n}/summary/download`, `GET /workspaces/{id}/dashboard`, `POST /workspaces/{id}/whatif`,
-`POST /chat {workspace_id, message, version?, context?}`, `GET /runs/{id}/events`, `GET /health`.
-Uploads go to `gs://qi-ai-sbx-stockpoc/raw/<workspace>/` and must have an accepted extension (`accepted_formats`).
+Integration guide for the UI team: **[docs/api.md](docs/api.md)**; contract: [docs/openapi.json](docs/openapi.json)
+(regenerate with `python infra/export_openapi.py`; a test fails when it is stale); interactive: `GET /docs` on a running
+orchestrator. Every route is served under the stable prefix `/v1` (unversioned aliases are kept for the Streamlit UI).
+
+`GET /v1/meta`, `POST|GET /v1/workspaces`, `GET|PATCH|DELETE /v1/workspaces/{id}`,
+`POST /v1/workspaces/{id}/files/upload` (multipart), `POST /v1/workspaces/{id}/files {gcs_uris}`,
+`DELETE /v1/workspaces/{id}/files/{file_id}`, `GET /v1/workspaces/{id}/versions/{n}[/summary/download]`,
+`GET /v1/workspaces/{id}/dashboard[/series]`, `POST /v1/workspaces/{id}/whatif`, `GET /v1/workspaces/{id}/chat`,
+`POST /v1/chat {workspace_id, message, version?, context?}`, `GET /v1/runs/{run_id}/events?after=`, `GET /health`.
+
+Guardrails (`services/orchestrator/guards.py`, limits in `orchestrator.limits`): per-caller rate limits (429 +
+Retry-After; caller = `X-User-Id`, else the ID token's email), concurrency caps on chat / what-if (503 + Retry-After)
+and on versions computing at once (the rest queue), request / upload / message / context / title size limits, caps on
+workspaces per owner and files per workspace, run_id validation. 500s return a generic message plus `error_id`
+(= `X-Request-ID`), and the full error is logged under that id (`orchestrator.expose_error_details: true` returns
+the text instead). The optional `X-User-Id` header scopes workspaces to an end user (set by a trusted backend).
 
 ## Caveats
 - Stock data is simulated from defaults in `config/`; no client stock data was used.

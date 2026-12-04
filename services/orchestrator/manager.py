@@ -6,7 +6,8 @@
   creates version n+1 (run_id <workspace_id>-v<n>, file_ids = non-removed ready/pending files in added order) and runs
   VersionPipeline.run_version. Its cancel token is `generation changed since the version started`: the pipeline checks
   it between steps and ends as `superseded`; the worker then loops, debounces and starts the next version.
-- One worker per workspace, so versions of one workspace never overlap; different workspaces run in parallel.
+- One worker per workspace, so versions of one workspace never overlap; different workspaces run in parallel, at most
+  `orchestrator.limits.max_concurrent_versions` at a time (the others wait their turn and show as pending).
 - At version end the workspace row is updated (current_version when completed) and the store is flushed (durable).
 """
 from __future__ import annotations
@@ -45,8 +46,12 @@ class _State:
 
 class WorkspaceManager:
     def __init__(self, ws_store, pipeline, debounce_s: float | None = None, bucket: str | None = None,
-                 clock=time.monotonic, read_bytes=gcs.read_bytes):
+                 clock=time.monotonic, read_bytes=gcs.read_bytes, max_concurrent: int | None = None):
         cfg = settings()["orchestrator"].get("workspace") or {}
+        lim = settings()["orchestrator"].get("limits") or {}
+        n = max_concurrent if max_concurrent is not None else int(lim.get("max_concurrent_versions") or 0)
+        self._slots = threading.BoundedSemaphore(n) if n > 0 else None      # None: no global cap
+        self.max_files = int(lim.get("max_files_per_workspace") or 0)
         self.ws, self.pipeline, self.clock, self.read_bytes = ws_store, pipeline, clock, read_bytes
         self.debounce_s = float(debounce_s if debounce_s is not None else cfg.get("debounce_s", 3))
         self.bucket = bucket or settings()["bucket"]
@@ -74,6 +79,12 @@ class WorkspaceManager:
         if not uris:
             raise ValueError("gcs_uris is empty")
         parsed = [(u, *self.parse_uri(workspace_id, u)) for u in uris]
+        if self.max_files:
+            active = {f["file_id"] for f in self.ws.files(workspace_id)}
+            total = len(active | {fid for _, fid, _ in parsed})
+            if total > self.max_files:
+                raise ValueError(f"a workspace holds at most {self.max_files} files; this would make {total}. "
+                                 "Remove files first.")
         out, added = [], []
         # Distinct, increasing added_at per file: the added order decides overlaps ("later file wins") and must survive
         # a reload from BigQuery (ORDER BY added_at); files of one request used to share one timestamp.
@@ -160,13 +171,21 @@ class WorkspaceManager:
                     if wait <= 0:
                         break
                     time.sleep(wait)
-                with self._lock:
-                    if st.deleted:
-                        st.worker = None
-                        return
-                    gen, n_trig = st.gen, len(st.triggers)
-                    trigger = "; ".join(st.triggers)
-                status = self._run_version(workspace_id, st, gen, trigger)
+                if self._slots is not None:
+                    self._slots.acquire()                     # global cap on versions computing at once
+                try:
+                    with self._lock:
+                        if st.deleted:
+                            st.worker = None
+                            return
+                        if st.last_change + self.debounce_s > self.clock():
+                            continue                          # changed while waiting for a slot: debounce again
+                        gen, n_trig = st.gen, len(st.triggers)
+                        trigger = "; ".join(st.triggers)
+                    status = self._run_version(workspace_id, st, gen, trigger)
+                finally:
+                    if self._slots is not None:
+                        self._slots.release()
                 with self._lock:
                     if status != "superseded":               # a superseded version's triggers carry over
                         del st.triggers[:n_trig]
@@ -245,7 +264,7 @@ class WorkspaceManager:
         out["headline"] = s["headline"] if s else None
         out["counts"] = s["counts"] if s else None
         out["severity_counts"] = s["severity_counts"] if s else None
-        out["download"] = (f"/workspaces/{v['workspace_id']}/versions/{v['version']}/summary/download"
+        out["download"] = (f"/v1/workspaces/{v['workspace_id']}/versions/{v['version']}/summary/download"
                            if v["status"] == "completed" and v.get("output_uri") else None)
         return out
 
