@@ -1,0 +1,474 @@
+{
+ "notice": "SIMULATED DATA - stock levels, lead times, min and max are synthetic and for demonstration only. Demand is real CMS SDUD.",
+ "as_of": "2025-12-31",
+ "data": [
+  {
+   "item": {
+    "name": "AMLODIPINE",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 6858699.0,
+    "replenish_lead_days": 18,
+    "min_level": 5980015.0,
+    "max_level": 21326722.0
+   },
+   "unit_cost_usd": 0.2367
+  },
+  {
+   "item": {
+    "name": "AZITHROMYC",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 1856003.0,
+    "replenish_lead_days": 13,
+    "min_level": 748840.0,
+    "max_level": 1778918.0
+   },
+   "unit_cost_usd": 1.329
+  },
+  {
+   "item": {
+    "name": "ELIQUIS",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 3079916.0,
+    "replenish_lead_days": 14,
+    "min_level": 1509074.0,
+    "max_level": 5092058.0
+   },
+   "unit_cost_usd": 9.8287
+  },
+  {
+   "item": {
+    "name": "ESCITALOPR",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 5348969.0,
+    "replenish_lead_days": 11,
+    "min_level": 2827463.0,
+    "max_level": 9958947.0
+   },
+   "unit_cost_usd": 0.2671
+  },
+  {
+   "item": {
+    "name": "FAMOTIDINE",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 6235832.0,
+    "replenish_lead_days": 10,
+    "min_level": 2509356.0,
+    "max_level": 11334926.0
+   },
+   "unit_cost_usd": 0.3264
+  },
+  {
+   "item": {
+    "name": "GABAPENTIN",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 39833285.0,
+    "replenish_lead_days": 20,
+    "min_level": 14344441.0,
+    "max_level": 38915310.0
+   },
+   "unit_cost_usd": 0.1498
+  },
+  {
+   "item": {
+    "name": "HUMALOG",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 491161.0,
+    "replenish_lead_days": 3,
+    "min_level": 135462.0,
+    "max_level": 409114.0
+   },
+   "unit_cost_usd": 6.7055
+  },
+  {
+   "item": {
+    "name": "JARDIANCE",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 2461649.0,
+    "replenish_lead_days": 9,
+    "min_level": 1967865.0,
+    "max_level": 7689174.0
+   },
+   "unit_cost_usd": 20.2542
+  },
+  {
+   "item": {
+    "name": "LATANOPROS",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 132477.0,
+    "replenish_lead_days": 10,
+    "min_level": 47571.0,
+    "max_level": 127490.0
+   },
+   "unit_cost_usd": 4.6988
+  },
+  {
+   "item": {
+    "name": "LEVOTHYROX",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 6185075.0,
+    "replenish_lead_days": 16,
+    "min_level": 3028597.0,
+    "max_level": 12494567.0
+   },
+   "unit_cost_usd": 0.2466
+  },
+  {
+   "item": {
+    "name": "METFORMIN",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 58436125.0,
+    "replenish_lead_days": 10,
+    "min_level": 18696924.0,
+    "max_level": 50804704.0
+   },
+   "unit_cost_usd": 0.1315
+  },
+  {
+   "item": {
+    "name": "PREDNISONE",
+    "state": "CA"
+   },
+   "inventory": {
+    "qty_on_hand": 4056754.0,
+    "replenish_lead_days": 8,
+    "min_level": 1411166.0,
+    "max_level": 2794008.0
+   },
+   "unit_cost_usd": 0.5239
+  },
+  {
+   "item": {
+    "name": "AMLODIPINE",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 3187204.0,
+    "replenish_lead_days": 4,
+    "min_level": 859777.0,
+    "max_level": 3670231.0
+   },
+   "unit_cost_usd": 0.0739
+  },
+  {
+   "item": {
+    "name": "AZITHROMYC",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 509975.0,
+    "replenish_lead_days": 7,
+    "min_level": 148855.0,
+    "max_level": 469112.0
+   },
+   "unit_cost_usd": 0.5611
+  },
+  {
+   "item": {
+    "name": "ELIQUIS",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 802732.0,
+    "replenish_lead_days": 5,
+    "min_level": 396667.0,
+    "max_level": 1156934.0
+   },
+   "unit_cost_usd": 9.9869
+  },
+  {
+   "item": {
+    "name": "ESCITALOPR",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 1765045.0,
+    "replenish_lead_days": 16,
+    "min_level": 462544.0,
+    "max_level": 1291656.0
+   },
+   "unit_cost_usd": 0.1491
+  },
+  {
+   "item": {
+    "name": "FAMOTIDINE",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 1327668.0,
+    "replenish_lead_days": 11,
+    "min_level": 667404.0,
+    "max_level": 2007015.0
+   },
+   "unit_cost_usd": 0.1513
+  },
+  {
+   "item": {
+    "name": "GABAPENTIN",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 3202872.0,
+    "replenish_lead_days": 7,
+    "min_level": 1804761.0,
+    "max_level": 6513669.0
+   },
+   "unit_cost_usd": 0.0853
+  },
+  {
+   "item": {
+    "name": "HUMALOG",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 2150.0,
+    "replenish_lead_days": 13,
+    "min_level": 1700.0,
+    "max_level": 4605.0
+   },
+   "unit_cost_usd": 6.7963
+  },
+  {
+   "item": {
+    "name": "JARDIANCE",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 50470.0,
+    "replenish_lead_days": 12,
+    "min_level": 49802.0,
+    "max_level": 108801.0
+   },
+   "unit_cost_usd": 20.1467
+  },
+  {
+   "item": {
+    "name": "LATANOPROS",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 20900.0,
+    "replenish_lead_days": 11,
+    "min_level": 11012.0,
+    "max_level": 28461.0
+   },
+   "unit_cost_usd": 2.3925
+  },
+  {
+   "item": {
+    "name": "LEVOTHYROX",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 1486483.0,
+    "replenish_lead_days": 14,
+    "min_level": 793920.0,
+    "max_level": 2076868.0
+   },
+   "unit_cost_usd": 0.1633
+  },
+  {
+   "item": {
+    "name": "METFORMIN",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 6252661.0,
+    "replenish_lead_days": 14,
+    "min_level": 1764592.0,
+    "max_level": 7097494.0
+   },
+   "unit_cost_usd": 0.06
+  },
+  {
+   "item": {
+    "name": "PREDNISONE",
+    "state": "NJ"
+   },
+   "inventory": {
+    "qty_on_hand": 120252.0,
+    "replenish_lead_days": 6,
+    "min_level": 279862.0,
+    "max_level": 563595.0
+   },
+   "unit_cost_usd": 0.1889
+  },
+  {
+   "item": {
+    "name": "AMLODIPINE",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 9787541.0,
+    "replenish_lead_days": 5,
+    "min_level": 3381813.0,
+    "max_level": 12955577.0
+   },
+   "unit_cost_usd": 0.2419
+  },
+  {
+   "item": {
+    "name": "AZITHROMYC",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 810422.0,
+    "replenish_lead_days": 16,
+    "min_level": 400452.0,
+    "max_level": 1111745.0
+   },
+   "unit_cost_usd": 1.0875
+  },
+  {
+   "item": {
+    "name": "ELIQUIS",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 1527448.0,
+    "replenish_lead_days": 21,
+    "min_level": 1121136.0,
+    "max_level": 3226373.0
+   },
+   "unit_cost_usd": 9.8762
+  },
+  {
+   "item": {
+    "name": "ESCITALOPR",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 4522422.0,
+    "replenish_lead_days": 13,
+    "min_level": 1932070.0,
+    "max_level": 5369609.0
+   },
+   "unit_cost_usd": 0.2908
+  },
+  {
+   "item": {
+    "name": "FAMOTIDINE",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 6882598.0,
+    "replenish_lead_days": 11,
+    "min_level": 3375384.0,
+    "max_level": 9108467.0
+   },
+   "unit_cost_usd": 0.3257
+  },
+  {
+   "item": {
+    "name": "GABAPENTIN",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 11147071.0,
+    "replenish_lead_days": 14,
+    "min_level": 5435079.0,
+    "max_level": 21714185.0
+   },
+   "unit_cost_usd": 0.1397
+  },
+  {
+   "item": {
+    "name": "HUMALOG",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 28069.0,
+    "replenish_lead_days": 3,
+    "min_level": 16111.0,
+    "max_level": 72656.0
+   },
+   "unit_cost_usd": 7.5603
+  },
+  {
+   "item": {
+    "name": "JARDIANCE",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 5147221.0,
+    "replenish_lead_days": 10,
+    "min_level": 1535833.0,
+    "max_level": 4997249.0
+   },
+   "unit_cost_usd": 20.3887
+  },
+  {
+   "item": {
+    "name": "LATANOPROS",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 162041.0,
+    "replenish_lead_days": 9,
+    "min_level": 48984.0,
+    "max_level": 139145.0
+   },
+   "unit_cost_usd": 4.3972
+  },
+  {
+   "item": {
+    "name": "LEVOTHYROX",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 7434199.0,
+    "replenish_lead_days": 10,
+    "min_level": 3006085.0,
+    "max_level": 7884563.0
+   },
+   "unit_cost_usd": 0.2494
+  },
+  {
+   "item": {
+    "name": "METFORMIN",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 15231057.0,
+    "replenish_lead_days": 17,
+    "min_level": 9260842.0,
+    "max_level": 24760639.0
+   },
+   "unit_cost_usd": 0.5216
+  },
+  {
+   "item": {
+    "name": "PREDNISONE",
+    "state": "NY"
+   },
+   "inventory": {
+    "qty_on_hand": 2896847.0,
+    "replenish_lead_days": 12,
+    "min_level": 937501.0,
+    "max_level": 1930351.0
+   },
+   "unit_cost_usd": 0.5442
+  }
+ ]
+}
