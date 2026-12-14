@@ -79,11 +79,16 @@ def caller(headers, client_host: str | None) -> str:
 
 # ----------------------------------------------------------------------------- rate limits
 
+_SESSION_PREFIXES = ("/list_sessions/", "/get_session/", "/delete_session/", "/list_artifacts/", "/get_artifact/")
+
+
 def bucket_for(method: str, path: str) -> str | None:
     """chat | whatif | write | read, or None for health checks and docs (never limited)."""
     p = path[3:] if path.startswith("/v1/") else path
     if p in ("/health", "/healthz", "/docs", "/openapi.json", "/redoc") or p.startswith("/docs/"):
         return None
+    if path == "/query/stream" or path in ("/create_session", "/query") or path.startswith(_SESSION_PREFIXES):
+        return None                     # session routes (sessions_api.py) rate-limit by the user_id they carry
     if method == "POST" and p == "/chat":
         return "chat"
     if method == "POST" and p.endswith("/whatif"):

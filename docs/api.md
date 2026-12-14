@@ -6,8 +6,11 @@ This guide is for web developers connecting an existing web UI to the stock plan
 
 A user works in a **workspace** (one chat). They add demand and stock files; the service reads them, forecasts demand, plans stock, compares standard (truck) vs express (air) transport per drug, and produces a **version** of the result: dashboard data, a downloadable summary workbook (.xlsx) and a "what changed" list. Every file added or removed creates a new version (v1, v2, ...). Users can also run what-if scenarios and ask questions in chat.
 
-- Base URL: `<ORCHESTRATOR_URL>/v1`, where `<ORCHESTRATOR_URL>` looks like `https://stockpoc-orchestrator-<project-number>.us-central1.run.app`. IT gives you the real value.
-- Use the `/v1` prefix only. Unversioned aliases (no `/v1`) exist for our Streamlit UI and may go away.
+- Two ways in, served by the same service and sharing the same data:
+  - **Session API** (section 9): the eight routes your UI already uses (`/create_session`, `/list_sessions`, `/get_session`, `/delete_session`, `/query`, `/query/stream`, `/list_artifacts`, `/get_artifact`), at the root path. Enough for a chat UI with file attachments and downloadable summaries.
+  - **Workspace API** (sections 3-4): everything, under `/v1`, including the dashboard, what-if, removing files and progress events. A session is a workspace, so you can mix both.
+- Base URL of the workspace API: `<ORCHESTRATOR_URL>/v1`, where `<ORCHESTRATOR_URL>` looks like `https://stockpoc-orchestrator-<project-number>.us-central1.run.app`. IT gives you the real value.
+- For the workspace API use the `/v1` prefix only (the session API has no prefix). Unversioned aliases (no `/v1`) exist for our Streamlit UI and may go away.
 - Versioning: `/v1` is the stable contract. Additive changes (new response fields, new endpoints) can appear without a version bump, so ignore unknown JSON fields. Breaking changes would ship as `/v2`. `GET /v1/meta` returns `api_version`.
 - All bodies are JSON except file upload (multipart) and summary download (xlsx bytes).
 - Processing is asynchronous: uploading returns `202` immediately; you poll for progress.
@@ -329,7 +332,7 @@ Last 12 quarters of demand, 4 forecast quarters, P10/P50/P90 band. `404` if the 
 
 ## 4. Endpoint reference
 
-All paths are under `<ORCHESTRATOR_URL>/v1`. Every route can also return `400` for a malformed `X-User-Id`, `429` when rate limited and `500` on unexpected errors, so those are not repeated below.
+All paths are under `<ORCHESTRATOR_URL>/v1`, except the session API rows (root paths, exactly as shown) and `/health`. Every route can also return `400` for a malformed `X-User-Id`, `429` when rate limited and `500` on unexpected errors, so those are not repeated below.
 
 | Method | Path | Purpose | OK | Main errors |
 |---|---|---|---|---|
@@ -350,6 +353,14 @@ All paths are under `<ORCHESTRATOR_URL>/v1`. Every route can also return `400` f
 | POST | `/workspaces/{id}/whatif` | Scenario recompute, no writes | 200 | 400 bad value, 404, 409, 503 |
 | POST | `/chat` | Ask a question `{workspace_id, message, version?, context?}` | 200 | 404, 413, 422, 503 |
 | GET | `/workspaces/{id}/chat` | Chat history | 200 | 404 |
+| POST | `/create_session` | Session API: create a session `{user_id, title?}` (9.1) | 200 | 400, 409, 422 |
+| GET | `/list_sessions/{user_id}` | Session API: the user's sessions (9.2) | 200 | 400 |
+| GET | `/get_session/{user_id}/{session_id}` | Session API: files, versions, messages (9.3) | 200 | 400, 404 |
+| DELETE | `/delete_session/{user_id}/{session_id}` | Session API: delete (9.4) | 200 | 400, 404 |
+| POST | `/query` | Session API: message and/or files; returns when done (9.5) | 200 | 400, 404, 413, 415, 422, 503 |
+| POST | `/query/stream` | Session API: same, as server-sent events (9.6) | 200 | as `/query` |
+| GET | `/list_artifacts/{user_id}/{session_id}` | Session API: summary workbooks (9.7) | 200 | 400, 404 |
+| GET | `/get_artifact/{user_id}/{session_id}/{filename}` | Session API: one workbook (.xlsx) (9.8) | 200 | 400, 404 |
 | GET | `/health` | Liveness (root path only, `<ORCHESTRATOR_URL>/health`, never rate limited) | 200 | |
 
 Not for the web UI (kept for compatibility, no workspace): `POST /runs`, `GET /runs/{run_id}`, `GET /runs/{run_id}/summary`, `GET /runs/{run_id}/summary/download`.
@@ -425,7 +436,7 @@ Rate limits, sliding 60-second window, per caller:
 | `write` | 60 | every other POST, PATCH, DELETE (create, upload, remove, rename, delete) |
 | `read` | 1200 | every GET |
 
-The caller is, in order: `X-User-Id`, else the calling service account's email from the ID token, else the client IP. So send `X-User-Id`, otherwise all your users share one bucket. `/health`, `/docs` and `/openapi.json` are never limited. The limits live in service memory on a single instance and reset on restart.
+For the session API (section 9) the caller is the `user_id` in the path or body. Elsewhere the caller is, in order: `X-User-Id`, else the calling service account's email from the ID token, else the client IP. So send `X-User-Id`, otherwise all your users share one bucket. `/health`, `/docs` and `/openapi.json` are never limited. The limits live in service memory on a single instance and reset on restart.
 
 ### Client guidance
 
@@ -453,6 +464,311 @@ These come from the product's rules and must be visible in your UI:
 
 `docs/openapi.json` is generated from the running app by `python infra/export_openapi.py`. A test (`test_openapi_up_to_date` in `services/orchestrator/tests/test_guards.py`) fails if the file is stale, so every API change lands with a refreshed spec. Generate typed clients from it if you wish. Prefer the spec for exact request/response schemas of simple endpoints; the response models of the dashboard, workspace and what-if routes are free-form objects there, so the examples in this guide are the reference for their fields.
 
+## 9. Session API (the routes your UI already speaks)
+
+These are the eight routes the UI team asked for. They sit on top of the workspace API, so a session **is** a workspace and everything in sections 3-8 (statuses, limits, display rules) applies to them too.
+
+| Your term | Our term | Notes |
+|---|---|---|
+| `user_id` | workspace owner (same as `X-User-Id`) | 1-128 characters of letters, digits and `. _ @ : + -` (else `400`). Your backend sets it from the signed-in user, never from browser input. |
+| `session_id` | `workspace_id` (e.g. `ws-20261210-101500-ab12`) | Generated by the service in `/create_session`. |
+| query | a chat message and/or file upload | Files start a new version (forecast, stock plan, transport). |
+| artifact | the summary workbook of a completed version | File name `summary_v<n>.xlsx`, one per completed version. |
+
+Rules that apply to all eight routes:
+
+- **Paths are exactly as listed, at the root of `<ORCHESTRATOR_URL>`, with no `/v1` prefix.**
+- Authentication is the same as everywhere else (section 2): `Authorization: Bearer <Google ID token>` from your backend. `X-User-Id` is not needed because `user_id` is in the path or body. If you send it anyway it must equal `user_id` (else `400`).
+- A session that belongs to another user returns `404`, as if it did not exist. Workspaces created through the `/v1` API without an owner can be read by every user but are not listed by `/list_sessions`.
+- Rate limits are counted per `user_id` with the buckets of section 6: `/query` and `/query/stream` with a message count as `chat` (and also as `write` when files are attached), with only files as `write`; `/create_session` and `/delete_session` as `write`; all `GET` routes as `read`. Over the limit: `429` + `Retry-After`.
+- Errors are JSON `{"detail": ...}` as in section 6.
+- Timestamps are ISO 8601 UTC strings. New JSON fields may be added later; ignore unknown ones.
+
+### 9.1 `POST /create_session`
+
+Creates an empty session owned by `user_id`.
+
+Request (`application/json`):
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `user_id` | string | yes | Owner |
+| `title` | string | no | Display name, max 120 characters |
+| `session_id` | string | no, **must be omitted** | Ids are generated by the service; sending one returns `400` |
+
+```json
+{"user_id": "user-123", "title": "Q1 plan"}
+```
+
+Response `200`:
+
+```json
+{"user_id": "user-123", "session_id": "ws-20261210-101500-ab12", "title": "Q1 plan",
+ "created_at": "2026-12-10T10:15:00.120000+00:00", "updated_at": "2026-12-10T10:15:00.120000+00:00",
+ "current_version": null, "file_count": 0, "busy": false, "pending": false, "active_run": null}
+```
+
+| Field | Meaning |
+|---|---|
+| `current_version` | Latest completed version number; `null` until the first one is ready |
+| `file_count` | Files in the session (removed files not counted) |
+| `busy` | `true` while files are waiting or a version is being computed (`pending` or `active_run`) |
+| `pending` | A change is waiting for its version (8 s debounce, or a newer change arrived during a run) |
+| `active_run` | `{"run_id", "status": "running", "version"}` of the version being computed, else `null` |
+
+Errors: `400` bad `user_id`, `session_id` sent, or `X-User-Id` differs; `409` the user already has 200 sessions; `422` missing `user_id` or title too long; `429`.
+
+### 9.2 `GET /list_sessions/{user_id}`
+
+The user's sessions, most recently updated first. No body.
+
+Response `200`:
+
+```json
+{"user_id": "user-123",
+ "sessions": [{"session_id": "ws-20261210-101500-ab12", "title": "Q1 plan",
+               "created_at": "2026-12-10T10:15:00.120000+00:00", "updated_at": "2026-12-10T10:17:41.003000+00:00",
+               "current_version": 1, "file_count": 4, "busy": false}]}
+```
+
+A user with no sessions gets `200` with `"sessions": []`. Errors: `400` bad `user_id`; `429`.
+
+### 9.3 `GET /get_session/{user_id}/{session_id}`
+
+The session with its files, versions and chat history. No body. Use it to render a session when the user opens it, and poll it every 2 s while `busy` is `true` if you are not using `/query/stream`.
+
+Response `200`:
+
+```json
+{
+  "user_id": "user-123", "session_id": "ws-20261210-101500-ab12", "title": "Q1 plan",
+  "created_at": "...", "updated_at": "...", "current_version": 1, "file_count": 2,
+  "busy": false, "pending": false, "active_run": null,
+  "files": [
+    {"file_id": "9f2c4a7e1b3d5c80", "name": "demand_NY.xlsx", "format": "xlsx", "status": "ready", "kind": "demand",
+     "states": ["NY"], "rows_loaded": 1320, "rows_quarantined": 0,
+     "quality": {"sheets": 1, "quarters": 44, "quarantine_reasons": {}, "mapping": {"source": "known"},
+                 "message": null, "llm_calls": 0, "llm_tokens": 0},
+     "added_at": "...", "removed_at": null}
+  ],
+  "versions": [
+    {"version": 1, "run_id": "ws-20261210-101500-ab12-v1", "status": "completed",
+     "trigger": "added demand_NY.xlsx, stock_levels.xlsx", "headline": "First version: nothing to compare yet.",
+     "counts": {"new_stockout": 0, "stockout_earlier": 0, "mode_switch": 0, "series_removed": 0,
+                "order_qty_change": 0, "cleared": 0, "series_added": 0},
+     "created_at": "...", "finished_at": "...", "artifact": "summary_v1.xlsx"}
+  ],
+  "messages": [
+    {"ts": "...", "role": "user", "content": "What needs express?", "version": 1},
+    {"ts": "...", "role": "assistant", "content": "Seven drugs ...", "version": 1}
+  ]
+}
+```
+
+- `files`: same fields and statuses as section 3.4 (`pending`, `ready`, `needs_review`, `failed`); `quality.message` explains a file that is not `ready`.
+- `versions`: newest first, every status (`running`, `completed`, `failed`, `superseded`, `empty`; section 5). `artifact` is the file name for `/get_artifact`, `null` unless the version is `completed`. `headline` is the "what changed" sentence, ready to show; `counts` is `null` while a version runs.
+- `messages`: oldest first; `role` is `user` or `assistant`; `version` is the version the answer was about (`null` before the first version). A question asked with chart data is stored with a suffix like ` (about chart: Stock-out dates)`.
+
+Errors: `400` bad `user_id`; `404` unknown, deleted or another user's session; `429`.
+
+### 9.4 `DELETE /delete_session/{user_id}/{session_id}`
+
+Deletes the session. No body. A version that is waiting or running is cancelled. Afterwards the session returns `404` on every route.
+
+Response `200`:
+
+```json
+{"user_id": "user-123", "session_id": "ws-20261210-101500-ab12", "deleted": true}
+```
+
+Errors: `400`; `404` unknown, already deleted or another user's session; `429`.
+
+### 9.5 `POST /query`
+
+Sends a chat message, files, or both, and returns when the work is done.
+
+The body is **either** `application/json` (message only) **or** `multipart/form-data` (needed when you attach files):
+
+| Field | JSON type | Multipart | Required | Meaning |
+|---|---|---|---|---|
+| `user_id` | string | text field | yes | Owner |
+| `session_id` | string | text field | yes | From `/create_session` |
+| `message` | string | text field | `message` or `files` (or both) | Question, max 4,000 characters |
+| `files` | - | file field, repeated once per file | `message` or `files` (or both) | `.xlsx .csv .tsv .pdf .json .parquet`; max 30 MiB per file, 10 files per request, 32 MiB per request, 30 files per session |
+| `version` | integer | text field | no | Answer about this completed version (default: the latest completed one) |
+| `context` | object | text field holding a JSON object | no | "Ask about this chart" data `{chart, title, rows, notes}` (section 3.7); max 64 KiB, first 60 rows used |
+| `wait` | boolean | `true` / `false` | no, default `true` | With files: wait for the new version before answering |
+
+What happens:
+
+1. Files (if any) are checked and stored. If any file is rejected nothing is stored and the call fails (`413` too large, `415` wrong type, `400` empty, `422` more than 10).
+2. With files and `wait=true`, the call waits until the new version has finished (typically 40-90 s; at most 10 minutes, after which it returns with `processing: true`).
+3. The message (if any) is answered about the newest completed version, so a question sent together with files is answered about the version those files produced. The answer is an LLM call of about 15-20 s, based only on stored results.
+
+Set your HTTP client timeout to at least **12 minutes** for `/query` with files (2 minutes without), or use `/query/stream`.
+
+Examples:
+
+```bash
+# message only
+curl -X POST "$URL/query" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"user_id": "user-123", "session_id": "ws-20261210-101500-ab12", "message": "Which drugs need express?"}'
+
+# files and a message
+curl -X POST "$URL/query" -H "Authorization: Bearer $TOKEN" \
+  --form-string user_id=user-123 --form-string session_id=ws-20261210-101500-ab12 \
+  --form-string "message=Summarise the plan" -F files=@demand_NY.xlsx -F files=@stock_levels.xlsx
+```
+
+Response `200`:
+
+```json
+{
+  "user_id": "user-123", "session_id": "ws-20261210-101500-ab12",
+  "reply": "Received demand_NY.xlsx, stock_levels.xlsx. Version v1 is ready: First version: nothing to compare yet.\n\nNine drugs need ordering now ...",
+  "answer": "Nine drugs need ordering now ...",
+  "version": 1, "run_id": "ws-20261210-101500-ab12-v1",
+  "files": [{"file_id": "9f2c4a7e1b3d5c80", "name": "demand_NY.xlsx", "status": "pending"},
+            {"file_id": "0a1b2c3d4e5f6789", "name": "stock_levels.xlsx", "status": "pending"}],
+  "versions": [{"version": 1, "run_id": "ws-20261210-101500-ab12-v1", "status": "completed", "trigger": "...",
+                "headline": "First version: nothing to compare yet.", "counts": {"new_stockout": 0, "...": 0},
+                "created_at": "...", "finished_at": "...", "artifact": "summary_v1.xlsx"}],
+  "processing": false
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `reply` | Text for the chat bubble: a line about the files (if any), a blank line, then the answer (if a message was sent) |
+| `answer` | The model's answer alone; `null` when no message was sent |
+| `version`, `run_id` | The version the answer is about (or, without a message, the latest completed version); `null` before the first version |
+| `files` | Files accepted by this call, with their status right after upload (normally `pending`; final status in `/get_session`). Sending identical bytes again returns the same `file_id` and makes no new version |
+| `versions` | Versions created by this call, oldest first (same shape as in `/get_session`). Normally one; more if one was superseded. Empty when `wait=false` or no new version was needed |
+| `processing` | `true` when files are still being processed (`wait=false`, or the 10-minute wait ran out); poll `/get_session` |
+
+Without a completed version yet, a message-only query returns `200` with a fixed `reply` saying so and `version: null`.
+
+Errors (returned before any work starts): `400` bad `user_id`, mismatched `X-User-Id`, empty file, or the session already has 30 files; `404` unknown or another user's session, or `version` not found or not completed; `413`; `415`; `422` neither message nor files, malformed body, message too long; `429`; `503` too many chats in progress (retry after `Retry-After`).
+
+### 9.6 `POST /query/stream`
+
+Same input as `/query` (JSON or multipart, same fields; `wait` is ignored). The response is `text/event-stream` (server-sent events), so the UI can show live progress and then the answer.
+
+Each event is an `event: <type>` line plus one `data:` line holding a JSON object that repeats the type in `"type"`, so clients that only read `data:` lines also work. Lines starting with `:` are keep-alive comments (sent every 15 s when nothing else is sent); ignore them.
+
+Order: `session`; with files: `files`, many `progress`, one `version` per new version; with a message: `message` (or `error`); always `done` last.
+
+```
+event: session
+data: {"type": "session", "user_id": "user-123", "session_id": "ws-20261210-101500-ab12"}
+
+event: files
+data: {"type": "files", "files": [{"file_id": "9f2c4a7e1b3d5c80", "name": "demand_NY.xlsx", "status": "pending"}]}
+
+event: progress
+data: {"type": "progress", "run_id": "ws-20261210-101500-ab12-v1", "version": 1, "seq": 0, "ts": "...", "step": "ingest", "sub_step": null, "status": "running", "message": "Read and check new files", "pct": 0.0, "seconds": null}
+
+event: progress
+data: {"type": "progress", "run_id": "ws-20261210-101500-ab12-v1", "version": 1, "seq": 1, "ts": "...", "step": "ingest", "sub_step": "demand_NY.xlsx: parsing", "status": "progress", "message": "demand_NY.xlsx: parsing", "pct": 40.0, "seconds": null}
+
+: keep-alive
+
+event: version
+data: {"type": "version", "version": 1, "run_id": "ws-20261210-101500-ab12-v1", "status": "completed", "trigger": "...", "headline": "First version: nothing to compare yet.", "counts": {"new_stockout": 0}, "created_at": "...", "finished_at": "...", "artifact": "summary_v1.xlsx"}
+
+event: message
+data: {"type": "message", "role": "assistant", "content": "Nine drugs need ordering now ...", "version": 1, "run_id": "ws-20261210-101500-ab12-v1"}
+
+event: done
+data: {"type": "done"}
+```
+
+| Event | Fields | Meaning |
+|---|---|---|
+| `session` | `user_id`, `session_id` | Stream started |
+| `files` | `files[]` | Files accepted (as in `/query`) |
+| `progress` | `run_id`, `version`, `seq`, `ts`, `step`, `sub_step`, `status`, `message`, `pct`, `seconds` | One pipeline event, same meaning as section 3.5. Steps in order: `ingest`, `assemble`, `forecast`, `plan`, `transport`, `summary`. `status`: `running` (step started), `progress`, `done`, `failed`. `pct` is 0-100 within the step, or `null`. `seconds` is set on `done` |
+| `version` | as `versions[]` in `/query` | A new version finished (`completed`, `failed`, `superseded` or `empty`); `artifact` is set when completed |
+| `timeout` | `detail`, `pending`, `active_run` | The version did not finish within 10 minutes; poll `/get_session` |
+| `message` | `role` (`assistant`), `content`, `version`, `run_id` | The answer, sent as **one** event with the full text (not token by token) |
+| `error` | `status`, `detail` | The answer failed after the stream had started (e.g. `503` busy, `500` internal); codes as in section 6 |
+| `done` | - | Last event; close the stream |
+
+Problems found before the stream starts (validation, access, limits, file checks) come back as normal JSON error responses with the status codes of `/query`, not as events. Check the HTTP status before reading the stream.
+
+The browser `EventSource` API only does `GET`, so read the stream with `fetch` (in your backend, or in the browser through your backend):
+
+```js
+const res = await fetch(`${BASE}/query/stream`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+if (!res.ok) throw new Error((await res.json()).detail);
+const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+let buf = "";
+for (;;) {
+  const { value, done } = await reader.read();
+  if (done) break;
+  buf += value;
+  let i;
+  while ((i = buf.indexOf("\n\n")) >= 0) {
+    const block = buf.slice(0, i);
+    buf = buf.slice(i + 2);
+    const data = block.split("\n").find((l) => l.startsWith("data: "));
+    if (data) handle(JSON.parse(data.slice(6)));      // switch on .type
+  }
+}
+```
+
+`form` is a `FormData` with `user_id`, `session_id`, `message` and one `files` entry per file (or send JSON with `Content-Type: application/json` when there are no files). If your backend proxies the stream, turn off response buffering (the service sends `Cache-Control: no-cache` and `X-Accel-Buffering: no`) and allow more than 15 s between chunks.
+
+### 9.7 `GET /list_artifacts/{user_id}/{session_id}`
+
+The downloadable summaries of the session's completed versions, newest first. No body.
+
+Response `200`:
+
+```json
+{"user_id": "user-123", "session_id": "ws-20261210-101500-ab12",
+ "artifacts": [
+   {"filename": "summary_v2.xlsx", "version": 2, "run_id": "ws-20261210-101500-ab12-v2",
+    "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "created_at": "2026-12-10T10:21:09.000000+00:00", "headline": "3 new drugs to reorder, 3 earlier stock-outs",
+    "url": "/get_artifact/user-123/ws-20261210-101500-ab12/summary_v2.xlsx"},
+   {"filename": "summary_v1.xlsx", "version": 1, "...": "..."}
+ ]}
+```
+
+`url` is a path; the full URL is `<ORCHESTRATOR_URL>` + `url` and needs the same ID token. `created_at` is when the version finished. The list is empty until the first version completes. Uploaded input files are not artifacts (they are in `files` of `/get_session`).
+
+Errors: `400`; `404` unknown or another user's session; `429`.
+
+### 9.8 `GET /get_artifact/{user_id}/{session_id}/{filename}`
+
+Returns the workbook bytes with `Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` and `Content-Disposition: attachment; filename="summary_v<n>.xlsx"`. `filename` must be one listed by `/list_artifacts` (`summary_v<n>.xlsx`). No body.
+
+The workbook holds the stock plan (ending with the standard vs express transport recommendation per drug that needs reordering), the forecast, what changed since the previous version, the files used and a data-quality tab. Stream it from your backend to the browser.
+
+Errors: `400`; `404` unknown session, unknown file name, or a version that is not completed; `429`.
+
+### 9.9 Typical flow
+
+```
+POST   /create_session {user_id}                     -> session_id
+POST   /query/stream  (multipart: files + message)   -> progress ... version ... message ... done
+POST   /query {message}                              -> follow-up questions
+GET    /list_artifacts -> GET /get_artifact          -> download summary_v<n>.xlsx
+GET    /list_sessions, GET /get_session              -> sidebar, re-opening a chat
+DELETE /delete_session
+```
+
+What the session routes do not cover, and where it is in the `/v1` API (send `X-User-Id` equal to the `user_id`, and use the `session_id` as the workspace id):
+
+| Need | Route |
+|---|---|
+| Remove one file (makes a new version) | `DELETE /v1/workspaces/{session_id}/files/{file_id}` (3.9) |
+| Rename a session | `PATCH /v1/workspaces/{session_id}` (3.2) |
+| Dashboard, one series' forecast chart, what-if | `/v1/workspaces/{session_id}/dashboard`, `/dashboard/series`, `/whatif` (3.6) |
+| Full "what changed" list of a version | `GET /v1/workspaces/{session_id}/versions/{n}` (3.8) |
+| Accepted formats, limits, labels that must be displayed | `GET /v1/meta` (3.1) |
+
 ## Open questions
 
 - Response models for most routes are untyped in OpenAPI (plain dict returns), so field lists above come from the code and tests; confirm optional/nullable fields against real responses.
@@ -460,4 +776,5 @@ These come from the product's rules and must be visible in your UI:
 - Run progress is held in one instance's memory (`max_instances: 1`); behaviour under scale-out is not defined for the events endpoint.
 - Chat sessions live in memory: after an orchestrator restart the stored history remains but the model's conversational memory restarts.
 - Signed download URLs exist for the old run summary route but return null for now; use the authenticated download route through your backend.
+- Session API: `/query/stream` sends the answer as one `message` event, not token by token. Session ids cannot be chosen by the client. `/query` with files keeps the HTTP request open until the version is done (up to 10 minutes); use `/query/stream`, or `wait=false` plus polling `/get_session`, if a gateway in between has a shorter timeout.
 - Retention of old workspaces and stored rows is not defined (soft delete only).

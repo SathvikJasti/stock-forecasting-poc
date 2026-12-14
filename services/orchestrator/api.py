@@ -25,6 +25,8 @@ POST   /chat {workspace_id, message, version?, context?} -> {reply, version, run
 GET    /runs/{run_id}/events?after=<seq>          progress events of a version's run (run_id from active_run)
 v1 runs (no workspace): POST /runs, GET /runs/{id}, GET /runs/{id}/summary, GET /runs/{id}/summary/download
 GET    /health, /healthz                          (root only, never rate limited)
+Session routes of the existing web UI (root only, sessions_api.py): /create_session, /list_sessions, /get_session,
+/delete_session, /query, /query/stream, /list_artifacts, /get_artifact.
 """
 import json
 import mimetypes
@@ -58,6 +60,8 @@ TAGS = [
     {"name": "versions", "description": "Versions, what changed, summary workbook download, progress events."},
     {"name": "dashboard", "description": "Dashboard data, per-series forecast, what-if scenarios (no writes)."},
     {"name": "chat", "description": "Questions about a version, answered from tool results (Gemini)."},
+    {"name": "sessions", "description": "Session contract of the existing web UI: session = workspace, query = chat "
+                                         "and/or files, artifacts = summary workbooks. Root paths (no /v1)."},
     {"name": "runs", "description": "Version-1 style single runs without a workspace (kept for compatibility)."},
 ]
 app = FastAPI(title="Stock planning API (stockpoc orchestrator)", version=API_VERSION, openapi_tags=TAGS,
@@ -301,6 +305,34 @@ NO_VERSION_REPLY = ("There is no completed version in this workspace yet. Add de
                     "questions once the first version is ready.")
 
 
+async def workspace_chat(workspace_id: str, message: str, version: int | None = None,
+                         context: dict | None = None) -> dict:
+    """One chat turn in a workspace (caller already checked access and input limits): answers about `version`
+    (completed) or else the latest completed version; both messages are saved. -> {reply, version, run_id}."""
+    ws = service.ws_store()
+    if version is not None:
+        cur = ws.get_version(workspace_id, version)
+        if cur is None or cur["status"] != "completed":
+            raise HTTPException(404, f"version {version} of {workspace_id} not found or not completed")
+    else:
+        cur = ws.latest_completed(workspace_id)
+    version = cur["version"] if cur else None
+    block, marker = context_block(context)
+    if cur is None:
+        ws.add_chat(workspace_id, "user", message + marker, version)
+        reply = NO_VERSION_REPLY
+    else:
+        text = (f"[Workspace: {workspace_id}; current version: v{version}; Current run_id: {cur['run_id']}] "
+                f"{message}\n{block}")
+        with _slots("chat", "max_concurrent_chats", "chat requests").take():
+            ws.add_chat(workspace_id, "user", message + marker, version)
+            with chat_scope.scoped(workspace_id=workspace_id):
+                reply = await ask_agent(f"ws:{workspace_id}", text)
+    ws.add_chat(workspace_id, "assistant", reply, version)
+    log.info("chat", run_id=cur["run_id"] if cur else None, fields={"workspace_id": workspace_id})
+    return {"reply": reply, "version": version, "run_id": cur["run_id"] if cur else None}
+
+
 @api.post("/chat", tags=["chat"])
 async def chat(req: ChatRequest, request: Request):
     """{workspace_id, message, version?, context?} -> {reply, version, run_id}: answers about `version` (completed) or
@@ -310,28 +342,7 @@ async def chat(req: ChatRequest, request: Request):
     guards.check_context(req.context)
     if req.workspace_id:
         _need_ws(request, req.workspace_id)
-        ws = service.ws_store()
-        if req.version is not None:
-            cur = ws.get_version(req.workspace_id, req.version)
-            if cur is None or cur["status"] != "completed":
-                raise HTTPException(404, f"version {req.version} of {req.workspace_id} not found or not completed")
-        else:
-            cur = ws.latest_completed(req.workspace_id)
-        version = cur["version"] if cur else None
-        block, marker = context_block(req.context)
-        if cur is None:
-            ws.add_chat(req.workspace_id, "user", req.message + marker, version)
-            reply = NO_VERSION_REPLY
-        else:
-            text = (f"[Workspace: {req.workspace_id}; current version: v{version}; Current run_id: {cur['run_id']}] "
-                    f"{req.message}\n{block}")
-            with _slots("chat", "max_concurrent_chats", "chat requests").take():
-                ws.add_chat(req.workspace_id, "user", req.message + marker, version)
-                with chat_scope.scoped(workspace_id=req.workspace_id):
-                    reply = await ask_agent(f"ws:{req.workspace_id}", text)
-        ws.add_chat(req.workspace_id, "assistant", reply, version)
-        log.info("chat", run_id=cur["run_id"] if cur else None, fields={"workspace_id": req.workspace_id})
-        return {"reply": reply, "version": version, "run_id": cur["run_id"] if cur else None}
+        return await workspace_chat(req.workspace_id, req.message, req.version, req.context)
     if not req.run_id:
         raise HTTPException(400, "give workspace_id (or run_id)")
     guards.check_run_id(req.run_id)
@@ -440,12 +451,9 @@ def _store_uploads(workspace_id: str, items: list[tuple[str, bytes]]) -> list[st
     return uris
 
 
-@api.post("/workspaces/{workspace_id}/files/upload", status_code=202, tags=["files"])
-async def upload_files(workspace_id: str, request: Request, files: list[UploadFile] = File(...)):
-    """Upload files (multipart/form-data, field `files`, repeat it per file). They are stored in the project bucket and
-    added to the workspace (status `pending`); a new version starts after the debounce. Re-uploading identical bytes is
-    a no-op (same file_id)."""
-    _need_ws(request, workspace_id)
+async def read_uploads(files: list[UploadFile]) -> list[tuple[str, bytes]]:
+    """Validate uploaded files (count, size, type) and read them -> [(safe name, bytes)]. Nothing is stored when any
+    file is rejected."""
     guards.check_count(len(files), "max_files_per_request", "files in one request")
     cap, allowed = int(guards.limits()["max_upload_bytes"]), service.accepted_formats()
     items = []
@@ -460,11 +468,26 @@ async def upload_files(workspace_id: str, request: Request, files: list[UploadFi
         except ValueError:
             raise HTTPException(415, f"{f.filename}: unsupported file type (accepted: {', '.join(allowed)})")
         items.append((name, data))
+    return items
+
+
+async def accept_uploads(workspace_id: str, items: list[tuple[str, bytes]]) -> list[dict]:
+    """Store validated uploads in the bucket and add them to the workspace -> [{file_id, name, status}]."""
     uris = await run_in_threadpool(_store_uploads, workspace_id, items)
     try:
-        return {"files": await run_in_threadpool(service.manager().add_files, workspace_id, uris)}
+        return await run_in_threadpool(service.manager().add_files, workspace_id, uris)
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@api.post("/workspaces/{workspace_id}/files/upload", status_code=202, tags=["files"])
+async def upload_files(workspace_id: str, request: Request, files: list[UploadFile] = File(...)):
+    """Upload files (multipart/form-data, field `files`, repeat it per file). They are stored in the project bucket and
+    added to the workspace (status `pending`); a new version starts after the debounce. Re-uploading identical bytes is
+    a no-op (same file_id)."""
+    _need_ws(request, workspace_id)
+    items = await read_uploads(files)
+    return {"files": await accept_uploads(workspace_id, items)}
 
 
 @api.post("/workspaces/{workspace_id}/files", status_code=202, tags=["files"])
@@ -580,5 +603,8 @@ async def post_whatif(workspace_id: str, req: WhatIfRequest, request: Request):
         raise HTTPException(400, str(e))
 
 
+import sessions_api  # noqa: E402
+
+app.include_router(sessions_api.router)               # session contract of the existing web UI (root paths, as given)
 app.include_router(api, prefix="/v1")                 # documented, stable
 app.include_router(api, include_in_schema=False)      # unversioned aliases (Streamlit UI, older callers)

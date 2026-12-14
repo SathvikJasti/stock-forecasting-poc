@@ -64,4 +64,8 @@ orchestrator:
     max_title_chars: 120
     max_message_chars: 4000      # POST /chat message
     max_context_bytes: 65536     # POST /chat context (chart data) as JSON
+  sessions_api:                  # session routes for the existing web UI (sessions_api.py, docs/api.md section 9)
+    wait_timeout_s: 600          # /query and /query/stream wait at most this long for the new version after files
+    poll_s: 0.5                  # how often the wait checks progress
+    heartbeat_s: 15              # /query/stream sends ': keep-alive' when nothing else was sent for this long
   expose_error_details: false    # false: a 500 returns {detail: "internal error", error_id}; the error text is only logged
